@@ -1,4 +1,5 @@
-Codebase Documentation
-Plugin Documentation
-- TSV Documentation
-- JSON Documentation
+### [Codebase Documentation](https://github.com/seastan/dragncards/wiki/Codebase-Documentation)
+
+### [Plugin Documentation](https://github.com/seastan/dragncards/wiki/Plugin-Documentation)
+- #### [TSV Documentation](https://github.com/seastan/dragncards/wiki/TSV-Documentation)
+- #### [JSON Documentation](https://github.com/seastan/dragncards/wiki/JSON-Documentation)
