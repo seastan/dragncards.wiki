@@ -2,7 +2,7 @@ A TSV file is a tab-separated-value file. It is meant for holding columnar data,
 
 Most spreadsheet applications like Google Sheets or Microsoft Excel offer an option for exporting directly to a .tsv file.
 
-A DragnCards plugin can be built using a single .tsv file containing all the card info, or it can be built using multiple .tsv files containing different subsets of the card pool. Note that if using multiple files, the headers (the first row in the file that acts as a title for each columns) must match.
+A DragnCards plugin can be built using a single .tsv file containing all the card info, or it can be built using multiple .tsv files containing different subsets of the card pool. Note that if using multiple files, the headers (the first row in the file that acts as a title for each column) must match.
 
 ### Required Columns
 
@@ -24,4 +24,4 @@ Every .tsv must have at least the following columns:
 
 ### Other columns
 
-The remaining columns are up to you. You can add any number of columns describing various aspects of the card. These properties will be granted to the card when loaded into a game. Note that all data types are treated as strings by default. You can override this by using `gameDef.cardProperties`.
+The remaining columns are up to you. You can add any number of columns describing various aspects of the card. These properties will be granted to the card when loaded into a game. Note that all data types are treated as strings by default. You can override this by using `gameDef.cardProperties`. 
