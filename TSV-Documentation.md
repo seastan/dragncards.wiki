@@ -1,4 +1,4 @@
-A TSV file is a tab-separated-value file. It is meant for holding columnar data, much like a CSV (comma-separated value) file. However, since commas frequently appear in actual card text, we use tabs as delimiters between columns instead of commas.
+A TSV file is a tab-separated-value file. It is meant for holding columnar data, much like a CSV (comma-separated-value) file. However, since commas frequently appear in actual card text, we use tabs as delimiters between columns instead of commas.
 
 Most spreadsheet applications like Google Sheets or Microsoft Excel offer an option for exporting directly to a .tsv file.
 
