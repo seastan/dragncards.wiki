@@ -3,3 +3,4 @@
 ### [Plugin Documentation](https://github.com/seastan/dragncards/wiki/Plugin-Documentation)
 - #### [TSV Documentation](https://github.com/seastan/dragncards/wiki/TSV-Documentation)
 - #### [JSON Documentation](https://github.com/seastan/dragncards/wiki/JSON-Documentation)
+- #### [DragnLang Documentation](https://github.com/seastan/dragncards/wiki/DragnLang-Documentation)
