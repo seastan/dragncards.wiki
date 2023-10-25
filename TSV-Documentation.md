@@ -28,5 +28,5 @@ The remaining columns are up to you. You can add any number of columns describin
 
 ### Examples
 
-Here are some examples of card databases, which you can clone and modify
+Here are some examples of card databases, which you can clone and modify. The required columns have been highlighted in orange.
 - [LotR LCG](https://docs.google.com/spreadsheets/d/1Uxfs4HYK9gB2vi0cXM_Rjkj8sW-f2viP9EMfGQirNp0/edit?usp=sharing)
