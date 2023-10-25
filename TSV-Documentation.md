@@ -25,3 +25,8 @@ Every .tsv must have at least the following columns:
 ### Other columns
 
 The remaining columns are up to you. You can add any number of columns describing various aspects of the card. These properties will be granted to the card when loaded into a game. Note that all data types are treated as strings by default. You can override this by using `gameDef.cardProperties`. 
+
+### Examples
+
+Here are some examples of card databases, which you can clone and modify
+- [LotR LCG](https://docs.google.com/spreadsheets/d/1Uxfs4HYK9gB2vi0cXM_Rjkj8sW-f2viP9EMfGQirNp0/edit?usp=sharing)
