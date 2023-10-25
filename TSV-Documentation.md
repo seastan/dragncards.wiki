@@ -20,7 +20,7 @@ Every .tsv must have at least the following columns:
     - If you provide a value of `multi_sided` instead of a card back id, it will combine this card with the neighboring rows in the .tsv that all share the same `databaseId` (those rows must also put `multi_sided` for their `cardBack` column)
     - The first occurrence of a given `databaseId` in the .tsv will be labelled as the "A" side. The next instance of the same `databaseId` (which only occurs for `multi_sided` cards) will be labelled "B", and then "C", and so on. Up to 8 sides are possible for a single card.
 - `type`
-    - The type of card. Must be present in `gameDef.cardtypes`.
+    - The type of card. Must be present in `gameDef.cardTypes`.
 
 ### Other columns
 
