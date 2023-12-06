@@ -1,7 +1,6 @@
 ### $ACTIVE_CARD
 
 Returns the card object corresponding to $ACTIVE_CARD_ID.
-
 ----
 
 ### $ACTIVE_CARD_ID
@@ -10,23 +9,23 @@ Returns the id of the card currently being hovered over by the user.
 
 If $ACTIVE_CARD_ID is redefined during an actionList by VAR or DEFINE, all variables that inherit from it will be updated automatically:
 
-$ACTIVE_CARD_ID
-- $ACTIVE_CARD
-    - $ACTIVE_FACE
-    - $ACTIVE_TOKENS
-- $ACTIVE_GROUP_ID
-    - $ACTIVE_GROUP
-
+$ACTIVE_CARD_ID\
+└── $ACTIVE_CARD\
+    └── $ACTIVE_FACE\
+    └── $ACTIVE_TOKENS\
+└── $ACTIVE_GROUP_ID\
+    └── $ACTIVE_GROUP\
+----
 
 ### $ACTIVE_FACE
 
 Returns the face object corresponding to the faceup side of $ACTIVE_CARD.
-
+----
 
 ### $ACTIVE_GROUP
 
 Returns the group object corresponding to $ACTIVE_GROUP_ID.
-
+----
 
 ### $ACTIVE_GROUP_ID
 
@@ -36,37 +35,37 @@ If $ACTIVE_GROUP_ID is redefined during an actionList by VAR or DEFINE, all vari
 
 $ACTIVE_GROUP_ID\
 └── $ACTIVE_GROUP
-
+----
 
 ### $ACTIVE_TOKENS
 
 Returns the tokens object corresponding to $ACTIVE_CARD.
-
+----
 
 ### $ALIAS_N
 
 Returns the alias of the player corresponding to $PLAYER_N.
-
+----
 
 ### $CARD_BY_ID
 
 Shortcut for $GAME.cardById.
-
+----
 
 ### $GAME
 
 Returns the game object.
-
+----
 
 ### $GROUP_BY_ID
 
 Shortcut for $GAME.groupById.
-
+----
 
 ### $PLAYER_DATA
 
 Returns the playerData object.
-
+----
 
 ### $PLAYER_N
 
@@ -74,15 +73,16 @@ Returns the id of the player who triggered the actionList, such as "player1" or 
 
 If $PLAYER_N is redefined during an actionList by VAR or DEFINE, all variables that inherit from it will be updated automatically:
 
-$PLAYER_N
+$PLAYER_N\
 └── $ALIAS_N
-
+----
 
 ### $PLAYER_ORDER
 
 Returns a list of player ids in turn order. So if there ar 4 players and player2 is first, the list will be ["player2", "player3", "player4", "player1"].
-
+----
 
 ### $STACK_BY_ID
 
 Shortcut for $GAME.stackById.
+----
