@@ -8,7 +8,7 @@ Returns the card object corresponding to `$ACTIVE_CARD_ID`.
 
 Returns the id of the card currently being hovered over by the user.
 
-If `$ACTIVE_CARD_ID` is redefined during an actionList by `VAR` or `DEFINE`, all variables that inherit from it will be updated automatically:
+If `$ACTIVE_CARD_ID` is redefined during an action list by `VAR` or `DEFINE`, all variables that inherit from it will be updated automatically:
 
 `$ACTIVE_CARD_ID`\
 └── `$ACTIVE_CARD`\
@@ -35,7 +35,7 @@ Returns the group object corresponding to `$ACTIVE_GROUP_ID`.
 
 Returns the id of the active group. The active group is set when a player clicks on a group's dropdown menu. If the user has not clicked on a group's dropown menu, then the the active group is the one containing the card currently being hovered over.
 
-If `$ACTIVE_GROUP_ID` is redefined during an actionList by `VAR` or `DEFINE`, all variables that inherit from it will be updated automatically:
+If `$ACTIVE_GROUP_ID` is redefined during an action list by `VAR` or `DEFINE`, all variables that inherit from it will be updated automatically:
 
 `$ACTIVE_GROUP_ID`\
 └── `$ACTIVE_GROUP`
@@ -82,7 +82,7 @@ Returns the playerData object.
 
 Returns the id of the player who triggered the actionList, such as "player1" or "player2".
 
-If `$PLAYER_N` is redefined during an actionList by `VAR` or `DEFINE`, all variables that inherit from it will be updated automatically:
+If `$PLAYER_N` is redefined during an action list by `VAR` or `DEFINE`, all variables that inherit from it will be updated automatically:
 
 `$PLAYER_N`\
 └── `$ALIAS_N`
