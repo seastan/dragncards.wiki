@@ -1,6 +1,6 @@
 ### $ACTIVE_CARD
 
-Returns the card object corresponding to `$`ACTIVE_CARD_ID``.
+Returns the card object corresponding to `$ACTIVE_CARD_ID`.
 
 ----
 
