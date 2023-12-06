@@ -4,3 +4,4 @@
 - #### [TSV Documentation](https://github.com/seastan/dragncards/wiki/TSV-Documentation)
 - #### [JSON Documentation](https://github.com/seastan/dragncards/wiki/JSON-Documentation)
 - #### [DragnLang Documentation](https://github.com/seastan/dragncards/wiki/DragnLang-Documentation)
+    - #### [Built-in Variables](https://github.com/seastan/dragncards/wiki/Built-in-Variables)
