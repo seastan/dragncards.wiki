@@ -34,7 +34,7 @@ Returns the id of the active group. The active group is set when a player clicks
 
 If $ACTIVE_GROUP_ID is redefined during an actionList by VAR or DEFINE, all variables that inherit from it will be updated automatically:
 
-$ACTIVE_GROUP_ID
+$ACTIVE_GROUP_ID\
 └── $ACTIVE_GROUP
 
 
