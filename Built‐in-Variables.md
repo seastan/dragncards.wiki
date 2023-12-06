@@ -12,10 +12,10 @@ If `$ACTIVE_CARD_ID` is redefined during an action list by `VAR` or `DEFINE`, al
 
 `$ACTIVE_CARD_ID`\
 └ `$ACTIVE_CARD`\
-    └── `$ACTIVE_FACE`\
-    └── `$ACTIVE_TOKENS`\
+    └─ `$ACTIVE_FACE`\
+    └─ `$ACTIVE_TOKENS`\
 └ `$ACTIVE_GROUP_ID`\
-    └── `$ACTIVE_GROUP`
+    └─ `$ACTIVE_GROUP`
 
 ----
 
@@ -38,7 +38,7 @@ Returns the id of the active group. The active group is set when a player clicks
 If `$ACTIVE_GROUP_ID` is redefined during an action list by `VAR` or `DEFINE`, all variables that inherit from it will be updated automatically:
 
 `$ACTIVE_GROUP_ID`\
-└── `$ACTIVE_GROUP`
+└ `$ACTIVE_GROUP`
 
 ----
 
@@ -85,7 +85,7 @@ Returns the id of the player who triggered the actionList, such as "player1" or 
 If `$PLAYER_N` is redefined during an action list by `VAR` or `DEFINE`, all variables that inherit from it will be updated automatically:
 
 `$PLAYER_N`\
-└── `$ALIAS_N`
+└ `$ALIAS_N`
 
 ----
 
