@@ -2,6 +2,7 @@
 
 Returns the card object corresponding to $ACTIVE_CARD_ID.
 
+----
 
 ### $ACTIVE_CARD_ID
 
