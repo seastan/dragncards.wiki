@@ -1,4 +1,4 @@
-# Built-in Variables
+# Built-in Functions
 
 # ABILITY
 
