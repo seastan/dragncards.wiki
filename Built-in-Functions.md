@@ -1321,6 +1321,7 @@ Find a card in the game that has the `"suit": "spades"` and `"value": "Queen"` p
     ["LOG", "Did not find card with suit spades and value Queen in play."]
   ]
 ]
+```
 
 ---
 
