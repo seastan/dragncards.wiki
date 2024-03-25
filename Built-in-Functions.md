@@ -912,6 +912,9 @@ To hide the browse window and hide the cards from the player, set `groupId` to `
 (game state) The game state with the specified browse window opened.
 
 *Examples*:
+
+Look at the top 5 cards of group `$MY_GROUP_ID`:
+```
 [
   ["LOG", "{{$ALIAS_N}} is looking at the top 5 cards of {{/groupById/$MY_GROUP_ID/label}}."],
   ["LOOK_AT", "$PLAYER_N", "$MY_GROUP_ID", 5, true]
