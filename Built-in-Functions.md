@@ -504,6 +504,7 @@ Iterates over the values in `list`, assigning each value to `valName`.
     ["LOG", "{{$CARD.currentFace.name}} is in {{$GAME.groupById.player1Deck.label}}."]
   ]
 ]
+```
 
 ---
 
