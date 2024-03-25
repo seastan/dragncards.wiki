@@ -8,6 +8,7 @@ Gets the card's databaseId and calls the ability DragnLang code as defined in `g
 
 *Returns*:
 (game state) The game state after executing the ability code.
+
 ---
 
 ### "ABORT"
@@ -19,6 +20,7 @@ Aborts all game state changes performed during the current backend process and h
 
 *Returns*:
 (game state) The game state as it was prior to the most recent backend process, with sting arguments concatenated as an error message.
+
 ---
 
 ### "ACTION_LIST"
@@ -30,6 +32,7 @@ If provided a string, gets the DragnLang code from `gameDef.actionLists`. Then e
 
 *Returns*:
 (any) The result of the DragnLang code.
+
 ---
 
 ### "ADD"
@@ -42,6 +45,7 @@ Adds the two numbers together. If either number is null, it is treated as 0.
 
 *Returns*:
 (number) The result of the addition.
+
 ---
 
 ### "AND"
@@ -51,6 +55,7 @@ Any number of boolean arguments
 
 *Returns*:
 (boolean) The result of the 'AND' operation.
+
 ---
 
 ### "APPEND"
@@ -63,6 +68,7 @@ Appends `list2` to `list1`. If the first list is null, it is treated as an empty
 
 *Returns*:
 (list) The result of the append operation.
+
 ---
 
 ### "ATTACH_CARD"
@@ -75,6 +81,7 @@ Attaches the card with `cardId` to the card with `destCardId`.
 
 *Returns*:
 (game state) The game state with the card attached.
+
 ---
 
 ### "AT_INDEX"
@@ -87,6 +94,7 @@ Returns the element at the given index in the list. If the list is null, it retu
 
 *Returns*:
 (any) The element at the given index in the list.
+
 ---
 
 ### "CALC"
@@ -109,6 +117,7 @@ Evaluates the given string as a mathematical expression.
 ```
 ["CALC", "4/(2^3)"] => 0.5
 ```
+
 
 
 ---
@@ -173,6 +182,7 @@ Any number of pairs of booleans and DragnLang code blocks
     ["LOG", "It is the first round of the game."]
 ]
 ```
+
 ---
 
 ### "DECREASE_VAL"
@@ -196,6 +206,7 @@ Decrease the nummber of damage tokens on the active card by 5:
 ```
 
 
+
 ---
 
 ### "DECREASE_VAR"
@@ -208,6 +219,7 @@ Decreases the value of the variable with the given name by the given delta. If t
 
 *Returns*:
 (game state) The updated game state.
+
 ---
 
 ### "DEFINE"
@@ -220,6 +232,7 @@ Defines a global variable with the given name and value. If the variable already
 
 *Returns*:
 (game state) The game state with the variable with the given name defined with the given value.
+
 ---
 
 ### "DEFINED"
@@ -231,6 +244,7 @@ Returns `true` if the variable with the given name is defined, `false` otherwise
 
 *Returns*:
 (boolean) The result of the check.
+
 ---
 
 ### "DELETE_CARD"
@@ -242,6 +256,7 @@ Deletes the card with `cardId` from the game state. If the card is the only card
 
 *Returns*:
 (game state) The game state with the card deleted.
+
 ---
 
 ### "DIVIDE"
@@ -254,6 +269,7 @@ Divides the `dividend` by the `divisor`. If either number is `null`, it is treat
 
 *Returns*:
 (number | null) The result of the division.
+
 ---
 
 ### "DRAW_CARD"
@@ -266,6 +282,7 @@ Draws num cards from the `playerI`'s deck to their hand. If `playerI` is not pro
 
 *Returns*:
 (game state) The game state with the cards drawn.
+
 ---
 
 ### "EQUAL"
@@ -289,6 +306,7 @@ Compares the two values for equality.
 ["EQUAL", null, 1] -> false
 ["EQUAL", "$GAME.firstPlayer", "player1"] -> true if the first player is "player1"
 ```
+
 ---
 
 ### "ERROR"
@@ -300,6 +318,7 @@ Adds an error message to the log.
 
 *Returns*:
 (game state) The game state with the error message added to the log.
+
 ---
 
 ### "FACEUP_NAME_FROM_CARD_ID"
@@ -316,6 +335,7 @@ Gets the name of the faceup side of card `cardId`.
 ```
 ["LOG", "$ALIAS_N", " added 1 damage token to ", ["FACEUP_NAME_FROM_CARD_ID", "$CARD_ID"]]
 ```
+
 ---
 
 ### "FACEUP_NAME_FROM_STACK_ID"
@@ -327,6 +347,7 @@ Gets the name of the faceup side of the card on the top of the stack with `stack
 
 *Returns*:
 (string) The name of the faceup side of the card on the top of the stack with `stackId`.
+
 ---
 
 ### "FALSE"
@@ -347,6 +368,7 @@ None
   ["LOG", "This will get logged"]
 ]
 ```
+
 ---
 
 ### "FILTER_CARDS"
@@ -378,6 +400,7 @@ Filters the cards in the game by the given condition. `varName` is the name of t
   ]]
 ]
 ```
+
 
 ---
 
@@ -421,6 +444,7 @@ If `sortOrder` is provided, it will be used to determine the sort order ("ASC" o
 ]
 ```
 
+
 ---
 
 ### "FOR_EACH_START_STOP_STEP"
@@ -453,6 +477,7 @@ Iterates over the numbers from `start` to `stop - 1`, incrementing by step each 
   ]
 ]
 ```
+
 ---
 
 ### "FOR_EACH_VAL"
@@ -474,6 +499,7 @@ Iterates over the values in `list`, assigning each value to `valName`.
     ["LOG", "{{$CARD.currentFace.name}} is in {{$GAME.groupById.player1Deck.label}}."]
   ]
 ]
+
 ---
 
 ### "FUNCTION"
@@ -498,6 +524,7 @@ It is recommended that you define all functions in advance in gameDef.functions 
   ],
   ["MY_FUNCTION", "Hello", "World"]
 ]
+
 ---
 
 ### "GET"
@@ -518,6 +545,7 @@ This is equivalent to:
 ```
 "$GAME.cardById.$ACTIVE_CARD_ID.controller"
 ```
+
 ---
 
 ### "GET_ALIAS"
@@ -528,6 +556,7 @@ This is equivalent to:
 *Returns*:
 (string) The alias corresponding to `playerI`.
 
+
 ---
 
 ### "GET_CARD"
@@ -537,6 +566,7 @@ This is equivalent to:
 
 *Returns*:
 (card) The card with the given `cardId`.
+
 ---
 
 ### "GET_CARD_ID"
@@ -571,6 +601,7 @@ or:
 ```
 
 
+
 ---
 
 ### "GET_INDEX"
@@ -581,6 +612,7 @@ or:
 
 *Returns*:
 (number) The index of the first occurrence of the given `value` in `list`.
+
 ---
 
 ### "GET_STACK_ID"
@@ -605,6 +637,7 @@ This is equivalent to:
 "$GAME.groupById.{{$PLAYER_N}}Deck.stackIds.[0]"
 ```
 
+
 ---
 
 ### "GREATER_EQUAL"
@@ -625,6 +658,7 @@ This is equivalent to:
 ["GREATER_EQUAL", null, 5] => false
 ["GREATER_EQUAL", null, null] => true
 ```
+
 ---
 
 ### "GREATER_THAN"
@@ -645,6 +679,7 @@ This is equivalent to:
 ["GREATER_THAN", null, 5] => false
 ["GREATER_THAN", null, null] => false
 ```
+
 ---
 
 ### "INCREASE_VAL"
@@ -667,6 +702,7 @@ Increase the nummber of damage tokens on the active card by 5:
 ["DECREASE_VAL", "/cardById/$ACTIVE_CARD_ID/tokens/damage", 5]
 ```
 
+
 ---
 
 ### "INCREASE_VAR"
@@ -679,6 +715,7 @@ Increases the value of the variable with the given name by the given delta. If t
 
 *Returns*:
 (game state) The game state with the value of the variable with the given name increased by the given delta.
+
 ---
 
 ### "IN_LIST"
@@ -689,6 +726,7 @@ Increases the value of the variable with the given name by the given delta. If t
 
 *Returns*:
 (boolean) `true` if the member is in the list, `false` otherwise.
+
 ---
 
 ### "IN_STRING"
@@ -699,6 +737,7 @@ Increases the value of the variable with the given name by the given delta. If t
 
 *Returns*:
 (boolean) `true` if `containee` is a substring of `container`, `false` otherwise. If `container == containee`, it returns `true`.
+
 ---
 
 ### "JOIN_STRING"
@@ -711,6 +750,7 @@ Concatenates the two strings together. If either string is null, it is treated a
 
 *Returns*:
 (string) The result of the concatenation.
+
 ---
 
 ### "LENGTH"
@@ -720,6 +760,7 @@ Concatenates the two strings together. If either string is null, it is treated a
 
 *Returns*:
 (number) The length of the string or list.
+
 
 ---
 
@@ -741,6 +782,7 @@ Concatenates the two strings together. If either string is null, it is treated a
 ["LESS_EQUAL", null, 5] => true
 ["LESS_EQUAL", null, null] => true
 ```
+
 ---
 
 ### "LESS_THAN"
@@ -761,6 +803,7 @@ Concatenates the two strings together. If either string is null, it is treated a
 ["LESS_THAN", null, 5] => true
 ["LESS_THAN", null, null] => false
 ```
+
 ---
 
 ### "LIST"
@@ -789,6 +832,7 @@ So this would likely crash because it would attempt to call the function `1` wit
   ["FOR_EACH_VAL", "$VAL", "$MY_LIST", ["LOG", "$VAL"]]
 ]
 ```
+
 ---
 
 ### "LOAD_CARDS"
@@ -798,6 +842,7 @@ So this would likely crash because it would attempt to call the function `1` wit
 
 *Returns*:
 (game state) The game with the cards from the pre-built deck loaded.
+
 ---
 
 ### "LOG"
@@ -826,6 +871,7 @@ It is often more convenient to write logs as a single string using the `{{}}` sy
 ```
 
 
+
 ---
 
 ### "LOG_DEV"
@@ -837,6 +883,7 @@ Logs `value` to the console. Only for local development purposes.
 
 *Returns*:
 (game state) The game state.
+
 ---
 
 ### "LOOK_AT"
@@ -863,6 +910,7 @@ To hide the browse window and hide the cards from the player, set `groupId` to `
 ]
 ```
 
+
 ---
 
 ### "MAP"
@@ -887,6 +935,7 @@ Assuming you have `MULTIPLY_BY_TWO` defined, this would return:
 ```
 [2, 4, 6]
 ```
+
 ---
 
 ### "MOVE_CARD"
@@ -932,6 +981,7 @@ Move the top of your deck to your play area without flipping it:
 ["MOVE_CARD", "$GAME.groupById.{{$PLAYER_N}}Deck.parentCardIds.[0]", "{{$PLAYER_N}}PlayArea", -1, 0, {"allowFlip": false}]
 ```
 
+
 ---
 
 ### "MOVE_STACK"
@@ -967,6 +1017,7 @@ Move the stack associated with the active card to the beginning of a group calle
 Note that is `player1Discard` has the `"canHaveAttachments": false` property set, the stack taken apart when and all cards will be given their own stack.
 
 Also note that moving an entire stack to a discard in this way might not result in the intended behavior if you have cards in that stack that should be assigned to different discard piles. You may want to loop through the stack instead and discard each card to its associated discard pile.
+
 
 ---
 
@@ -1014,6 +1065,7 @@ Move 10 stacks from the group called `player1Deck` to the rightmost of the group
 ```
 ["MOVE_STACKS", "player1Deck", "player1PlayArea", 10, "bottom", {"allowFlip": false}]
 ```
+
 ---
 
 ### "MULTIPLY"
@@ -1037,6 +1089,7 @@ Multiply the value of the variable `X` by 5:
 ```
 ["MULTIPLY", "$X", 5]
 ```
+
 ---
 
 ### "NEXT_PLAYER"
@@ -1069,6 +1122,7 @@ In a 1-player game:
 ["NEXT_PLAYER", "player1"] -> "player1"
 ```
 
+
 ---
 
 ### "NOT"
@@ -1087,6 +1141,7 @@ Check if the value of the variable `X` is not true:
 ```
 ["NOT", "$X"]
 ```
+
 ---
 
 ### "NOT_EQUAL"
@@ -1106,6 +1161,7 @@ Check if the value of the variable `X` is not equal to 5:
 ```
 ["NOT_EQUAL", "$X", 5]
 ```
+
 ---
 
 ### "OBJ_GET_BY_PATH"
@@ -1137,6 +1193,7 @@ This is equivalent to the dot syntax:
   "$ACTIVE_CARD.hitPoints"
 ]
 ```
+
 
 ---
 
@@ -1175,6 +1232,7 @@ This is equivalent to the dot syntax:
   ]
 ]
 ```
+
 ---
 
 ### "OBJ_SET_VAL"
@@ -1201,6 +1259,7 @@ To update a card's property and return the new game state you must use the `SET`
 ```
 ["SET", "/cardById/$ACTIVE_CARD_ID/rotation", 90]
 ```
+
 
 
 ---
@@ -1251,6 +1310,7 @@ Find a card in the game that has the `"suit": "spades"` and `"value": "Queen"` p
     ["LOG", "Did not find card with suit spades and value Queen in play."]
   ]
 ]
+
 ---
 
 ### "OR"
@@ -1273,6 +1333,7 @@ Check if the value of the variable `X` is true or the value of the variable `Y` 
 ```
 ["OR", "$X", "$Y", "$Z"]
 ```
+
 ---
 
 ### "POINTER"
@@ -1298,6 +1359,7 @@ To call the code that was passed in, use the `"ACTION_LIST"` function to evaluat
   ["VAR", "$RESULT", ["ACTION_LIST", "$LAZY_ADD"]],
   ["LOG", "$RESULT"], // Logs 25
 ]
+
 ---
 
 ### "PREV"
@@ -1324,6 +1386,7 @@ In `gameDef.automation`:
               ],
   "then": ["COMPUTE_STAGING_THREAT"]
 },
+
 ---
 
 ### "PROCESS_MAP"
@@ -1346,6 +1409,7 @@ Normally, when DragnLang evaluates an object, it returns that raw object. This f
   ["LOG", ["PROCESS_MAP", "$OBJ1"]] // {"a": 1, "b": 2}
 ]
 ```
+
 
 ---
 
@@ -1374,6 +1438,7 @@ Show a prompt to all players to choose a target player (using the built-in `$PLA
 ```
 ["PROMPT", "$PLAYER_ORDER", "chooseTargetPlayer"]
 ```
+
 ---
 
 ### "PROMPT_ADD_OPTION"
@@ -1403,6 +1468,7 @@ Assuming player1 currently has a prompt to let them press `1` to "Deal 1 damage 
   ]
 ]
 ```
+
 ---
 
 ### "RANDOM_INT"
@@ -1415,6 +1481,7 @@ Returns a random integer between `min` and `max`, inclusive.
 
 *Returns*:
 (integer) The random integer.
+
 ---
 
 ### "REMOVE_FROM_LIST_BY_VALUE"
@@ -1427,6 +1494,7 @@ Removes all occurrences of `value` from `list`.
 
 *Returns*:
 (list) The updated list.
+
 ---
 
 ### "RESET_INDEX"
@@ -1440,6 +1508,7 @@ The built-in move functions like `MOVE_CARD` and `MOVE_STACK` update the `stackI
 
 *Returns*:
 (game state) The game state.
+
 ---
 
 ### "SET"
@@ -1469,6 +1538,7 @@ Make a facedown active card visible to the player that triggered the action list
 ```
 
 
+
 ---
 
 ### "SET_LAYOUT"
@@ -1485,6 +1555,7 @@ The shared layout id is found at `/layoutId` and the player-specific layout id i
 
 *Returns*:
 (game state) The updated game state.
+
 ---
 
 ### "SHUFFLE_BOTTOM_X"
@@ -1497,6 +1568,7 @@ Shuffles the bottom `x` cards of the group with the given ID.
 
 *Returns*:
 (game state) The updated game state.
+
 ---
 
 ### "SHUFFLE_GROUP"
@@ -1515,6 +1587,7 @@ Shuffle the cards in the group with the ID `player1Deck`:
 ```
 ["SHUFFLE_GROUP", "player1Deck"]
 ```
+
 ---
 
 ### "SHUFFLE_LIST"
@@ -1537,6 +1610,7 @@ Or
 ```
 ["SHUFFLE_LIST", "$PLAYER_ORDER"]
 ```
+
 ---
 
 ### "SHUFFLE_TOP_X"
@@ -1549,6 +1623,7 @@ Shuffles the top `x` cards of the group with the given ID.
 
 *Returns*:
 (game state) The updated game state.
+
 ---
 
 ### "SUBSTRING"
@@ -1563,6 +1638,7 @@ Returns a substring of the given string, starting at the given index and with th
 *Returns*:
 (string) The substring.
 
+
 ---
 
 ### "SUBTRACT"
@@ -1575,6 +1651,7 @@ Subtracts the second number from the first. If either number is null, it is trea
 
 *Returns*:
 (number) The result of the subtraction.
+
 ---
 
 ### "TARGET"
@@ -1593,6 +1670,7 @@ Target the active card with the ID `card1`:
 ```
 ["TARGET", "$ACTIVE_CARD_ID"]
 ```
+
 ---
 
 ### "TRUE"
@@ -1613,6 +1691,7 @@ None
   ["LOG", "This will get logged"]
 ]
 ```
+
 ---
 
 ### "UNSET"
@@ -1636,6 +1715,7 @@ Removes the key and is associated value at the given path in the game state. Doe
 ]
 ```
 
+
 ---
 
 ### "UPDATE_LAYOUT"
@@ -1656,6 +1736,7 @@ For example, if `path` is `"/layout/regions/sharedMainDeck/groupId"` and the val
 ```
 ["UPDATE_LAYOUT", "/layout/regions/sharedMainDeck/groupId", "sharedDeck2"]
 ```
+
 ---
 
 ### "UPDATE_ROOM_NAME"
@@ -1667,6 +1748,7 @@ Updates the name of the room with the given name.
 
 *Returns*:
 (game state) The updated game state.
+
 ---
 
 ### "UPDATE_VAR"
@@ -1709,6 +1791,7 @@ You also overwrite the variable with a new `VAR` operation. This works when at t
 ]
 ```
 
+
 ---
 
 ### "VAR"
@@ -1741,6 +1824,7 @@ Scoping:
   ["LOG", "$Y"] // Error: Y is not defined
 ]
 ```
+
 ---
 
 ### "WHILE"
@@ -1802,4 +1886,5 @@ Then called like this:
 ```
 ["DISCARD_UNTIL", "sharedEncounterDeck", "$COND"]
 ```
+
 ---
