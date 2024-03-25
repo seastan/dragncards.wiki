@@ -1,0 +1,1804 @@
+# ABILITY
+
+*Arguments*:
+1. `card_id`
+2. `side`
+
+Gets the card's databaseId and calls the ability DragnLang code as defined in `gameDef.automation.cards.<databaseId>.ability.<side>`
+
+*Returns*:
+(game state) The game state after executing the ability code.
+
+
+# ABORT
+
+*Arguments*:
+Any number of string arguments
+
+Aborts all game state changes performed during the current backend process and halts the further execution of the backend process.
+
+*Returns*:
+(game state) The game state as it was prior to the most recent backend process, with sting arguments concatenated as an error message.
+
+
+# ACTION_LIST
+
+*Arguments*:
+1. `actionListId` (string) or `actionList` (DragnLang code)
+
+If provided a string, gets the DragnLang code from `gameDef.actionLists`. Then evaluates that code.
+
+*Returns*:
+(any) The result of the DragnLang code.
+
+
+# ADD
+
+*Arguments*:
+1. `lhs` (number)
+2. `rhs` (number)
+
+Adds the two numbers together. If either number is null, it is treated as 0.
+
+*Returns*:
+(number) The result of the addition.
+
+
+# AND
+
+*Arguments*:
+Any number of boolean arguments
+
+*Returns*:
+(boolean) The result of the 'AND' operation.
+
+
+# APPEND
+
+*Arguments*:
+1. `list1` (list)
+2. `list2` (list)
+
+Appends `list2` to `list1`. If the first list is null, it is treated as an empty list.
+
+*Returns*:
+(list) The result of the append operation.
+
+
+# ATTACH_CARD
+
+*Arguments*:
+1. `cardId` (string)
+2. `destCardId` (string)
+
+Attaches the card with `cardId` to the card with `destCardId`.
+
+*Returns*:
+(game state) The game state with the card attached.
+
+
+# AT_INDEX
+
+*Arguments*:
+1. `list` (list)
+2. `index` (number)
+
+Returns the element at the given index in the list. If the list is null, it returns null.
+
+*Returns*:
+(any) The element at the given index in the list.
+
+
+# CALC
+
+*Arguments*:
+1. `string` (string)
+
+Evaluates the given string as a mathematical expression.
+
+*Returns*:
+(number) The result of the calculation.
+
+*Examples*:
+```
+["CALC", "1+1"] => 2
+```
+```
+["CALC", "2*3"] => 6
+```
+```
+["CALC", "4/(2^3)"] => 0.5
+```
+
+
+
+
+# COND
+
+*Arguments*:
+Any number of pairs of booleans and DragnLang code blocks
+
+*Returns*:
+(any) The result of the DragnLang code block after the first true boolean. If no boolean is true, returns the game state.
+
+*Example*:
+```
+["COND",
+  ["FALSE"],
+  ["LOG", "This will not get logged"],
+  ["TRUE"]
+  ["LOG", "This will get logged"]
+]
+```
+```
+["COND",
+  ["TRUE"],
+  ["LOG", "This will not logged"],
+  ["TRUE"]
+  ["LOG", "This will not get logged"]
+]
+```
+```
+["COND",
+  ["FALSE"],
+  ["LOG", "This will not get logged"],
+  ["FALSE"]
+  ["LOG", "This will not get logged"]
+]
+```
+```
+["COND",
+    ["LESS_THAN", ["LENGTH", "$GAME.groupById.player1Deck.stackIds"], 5],
+    ["LOG", "player1 has less than 5 cards in their deck"],
+    ["TRUE"],
+    ["LOG", "player1 has 5 or more cards in their deck"]
+]
+```
+```
+["COND",
+    ["LESS_THAN", "$GAME.cardById.$ACTIVE_CARD_ID.tokens.damage", 3],
+    ["LOG", "{{$ACTIVE_CARD.currentFace.name}} has less than 3 damage tokens"],
+    ["LESS_THAN", "$GAME.cardById.$ACTIVE_CARD_ID.tokens.damage", 6],
+    [
+      ["LOG", "{{$ACTIVE_CARD.currentFace.name}} has 3 or more damage tokens"],
+      ["LOG", "{{$ACTIVE_CARD.currentFace.name}} has less than 6 damage tokens"],
+    ]
+    true,
+    ["LOG", "{{$ACTIVE_CARD.currentFace.name}} has 6 or more damage tokens"]
+]
+```
+```
+["COND",
+    ["LESS_THAN", "$GAME.roundNumber", 1],
+    ["LOG", "It is the first round of the game."]
+]
+```
+
+
+# DECREASE_VAL
+
+*Arguments*:
+1. `path` (string of keys separated by `/`)
+2. `delta` (number)
+
+Decreases the value at the `path` by the `delta`. If the current value at `path` is `null`, it is treated as `0`.
+
+This function calls the `SET` function under the hood, so it will trigger automations listening to `path`.
+
+*Returns*:
+(game state) The game state with the value at `path` decreased by `delta`.
+
+*Examples*:
+
+Decrease the nummber of damage tokens on the active card by 5:
+```
+["DECREASE_VAL", "/cardById/$ACTIVE_CARD_ID/tokens/damage", 5]
+```
+
+
+
+
+# DECREASE_VAR
+
+*Arguments*:
+1. `varName` (string starting with `$`)
+2. `delta` (number)
+
+Decreases the value of the variable with the given name by the given delta. If the current value of the variable is `null`, it is treated as `0`.
+
+*Returns*:
+(game state) The updated game state.
+
+
+# DEFINE
+
+*Arguments*:
+1. `varName` (string starting with `$`)
+2. `value` (any)
+
+Defines a global variable with the given name and value. If the variable already exists, it is overwritten. The variable persists across scopes and erased at the end of the backend process.
+
+*Returns*:
+(game state) The game state with the variable with the given name defined with the given value.
+
+
+# DEFINED
+
+*Arguments*:
+1. `varName` (string starting with `$`)
+
+Returns `true` if the variable with the given name is defined, `false` otherwise. If the variable's value is `null` it is considered undefined.
+
+*Returns*:
+(boolean) The result of the check.
+
+
+# DELETE_CARD
+
+*Arguments*:
+1. `cardId` (string)
+
+Deletes the card with `cardId` from the game state. If the card is the only card in its stack, the stack is also deleted.
+
+*Returns*:
+(game state) The game state with the card deleted.
+
+
+# DIVIDE
+
+*Arguments*:
+1. `dividend` (number)
+2. `divisor` (number)
+
+Divides the `dividend` by the `divisor`. If either number is `null`, it is treated as `0`. If the divisor is `0`, the result is `null`.
+
+*Returns*:
+(number | null) The result of the division.
+
+
+# DRAW_CARD
+
+*Arguments*:
+1. `num` (number)
+2. `playerI` (string) (optional)
+
+Draws num cards from the `playerI`'s deck to their hand. If `playerI` is not provided, it defaults to the current player. This function requires that you have groups named `playerIDeck` and `playerIHand` for `I = 1, 2, ... gameDef.maxplayers`.
+
+*Returns*:
+(game state) The game state with the cards drawn.
+
+
+# EQUAL
+
+*Arguments*:
+1. `lhs` (any)
+2. `rhs` (any)
+
+Compares the two values for equality.
+
+*Returns*:
+(boolean) The result of the comparison.
+
+*Examples*:
+```
+["EQUAL", 1, 1] -> true
+["EQUAL", 1, 2] -> false
+["EQUAL", "a", "a"] -> true
+["EQUAL", "a", "b"] -> false
+["EQUAL", null, null] -> true
+["EQUAL", null, 1] -> false
+["EQUAL", "$GAME.firstPlayer", "player1"] -> true if the first player is "player1"
+```
+
+
+# ERROR
+
+*Arguments*:
+1. `message` (string)
+
+Adds an error message to the log.
+
+*Returns*:
+(game state) The game state with the error message added to the log.
+
+
+# FACEUP_NAME_FROM_CARD_ID
+
+*Arguments*:
+1. `cardId` (string)
+
+Gets the name of the faceup side of card `cardId`.
+
+*Returns*:
+(string) The name of the faceup side of card `cardId`.
+
+*Example*
+```
+["LOG", "$ALIAS_N", " added 1 damage token to ", ["FACEUP_NAME_FROM_CARD_ID", "$CARD_ID"]]
+```
+
+
+# FACEUP_NAME_FROM_STACK_ID
+
+*Arguments*:
+1. `stackId` (string)
+
+Gets the name of the faceup side of the card on the top of the stack with `stackId`.
+
+*Returns*:
+(string) The name of the faceup side of the card on the top of the stack with `stackId`.
+
+
+# FALSE
+
+*Arguments*:
+None
+
+*Returns*:
+`false`
+
+*Examples*:
+
+```
+["COND",
+  ["FALSE"],
+  ["LOG", "This will not get logged"],
+  ["TRUE"]
+  ["LOG", "This will get logged"]
+]
+```
+
+
+# FILTER_CARDS
+
+*Arguments*:
+1. `varName` (string starting with `$`)
+2. `condition` (DragnLang code)
+
+Filters the cards in the game by the given condition. `varName` is the name of the variable that will be assigned to each card when `condition` is evaluated.
+
+*Returns*:
+(list) The cards in the game that match the condition.
+
+*Example*:
+```
+[
+  ["VAR", "$SELECTED_CARDS",
+    ["FILTER_CARDS",
+      "$CARD",
+      ["AND",
+        ["EQUAL", ["VAR", "$CARD.type"], "Hero"],
+        ["EQUAL", ["VAR", "$CARD.controller"], "player1"]
+      ]
+    ]
+  ],
+  ["FOR_EACH_VAL", "$SELECTED_CARD", "$SELECTED_CARDS", [
+    ["LOG", "{{$ALIAS_N}} targeted {{$SELECTED_CARD.currentFace.name}}."],
+    ["SET", "/cardById/{{$SELECTED_CARD.id}}/targeting/$PLAYER_N", true]
+  ]]
+]
+```
+
+
+
+# FOR_EACH_KEY_VAL
+
+*Arguments*:
+1. `keyName` (string starting with $)
+2. `valName` (string starting with $)
+3. `obj (object)
+4. `function` (actionList)
+5. `sortProp` (string) (optional)
+6. `sortOrder` (string) (optional)
+
+Iterates over the key-value pairs of an object, assigning the key to `keyName` and the value to `valName`.
+
+If `sortProp` is provided, the list will be sorted by that property before iteration.
+
+If `sortOrder` is provided, it will be used to determine the sort order ("ASC" or "DESC").
+
+*Returns*:
+(any) The result of the successive calling of the function on each key-value pair.
+
+*Example*:
+```
+[
+  ["FOR_EACH_KEY_VAL", "$CARD_ID", "$CARD", "$GAME.cardById, [
+    ["LOG", "{{$CARD_ID}}: {{$CARD.currentFace.name}}"]
+  ]
+]
+```
+[
+  ["FOR_EACH_KEY_VAL", "$CARD_ID", "$CARD", "$GAME.cardById, [
+    ["COND",
+      ["EQUAL", ["VAR", "$CARD.rotation"], 90],
+      [
+        ["LOG", "{{$ALIAS_N}} readied {{$CARD.currentFace.name}}."],
+        ["SET", "/cardById/{{$CARD_ID}}/rotation", 0]
+      ]
+    ]
+  ]
+]
+```
+
+
+
+# FOR_EACH_START_STOP_STEP
+
+*Arguments*:
+1. `varName` (string starting with `$`)
+2. `start` (number)
+3. `stop` (number)
+4. `step` (number)
+5. `function` (DragnLang code)
+
+Iterates over the numbers from `start` to `stop - 1`, incrementing by step each time. Assigns the current number to `varName`.
+
+*Returns*:
+(any) The result of the successive calling of `function` with each number assigned to `varName`.
+
+*Example*:
+```
+[
+  ["FOR_EACH_START_STOP_STEP", "$I", 0, 10, 1, [
+    ["LOG", "{{$I}}"]
+  ]
+]
+```
+```
+[
+  ["FOR_EACH_START_STOP_STEP", "$I", 1, 10, 2, [
+    ["VAR", "$PLAYER_I", "player{{$I}}"],
+    ["LOG", ["GET_ALIAS", "$PLAYER_I"], " is an odd numbered player."]
+  ]
+]
+```
+
+
+# FOR_EACH_VAL
+
+*Arguments*:
+1. `valName` (string starting with $)
+2. `list` (list)
+3. `function` (DragnLang code)
+
+Iterates over the values in `list`, assigning each value to `valName`.
+
+*Returns*:
+(any) The result of the successive calling of `function` with each value assigned to `valName`.
+
+*Example*:
+```
+[
+  ["FOR_EACH_VAL", "$CARD", "$GAME.groupById.player1Deck.parentCards, [
+    ["LOG", "{{$CARD.currentFace.name}} is in {{$GAME.groupById.player1Deck.label}}."]
+  ]
+]
+
+
+# FUNCTION
+
+*Arguments*:
+First argument: function_name (string, all caps)
+Next N arguments: the names of the new function arguments (string starting with $)
+Last argument: code (actionList)
+
+Defines a new function with the given name, arguments, and code. The function name must be all caps. The new function will persist across backend proccesses and can be called from any actionList or scope.
+
+It is recommended that you define all functions in advance in gameDef.functions rather than using this built-in function.
+
+*Returns*:
+(game state) The game state with the new function defined.
+
+*Example*:
+```
+[
+  ["FUNCTION", "MY_FUNCTION", "$ARG1", "$ARG2", [
+    ["LOG", "{{$ARG1}} and {{$ARG2}}"]
+  ],
+  ["MY_FUNCTION", "Hello", "World"]
+]
+
+
+# GET
+
+*Arguments*:
+1. `keyList` (list)
+
+Returns the value at the given `keyList` in the game state. Not commonly used due to the more convenient dot syntax.
+
+*Returns*:
+(any) The value.
+
+*Examples*:
+```
+["GET", ["cardById", "$ACTIVE_CARD_ID", "controller"]]
+```
+This is equivalent to:
+```
+"$GAME.cardById.$ACTIVE_CARD_ID.controller"
+```
+
+
+# GET_ALIAS
+
+*Arguments*:
+1. `playerI` (a string such as "player1" or "player2")
+
+*Returns*:
+(string) The alias corresponding to `playerI`.
+
+
+
+# GET_CARD
+
+*Arguments*:
+1. `cardId` (string)
+
+*Returns*:
+(card) The card with the given `cardId`.
+
+
+# GET_CARD_ID
+
+*Arguments*:
+1. `groupId` (string)
+2. `stackIndex` (number)
+3. `cardIndex` (number)
+
+Returns the card id at the given `cardIndex` in the stack with the given `groupId` and `stackIndex`. If the stack is null, it returns null.
+
+*Returns*:
+(string) The card id at the given index in the stack.
+
+*Examples*
+
+To get the top card id of your deck:
+```
+["GET_CARD_ID", "{{$PLAYER_N}}Deck", 0, 0]
+```
+
+This is equivalent to:
+```
+[
+  ["VAR", "$TOP_STACK_ID", "$GAME.groupById.{{$PLAYER_N}}Deck.stackIds.[0]"],
+  "$GAME.stackById.$TOP_STACK_ID.cardIds.[0]"
+]
+```
+or:
+```
+"$GAME.groupById.{{$PLAYER_N}}Deck.parentCardIds.[0]"
+```
+
+
+
+
+# GET_INDEX
+
+*Arguments*:
+1. list (list)
+2. value (number)
+
+*Returns*:
+(number) The index of the first occurrence of the given `value` in `list`.
+
+
+# GET_STACK_ID
+
+*Arguments*:
+1. `groupId` (string)
+2. `stackIndex` (number)
+
+Returns the stack id at the given `stackIndex` in the group with the given `groupId`. If the group is null, it returns null.
+
+*Returns*:
+(string) The stack id at the given index in the group.
+
+*Examples*
+
+To get the leftmost stack id in your play area (supposing it's a group with the id 'player1PlayArea'):
+```
+["GET_STACK_ID", "playArea", 0]
+```
+This is equivalent to:
+```
+"$GAME.groupById.{{$PLAYER_N}}Deck.stackIds.[0]"
+```
+
+
+
+# GREATER_EQUAL
+
+*Arguments*:
+1. `lhs` (number)
+2. `rhs` (number)
+
+*Returns*:
+(boolean) The result of the `>=` operation. Null values are treated as `0`.
+
+*Examples*:
+```
+["GREATER_EQUAL", 5, 5] => true
+["GREATER_EQUAL", 5, 4] => true
+["GREATER_EQUAL", 5, 6] => false
+["GREATER_EQUAL", 5, null] => false
+["GREATER_EQUAL", null, 5] => false
+["GREATER_EQUAL", null, null] => true
+```
+
+
+# GREATER_THAN
+
+*Arguments*:
+1. `lhs` (number)
+2. `rhs` (number)
+
+*Returns*:
+(boolean) The result of the `>` operation. Null values are treated as `0`.
+
+*Examples*:
+```
+["GREATER_THAN", 5, 5] => false
+["GREATER_THAN", 5, 4] => true
+["GREATER_THAN", 5, 6] => false
+["GREATER_THAN", 5, null] => true
+["GREATER_THAN", null, 5] => false
+["GREATER_THAN", null, null] => false
+```
+
+
+# INCREASE_VAL
+
+*Arguments*:
+1. `path` (string of keys separated by `/`)
+2. `delta` (number)
+
+Increases the value at the `path` by the `delta`. If the current value at `path` is `null`, it is treated as `0`.
+
+This function calls the `SET` function under the hood, so it will trigger automations listening to `path`.
+
+*Returns*:
+(game state) The game state with the value at `path` increased by `delta`.
+
+*Examples*:
+
+Increase the nummber of damage tokens on the active card by 5:
+```
+["DECREASE_VAL", "/cardById/$ACTIVE_CARD_ID/tokens/damage", 5]
+```
+
+
+
+# INCREASE_VAR
+
+*Arguments*:
+1. `varName` (string starting with `$`)
+2. `delta` (number)
+
+Increases the value of the variable with the given name by the given delta. If the current value of the variable is `null`, it is treated as `0`.
+
+*Returns*:
+(game state) The game state with the value of the variable with the given name increased by the given delta.
+
+
+# IN_LIST
+
+*Arguments*:
+1. `list` (list)
+2. `member` (any)
+
+*Returns*:
+(boolean) `true` if the member is in the list, `false` otherwise.
+
+
+# IN_STRING
+
+*Arguments*:
+1. `container` (string)
+2. `containee` (string)
+
+*Returns*:
+(boolean) `true` if `containee` is a substring of `container`, `false` otherwise. If `container == containee`, it returns `true`.
+
+
+# JOIN_STRING
+
+*Arguments*:
+1. `left` (string)
+2. `right` (string)
+
+Concatenates the two strings together. If either string is null, it is treated as an empty string.
+
+*Returns*:
+(string) The result of the concatenation.
+
+
+# LENGTH
+
+*Arguments*:
+1. `stringOrList` (string | list)
+
+*Returns*:
+(number) The length of the string or list.
+
+
+
+# LESS_EQUAL
+
+*Arguments*:
+1. `lhs` (number)
+2. `rhs` (number)
+
+*Returns*:
+(boolean) The result of the `<=` operation. Null values are treated as `0`.
+
+*Examples*:
+```
+["LESS_EQUAL", 5, 5] => true
+["LESS_EQUAL", 5, 4] => false
+["LESS_EQUAL", 5, 6] => true
+["LESS_EQUAL", 5, null] => false
+["LESS_EQUAL", null, 5] => true
+["LESS_EQUAL", null, null] => true
+```
+
+
+# LESS_THAN
+
+*Arguments*:
+1. `lhs` (number)
+2. `rhs` (number)
+
+*Returns*:
+(boolean) The result of the `<` operation. Null values are treated as `0`.
+
+*Examples*:
+```
+["LESS_THAN", 5, 5] => false
+["LESS_THAN", 5, 4] => false
+["LESS_THAN", 5, 6] => true
+["LESS_THAN", 5, null] => false
+["LESS_THAN", null, 5] => true
+["LESS_THAN", null, null] => false
+```
+
+
+# LIST
+
+*Arguments*:
+Any number of arguments
+
+In DragnLang, the 'LIST' operation is used to create a list of values. For example:
+```
+["VAR", "$MY_LIST", ["LIST", 1, 2, 3]]
+```
+Will assign the value `[1, 2, 3]` to the variable `$MY_LIST`. The reason we cannot do:
+```
+["VAR", "$MY_LIST", [1, 2, 3]]
+```
+Is because DragnLang is a lisp-like language, and the first element following each `[` is the operation to be performed.
+So this would likely crash because it would attempt to call the function `1` with the arguments `2` and `3` and assign the result to `$MY_LIST`, which is not what we want.
+
+*Returns*:
+(list) A list containing the results of evaluating each argument.
+
+*Examples*:
+```
+[
+  ["VAR", "$MY_LIST", ["LIST", 1, 2, 3]],
+  ["FOR_EACH_VAL", "$VAL", "$MY_LIST", ["LOG", "$VAL"]]
+]
+```
+
+
+# LOAD_CARDS
+
+*Arguments*:
+1. `loadListId` (string): The id of a pre-built deck to load. Must be present in `gameDef.preBuiltDecks`.
+
+*Returns*:
+(game state) The game with the cards from the pre-built deck loaded.
+
+
+# LOG
+
+*Arguments*:
+Any number of string arguments.
+
+Concatenates all messages and adds them as a line in the log.
+
+*Returns*:
+(game state) The game state with the messages added to the log.
+
+*Example*:
+```
+[
+  ["LOG", "$ALIAS_N", " added 1 damage token to ", "$ACTIVE_CARD.currentFace.name"],
+  ["INCREASE_VAL", "/cardById/$ACTIVE_CARD_ID/currentFace/tokens/damage", 1]
+]
+```
+It is often more convenient to write logs as a single string using the `{{}}` syntax. The following example is equivalent to the previous one:
+```
+[
+  ["LOG", "{{$ALIAS_N}} added 1 damage token to {{$ACTIVE_CARD.currentFace.name}}"],
+  ["INCREASE_VAL", "/cardById/$ACTIVE_CARD_ID/currentFace/tokens/damage", 1]
+]
+```
+
+
+
+
+# LOG_DEV
+
+*Arguments*:
+1. `value` (any)
+
+Logs `value` to the console. Only for local development purposes.
+
+*Returns*:
+(game state) The game state.
+
+
+# LOOK_AT
+
+*Arguments*:
+1. `playerI` (string like "player1")
+2. `groupId` (string)
+3. `topN` (number)
+4. `visibility` (boolean)
+
+Opens up the browse window for the given player, and sets the visibility of the top N cards in the group to the given value.
+
+To show all cards in the group, set `topN` to `-1`.
+
+To hide the browse window and hide the cards from the player, set `groupId` to `null` and `visibility` to `false`.
+
+*Returns*:
+(game state) The game state with the specified browse window opened.
+
+*Examples*:
+[
+  ["LOG", "{{$ALIAS_N}} is looking at the top 5 cards of {{/groupById/$MY_GROUP_ID/label}}."],
+  ["LOOK_AT", "$PLAYER_N", "$MY_GROUP_ID", 5, true]
+]
+```
+
+
+
+# MAP
+
+*Arguments*:
+1. `inputList` (list)
+2. `functionName` (string, all caps)
+
+Take the input list and returns an equal-sized list where the `ith` element is the result of function_name being called on element `i` of `inputList`. The function must take exactly 1 argument.
+
+*Returns*:
+(list) The result of the map operation.
+
+*Examples*:
+```
+[
+  ["VAR", "$MY_LIST", ["LIST", 1, 2, 3]],
+  ["MAP", "$MY_LIST", "MULTIPLY_BY_TWO"]
+]
+```
+Assuming you have `MULTIPLY_BY_TWO` defined, this would return:
+```
+[2, 4, 6]
+```
+
+
+# MOVE_CARD
+
+*Arguments*:
+1. `cardId` (string)
+2. `destGroupId` (string)
+3. `destStackIndex` (number)
+4. `destCardIndex` (number, optional, defaults to 0)
+5. `options` (object, optional)
+
+Moves the card with the given `cardId` to a new stack inserted at position `destStackIndex` of `destGroupId`. A `stackIndex` of -1 will insert the new stack at the end of the group.
+
+If `destCardIndex` is provided, the card is inserted at that index within the stack. To attach the card to the back of a stack, set `destCardIndex` to -1. Not that if you are setting this to a value other than 0, you must also provide {"combine": true} in the `options` object, as you are combining this card with an existing stack.
+
+The `options` object can contain the following properties:
+- `combine` (boolean): If true, the card will be combined with the stack at `destStackIndex` instead of inserting a new stack.
+- `allowFlip` (boolean): If false, the card will ignore the `onCardEnter.currentSide` setting of whatever group it is moving to.
+
+*Returns*:
+(game state) The game state with the card moved.
+
+*Examples*:
+
+Move the active card to the top of its associated discard pile:
+```
+["MOVE_CARD", "$ACTIVE_CARD_ID", "$ACTIVE_CARD.discardGroupId", 0]
+```
+Move the active card to the bottom of its associated deck:
+```
+["MOVE_CARD", "$ACTIVE_CARD_ID", "$ACTIVE_CARD.deckGroupId", -1]
+```
+Move the active card to the rightmost place in your play area (assuming you have groups called "player1PlayArea", "player2PlayArea", etc.)
+```
+["MOVE_CARD", "$ACTIVE_CARD_ID", "{{$PLAYER_N}}PlayArea", -1]
+```
+Attach the active card to the back of the stack at index 0 of the your play area:
+```
+["MOVE_CARD", "$ACTIVE_CARD_ID", "{{$PLAYER_N}}PlayArea", 0, -1, {"combine": true}]
+```
+Move the top of your deck to your play area without flipping it:
+```
+["MOVE_CARD", "$GAME.groupById.{{$PLAYER_N}}Deck.parentCardIds.[0]", "{{$PLAYER_N}}PlayArea", -1, 0, {"allowFlip": false}]
+```
+
+
+
+# MOVE_STACK
+
+*Arguments*:
+1. `stackId` (string)
+2. `destGroupId` (string)
+3. `destStackIndex` (number)
+4. `options` (object) (optional)
+
+Takes the stack with the given `stackId` and inserts it into the group with the given `destGroupId` at stack index `destStackIndex`.
+
+If `destStackIndex` is -1, the stack will be inserted at the end of the group.
+
+If the `options` object contains `{"combine": true}`, then instead of inserting it at `destStackIndex`, the stack will be attached to the back of the stack at `destStackIndex`.
+
+If the `options` object contains `{"allowFlip": false}`, then all the cards in the stack will ignore the `onCardEnter.currentSide` setting of whatever group they are moving to.
+
+*Returns*:
+(game state) The game state with the stack moved.
+
+*Examples*:
+
+Move the stack associated with the active card, with all its attachments, to the end of a group called `sharedSetAside`:
+```
+["MOVE_STACK", "$ACTIVE_CARD.stackId", "sharedSetAside", -1]
+```
+
+Move the stack associated with the active card to the beginning of a group called `player1Discard`:
+```
+["MOVE_STACK", "$ACTIVE_CARD.stackId", "player1Discard", 0]
+```
+Note that is `player1Discard` has the `"canHaveAttachments": false` property set, the stack taken apart when and all cards will be given their own stack.
+
+Also note that moving an entire stack to a discard in this way might not result in the intended behavior if you have cards in that stack that should be assigned to different discard piles. You may want to loop through the stack instead and discard each card to its associated discard pile.
+
+
+
+# MOVE_STACKS
+
+*Arguments*:
+1. `origGroupId` (string)
+2. `destGroupId` (string)
+3. `topN` (number, optional, defaults to the length of the stack)
+4. `position` (string, optional, defaults to "shuffle")
+5. `options` (object, optional)
+
+Moves the top `topN` stacks from the group with the given `origGroupId` to the group with the given `destGroupId`.
+
+If `topN` is `-1` or is greater than the number of stacks in the origin group, all stacks will be moved.
+
+The `position` argument can be one of the following:
+- "shuffle": The stacks are shuffled into the destination group.
+- "top": The stacks are inserted at the top of the destination group.
+- "bottom": The stacks are inserted at the bottom of the destination group.
+
+If the `position` argument is not provided, the default is "shuffle". For a row of cards in play, "top" is the leftmost position and "bottom" is the rightmost position.
+
+The `options` object can contain the following properties:
+- `allowFlip` (boolean): If false, the cards will ignore the `onCardEnter.currentSide` setting of whatever group they are moving to.
+
+*Returns*:
+(game state) The game state with the stacks moved.
+
+*Examples*:
+
+Move the top 3 stacks from the group called `sharedSetAside` to the group called `player1Discard`:
+```
+["MOVE_STACKS", "sharedSetAside", "player1Discard", 3, "top"]
+```
+Move all stacks from the group called `player1Discard` to bottom of the group called `player1Deck`:
+```
+["MOVE_STACKS", "player1Discard", "player1Deck", -1, "bottom"]
+```
+Shuffle all stacks from the group called `player1Discard` into the group called `player1Deck`:
+```
+["MOVE_STACKS", "player1Discard", "player1Deck", -1]
+```
+Move 10 stacks from the group called `player1Deck` to the rightmost of the group called `player1PlayArea` without flipping the cards:
+```
+["MOVE_STACKS", "player1Deck", "player1PlayArea", 10, "bottom", {"allowFlip": false}]
+```
+
+
+# MULTIPLY
+
+*Arguments*:
+1. `lhs` (number)
+2. `rhs` (number)
+
+Multiplies the two numbers together. If either number is `null`, it is treated as `0`.
+
+*Returns*:
+(number) The result of the multiplication.
+
+*Examples*:
+
+Multiply 3 by 4:
+```
+["MULTIPLY", 3, 4]
+```
+Multiply the value of the variable `X` by 5:
+```
+["MULTIPLY", "$X", 5]
+```
+
+
+# NEXT_PLAYER
+
+*Arguments*:
+1. `currentPlayerI` (string like "player1")
+
+Returns the next player in the game, based on the number of players in the game.
+
+
+*Returns*:
+(string like "player2") The id of the next player.
+
+*Examples*:
+
+In a 2-player game:
+```
+["NEXT_PLAYER", "player1"] -> "player2"
+```
+In a 3-player game:
+```
+["NEXT_PLAYER", "player2"] -> "player3"
+```
+In a 3-player game:
+```
+["NEXT_PLAYER", "player3"] -> "player1"
+```
+In a 1-player game:
+```
+["NEXT_PLAYER", "player1"] -> "player1"
+```
+
+
+
+# NOT
+
+*Arguments*:
+1. `value` (boolean)
+
+Returns the logical NOT of `value`.
+
+*Returns*:
+(boolean) The result of the NOT operation.
+
+*Examples*:
+
+Check if the value of the variable `X` is not true:
+```
+["NOT", "$X"]
+```
+
+
+# NOT_EQUAL
+
+*Arguments*:
+1. `lhs` (any)
+2. `rhs` (any)
+
+Returns `true` if the two values are not equal, `false` otherwise.
+
+*Returns*:
+(boolean) The result of the comparison.
+
+*Examples*:
+
+Check if the value of the variable `X` is not equal to 5:
+```
+["NOT_EQUAL", "$X", 5]
+```
+
+
+# OBJ_GET_BY_PATH
+
+*Arguments*:
+1. `object` (object)
+2. `keyList` (list of keys, like `["LIST", "tokens", "damage"]`)
+
+Returns the value at the given `keyList` path in the object. If the path is invalid, returns `null`.
+
+This function is not normally used due to the convenience of the dot syntax for accessing object properties.
+
+*Returns*:
+(any) The value at the given path in the object.
+
+*Examples*:
+
+Check if the number of damage tokesn on the active card equals or exceeeds its hitPoints
+```
+["GREATER_EQUAL",
+  ["OBJ_GET_BY_PATH",  "$ACTIVE_CARD", ["LIST", "tokens", "damage"]],
+  ["OBJ_GET_BY_PATH",  "$ACTIVE_CARD", ["LIST", "hitPoints"]]
+]
+```
+This is equivalent to the dot syntax:
+```
+["GREATER_EQUAL",
+  "$ACTIVE_CARD.tokens.damage",
+  "$ACTIVE_CARD.hitPoints"
+]
+```
+
+
+
+# OBJ_GET_VAL
+
+*Arguments*:
+1. `object` (object)
+2. `key` (string)
+
+Returns the value of the given `key` in the given `object`.
+
+This is normally not used due to the convenience of the dot syntax for accessing object properties.
+
+*Returns*:
+(any) The value of the given key in the object.
+
+*Examples*:
+
+If the active card has a rotation on 90, set it to 0:
+```
+["COND",
+  ["EQUAL", ["OBJ_GET_VAL", "$ACTIVE_CARD", "rotation"], 90],
+  [
+    ["LOG", "{{$ALIAS_N}} rotated {{$ACTIVE_FACE.name}} back to 0"]
+    ["SET", "/cardById/$ACTIVE_CARD_ID/rotation", 0]
+  ]
+]
+```
+This is equivalent to the dot syntax:
+```
+["COND",
+  ["EQUAL", "$ACTIVE_CARD.rotation", 90],
+  [
+    ["LOG", "{{$ALIAS_N}} rotated {{$ACTIVE_FACE.name}} back to 0"]
+    ["SET", "/cardById/$ACTIVE_CARD_ID/rotation", 0]
+  ]
+]
+```
+
+
+# OBJ_SET_VAL
+
+*Arguments*:
+1. `object` (object)
+2. `key` (string)
+3. `value` (any)
+
+Sets the value of the given `key` in the given `object` to `value`.
+
+This function is not often used, because setting an object's value in this way will not update that object in the game state. It is only useful for updating the value of a temporary object.
+
+*Returns*:
+(object) The object with the value set.
+
+*Examples*:
+
+The following will ***not*** have the intended effect. It will return the active card object with the rotation modified. It will not return an updated game state with the card's rotation modified.
+```
+["OBJ_SET_VAL", "$ACTIVE_CARD", "rotation", 90]
+```
+To update a card's property and return the new game state you must use the `SET`, `INCREASE_VAL`, or `DECREASE_VAL` operations:
+```
+["SET", "/cardById/$ACTIVE_CARD_ID/rotation", 90]
+```
+
+
+
+
+# ONE_CARD
+
+*Arguments*:
+1. `varialeName` (string)
+2. `condition` (DragnLang code)
+
+Searches through the cards in an arbitrary order and returns the first card it finds that matches the condition. As it loops through the cards, it will assign each card to the variable name given in the first argument. This variable can then be used to reference the card in the condition.
+
+If no card is found that matches the condition, this function will return `null`.
+
+*Returns*:
+(object) The first card that matches the condition.
+
+*Examples*:
+
+Find a card in the game that has the `"suit": "spades"` and `"value": "Queen"` properties on its side A face:
+```
+["ONE_CARD",
+  "$CARD",
+  ["AND",
+    ["EQUAL", "$CARD.suit", "spades"],
+    ["EQUAL", "$CARD.value", "Queen"]
+  ]
+]
+```
+
+Find a card in the game that has the `"suit": "spades"` and `"value": "Queen"` properties, and log whether it is in play or not.
+```
+[
+  ["VAR", "$MATCHED_CARD", ["ONE_CARD",
+    "$CARD",
+    ["AND",
+      ["EQUAL", "$CARD.suit", "spades"],
+      ["EQUAL", "$CARD.value", "Queen"]
+    ]
+  ]],
+  ["COND",
+    ["AND",
+      ["NOT_EQUAL", "$MATCHED_CARD", null],
+      ["EQUAL", "$MATCHED_CARD.inPlay", true]
+    ],
+    ["LOG", "Found card with suit spades and value Queen in play."],
+    ["TRUE"],
+    ["LOG", "Did not find card with suit spades and value Queen in play."]
+  ]
+]
+
+
+# OR
+
+*Arguments*:
+Any number of boolean values
+
+Returns true if any of the values are true, false otherwise.
+
+*Returns*:
+(boolean) The result of the OR operation.
+
+*Examples*:
+
+Check if the value of the variable `X` is true or the value of the variable `Y` is true:
+```
+["OR", "$X", "$Y"]
+```
+Check if the value of the variable `X` is true or the value of the variable `Y` is true or the value of the variable `Z` is true:
+```
+["OR", "$X", "$Y", "$Z"]
+```
+
+
+# POINTER
+
+*Arguments*:
+1. `code` (DragnLang code)
+
+Creates a pointer to a `code` and does not evaluate `code` right away. Useful for creating lambdas or other functions that need to be evaluated later.
+
+To call the code that was passed in, use the `"ACTION_LIST"` function to evaluate the code and get the result.
+
+*Returns*:
+(DragnLang code) The code that was passed in.
+
+*Examples*:
+[
+  ["VAR", "$LAZY_ADD", ["POINTER", ["ADD", "$A", "$B"]]],
+  ["VAR", "$A", 5],
+  ["VAR", "$B", 3],
+  ["VAR", "$RESULT", ["ACTION_LIST", "$LAZY_ADD"]],
+  ["LOG", "$RESULT"], // Logs 8
+  ["VAR", "$B", 20],
+  ["VAR", "$RESULT", ["ACTION_LIST", "$LAZY_ADD"]],
+  ["LOG", "$RESULT"], // Logs 25
+]
+
+
+# PREV
+
+*Arguments*:
+None
+
+Returns the game state before the current game state. This function can only be used in `gameDef.automation`, and is used to see whether a value being `SET` has changed.
+
+*Returns*:
+(object) The game state before the current game state.
+
+*Examples*:
+
+In `gameDef.automation`:
+```
+{
+  "_comment": "Recompute the threat in the staging area when a card is flipped",
+  "type": "trigger",
+  "listenTo": ["/cardById/*/currentSide"],
+  "condition": ["AND",
+                  ["EQUAL", "$TARGET.groupId", "sharedStagingArea"],
+                  ["NOT_EQUAL", "$TARGET.currentSide", ["PREV", "$TARGET.currentSide"]]
+              ],
+  "then": ["COMPUTE_STAGING_THREAT"]
+},
+
+
+# PROCESS_MAP
+
+*Arguments*:
+1. `object` (object)
+
+Normally, when DragnLang evaluates an object, it returns that raw object. This function will return an object where each value has been processed as if it were DragnLang code.
+
+*Returns*:
+(object) The processed object.
+
+*Examples*:
+
+```
+[
+  ["VAR", "$B", 2],
+  ["VAR", "$OBJ1", {"a": 1, "b": "$B"}],
+  ["LOG", "$OBJ1"], // {"a": 1, "b": "$B"}
+  ["LOG", ["PROCESS_MAP", "$OBJ1"]] // {"a": 1, "b": 2}
+]
+```
+
+
+
+# PROMPT
+
+*Arguments*:
+1. `targetPlayerI` (string like "player1") or `targetPlayerList` (list of such strings)
+2. `promptId` (string)
+
+Prompts the given player(s) with the prompt corresponding to `promptId`, as defined in `gameDef.prompts`.
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Assuming that in `gameDef.prompts` you have a prompt with the id `chooseTargetPlayer` that prompts the player to choose a target player, you can show this prompt to player1:
+```
+["PROMPT", "player1", "chooseTargetPlayer"]
+```
+Show a prompt to player1 and player2 to choose a target player:
+```
+["PROMPT", ["LIST", "player1", "player2"], "chooseTargetPlayer"]
+```
+Show a prompt to all players to choose a target player (using the built-in `$PLAYER_ORDER` variable to get the list of players in order of their turn):
+```
+["PROMPT", "$PLAYER_ORDER", "chooseTargetPlayer"]
+```
+
+
+# PROMPT_ADD_OPTION
+
+*Arguments*:
+1. `targetPlayerI` (string like "player1") or `targetPlayerList` (list of such strings)
+2. `label` (string)
+3. `hotkey` (string)
+4. `promptCode` (DragnLang code)
+
+Adds an option to the most recent prompt for the given player(s).
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Assuming player1 currently has a prompt to let them press `1` to "Deal 1 damage to player 2", and you want to add an option to allow them to press `5` to deal 5 damage instead:
+```
+["PROMPT_ADD_OPTION",
+  "player1",
+  "Deal 5 damage to player 2",
+  "5",
+  [
+    ["LOG", ["GET_ALIAS", "player1"], " dealt 5 damage to ", ["GET_ALIAS", "player2"]],
+    ["DECREASE_VAL", "/playerData/player2/health", 5]
+  ]
+]
+```
+
+
+# RANDOM_INT
+
+*Arguments*:
+1. `min` (integer)
+2. `max` (integer)
+
+Returns a random integer between `min` and `max`, inclusive.
+
+*Returns*:
+(integer) The random integer.
+
+
+# REMOVE_FROM_LIST_BY_VALUE
+
+*Arguments*:
+1. `list` (list)
+2. `value` (any)
+
+Removes all occurrences of `value` from `list`.
+
+*Returns*:
+(list) The updated list.
+
+
+# RESET_INDEX
+
+*Arguments*:
+None
+
+Calls "SET" on the current stackIndex and cardIndex of each card in the game, triggering any automations that listen to those values.
+
+The built-in move functions like `MOVE_CARD` and `MOVE_STACK` update the `stackIndex` and `cardIndex` of cards automatically, but don't use `SET` while doing so, so automations that are listening to those values won't trigger. This function can be used after a card moves to trigger those automations manually.
+
+*Returns*:
+(game state) The game state.
+
+
+# SET
+
+*Arguments*:
+1. `path` (string of keys separated by `/`)
+2. `value` (any)
+
+Sets the value at the given path in the game state. Triggers an automation that is listening to `path`.
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Set the value of `player1`'s `hitPoints` to 20:
+```
+["SET", "/playerData/player1/hitPoints", 20]
+```
+Set the number of damage tokens on the active card to 0:
+```
+["SET", "/cardById/$ACTIVE_CARD_ID/tokens/damage", 0]
+```
+Make a facedown active card visible to the player that triggered the action list:
+```
+["SET", "/cardById/$ACTIVE_CARD_ID/peeking/$PLAYER_N", true]
+```
+
+
+
+
+# SET_LAYOUT
+
+*Arguments*:
+1. `playerI` (string like "player1")
+2. `layoutId` (string matching a layout id in `gameDef.layouts`)
+
+Sets the layout of the given player to the layout with the given id. If `playerI` is "shared", the layout for all players and spectators is updated.
+
+The shared layout (visible to spectators) is found at `/layout` and the player-specific layout is found at `/playerData/playerI/layout`.
+
+The shared layout id is found at `/layoutId` and the player-specific layout id is found at `/playerData/playerI/layoutId`.
+
+*Returns*:
+(game state) The updated game state.
+
+
+# SHUFFLE_BOTTOM_X
+
+*Arguments*:
+1. `groupId` (string)
+2. `x` (integer)
+
+Shuffles the bottom `x` cards of the group with the given ID.
+
+*Returns*:
+(game state) The updated game state.
+
+
+# SHUFFLE_GROUP
+
+*Arguments*:
+1. `groupId` (string)
+
+Shuffles the cards in the group with the given ID.
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Shuffle the cards in the group with the ID `player1Deck`:
+```
+["SHUFFLE_GROUP", "player1Deck"]
+```
+
+
+# SHUFFLE_LIST
+
+*Arguments*:
+1. `list` (list)
+
+Shuffles the given list.
+
+*Returns*:
+(list) The shuffled list.
+
+*Examples*:
+
+Get a random list of players
+```
+["SHUFFLE_LIST", ["LIST", "player1", "player2", "player3", "player4"]]
+```
+Or
+```
+["SHUFFLE_LIST", "$PLAYER_ORDER"]
+```
+
+
+# SHUFFLE_TOP_X
+
+*Arguments*:
+1. `groupId` (string)
+2. `x` (integer)
+
+Shuffles the top `x` cards of the group with the given ID.
+
+*Returns*:
+(game state) The updated game state.
+
+
+# SUBSTRING
+
+*Arguments*:
+1. `string` (string)
+2. `start` (integer)
+3. `length` (integer)
+
+Returns a substring of the given string, starting at the given index and with the given length.
+
+*Returns*:
+(string) The substring.
+
+
+
+# SUBTRACT
+
+*Arguments*:
+1. `lhs` (number)
+2. `rhs` (number)
+
+Subtracts the second number from the first. If either number is null, it is treated as 0.
+
+*Returns*:
+(number) The result of the subtraction.
+
+
+# TARGET
+
+*Arguments*:
+1. `cardId` (string)
+
+Shorthand for `["SET", "/cardById/cardId/targeting/$PLAYER_N", true]`
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Target the active card with the ID `card1`:
+```
+["TARGET", "$ACTIVE_CARD_ID"]
+```
+
+
+# TRUE
+
+*Arguments*:
+None
+
+*Returns*:
+`true`
+
+*Examples*:
+
+```
+["COND",
+  ["FALSE"],
+  ["LOG", "This will not get logged"],
+  ["TRUE"]
+  ["LOG", "This will get logged"]
+]
+```
+
+
+# UNSET
+
+*Arguments*:
+1. `path` (string of keys separated by `/`)
+
+Removes the key and is associated value at the given path in the game state. Does not trigger any automations.
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+```
+[
+  ["SET", "/playerData/player1/hitPoints", 20],
+  ["LOG", ["EQUAL", "$GAME.playerData.player1.hitPoints", 20]], // true
+  ["UNSET", "/playerData/player1/hitPoints"],
+  ["LOG", ["EQUAL", "$GAME.playerData.player1.hitPoints", null]] // true
+]
+```
+
+
+
+# UPDATE_LAYOUT
+
+*Arguments*:
+1. `path` (string of keys separated by `/`)
+2. `value` (any)
+
+Updates the shared layout and each player's layout at the given path to the given value.
+
+For example, if `path` is `"/layout/regions/sharedMainDeck/groupId"` and the value is `"sharedDeck2"`, it will update the shared layout at `"/layout/regions/sharedMainDeck/groupId"` to `"sharedDeck2"` and each player's layout at `"/playerData/playerI/layout/regions/sharedMainDeck/groupId"` to `"sharedDeck2"`.
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+```
+["UPDATE_LAYOUT", "/layout/regions/sharedMainDeck/groupId", "sharedDeck2"]
+```
+
+
+# UPDATE_ROOM_NAME
+
+*Arguments*:
+1. `name` (string)
+
+Updates the name of the room with the given name.
+
+*Returns*:
+(game state) The updated game state.
+
+
+# UPDATE_VAR
+
+*Arguments*:
+1. `varName` (string beginning with `$`)
+2. `value` (any)
+
+Updates the value of the variable with the given name.
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Update the value of the variable `X` to 5:
+```
+[
+  ["VAR", "$X", 5],
+  ["LOG", "$X"], // 5
+  ["UPDATE_VAR", "$X", 10],
+  ["LOG", "$X"] // 10
+]
+```
+You also overwrite the variable with a new `VAR` operation. This works when at the same or lower/child scope, but if you want to update a variable in a higher/parent scope, you need to use `UPDATE_VAR`.
+```
+[
+  ["VAR", "$X", 5],
+  ["LOG", "$X"], // 5
+  [
+    ["VAR", "$X", 10],
+    ["LOG", "$X"] // 10
+  ]],
+  ["LOG", "$X"], // 5
+  [
+    ["UPDATE_VAR", "$X", 10],
+    ["LOG", "$X"] // 10
+  ],
+  ["LOG", "$X"] // 10
+]
+```
+
+
+
+# VAR
+
+*Arguments*:
+1. `varName` (string beginning with `$`)
+2. `value` (any)
+
+Defines a local variable with the given name and value. This variable can only be accessed within the current scope or lower/child scopes.
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Define a variable `X` with the value 5:
+```
+["VAR", "$X", 5]
+```
+Scoping:
+```
+[
+  ["VAR", "$X", 5],
+  [
+    ["VAR", "$Y", 10],
+    ["LOG", "$X"], // 5
+    ["LOG", "$Y"] // 10
+  ],
+  ["LOG", "$X"], // 5
+  ["LOG", "$Y"] // Error: Y is not defined
+]
+```
+
+
+# WHILE
+
+*Arguments*:
+1. `condition` (DragnLang code)
+2. `code` (DragnLang code)
+
+Executes `code` while `condition` is `true`.
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Simple counter:
+```
+[
+  ["VAR", "$X", 0],
+  ["WHILE",
+    ["LESS_THAN", "$X", 5],
+    [
+      ["LOG", "$X"],
+      ["UPDATE_VAR", "$X", ["ADD", "$X", 1]]
+    ]
+  ]
+]
+```
+
+Define a function "DISCARD_UNTIL", which discards cards from a group until a specific kind of card is on top:
+```
+[
+  ["FUNCTION", "DISCARD_UNTIL", "$GROUP_ID", "$COND", [
+    ["VAR", "$CARD_ID", "$GAME.groupById.$GROUP_ID.parentCardIds.[0]"],
+    ["VAR", "$CARD", "$GAME.cardById.$CARD_ID"],
+    ["WHILE",
+      ["AND",
+        ["NOT", ["ACTION_LIST", "$COND"]],
+        ["GREATER_THAN", ["LENGTH", "$GAME.groupById.$GROUP_ID.stackIds"], 1]
+      ],
+      [
+        ["MOVE_CARD", "$CARD_ID", "$CARD.discardGroupId", 0],
+        ["UPDATE_VAR", "$CARD_ID", "$GAME.groupById.$GROUP_ID.parentCardIds.[0]"],
+        ["UPDATE_VAR", "$CARD", "$GAME.cardById.$CARD_ID"]
+      ]
+    ]
+  ]]
+]
+```
+This function can be used by defining a `$COND` as a pointer to some code:
+```
+  ["VAR", "$COND",
+    ["POINTER",
+      ["EQUAL", "$CARD.sides.A.type", "Enemy"]
+    ]
+  ]
+```
+Then called like this:
+```
+["DISCARD_UNTIL", "sharedEncounterDeck", "$COND"]
+```
