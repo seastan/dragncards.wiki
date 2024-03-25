@@ -1,4 +1,4 @@
-# ABILITY
+### "ABILITY"
 
 *Arguments*:
 1. `card_id`
@@ -10,7 +10,7 @@ Gets the card's databaseId and calls the ability DragnLang code as defined in `g
 (game state) The game state after executing the ability code.
 
 
-# ABORT
+### "ABORT"
 
 *Arguments*:
 Any number of string arguments
@@ -21,7 +21,7 @@ Aborts all game state changes performed during the current backend process and h
 (game state) The game state as it was prior to the most recent backend process, with sting arguments concatenated as an error message.
 
 
-# ACTION_LIST
+### "ACTION_LIST"
 
 *Arguments*:
 1. `actionListId` (string) or `actionList` (DragnLang code)
@@ -32,7 +32,7 @@ If provided a string, gets the DragnLang code from `gameDef.actionLists`. Then e
 (any) The result of the DragnLang code.
 
 
-# ADD
+### "ADD"
 
 *Arguments*:
 1. `lhs` (number)
@@ -44,7 +44,7 @@ Adds the two numbers together. If either number is null, it is treated as 0.
 (number) The result of the addition.
 
 
-# AND
+### "AND"
 
 *Arguments*:
 Any number of boolean arguments
@@ -53,7 +53,7 @@ Any number of boolean arguments
 (boolean) The result of the 'AND' operation.
 
 
-# APPEND
+### "APPEND"
 
 *Arguments*:
 1. `list1` (list)
@@ -65,7 +65,7 @@ Appends `list2` to `list1`. If the first list is null, it is treated as an empty
 (list) The result of the append operation.
 
 
-# ATTACH_CARD
+### "ATTACH_CARD"
 
 *Arguments*:
 1. `cardId` (string)
@@ -77,7 +77,7 @@ Attaches the card with `cardId` to the card with `destCardId`.
 (game state) The game state with the card attached.
 
 
-# AT_INDEX
+### "AT_INDEX"
 
 *Arguments*:
 1. `list` (list)
@@ -89,7 +89,7 @@ Returns the element at the given index in the list. If the list is null, it retu
 (any) The element at the given index in the list.
 
 
-# CALC
+### "CALC"
 
 *Arguments*:
 1. `string` (string)
@@ -113,7 +113,7 @@ Evaluates the given string as a mathematical expression.
 
 
 
-# COND
+### "COND"
 
 *Arguments*:
 Any number of pairs of booleans and DragnLang code blocks
@@ -175,7 +175,7 @@ Any number of pairs of booleans and DragnLang code blocks
 ```
 
 
-# DECREASE_VAL
+### "DECREASE_VAL"
 
 *Arguments*:
 1. `path` (string of keys separated by `/`)
@@ -198,7 +198,7 @@ Decrease the nummber of damage tokens on the active card by 5:
 
 
 
-# DECREASE_VAR
+### "DECREASE_VAR"
 
 *Arguments*:
 1. `varName` (string starting with `$`)
@@ -210,7 +210,7 @@ Decreases the value of the variable with the given name by the given delta. If t
 (game state) The updated game state.
 
 
-# DEFINE
+### "DEFINE"
 
 *Arguments*:
 1. `varName` (string starting with `$`)
@@ -222,7 +222,7 @@ Defines a global variable with the given name and value. If the variable already
 (game state) The game state with the variable with the given name defined with the given value.
 
 
-# DEFINED
+### "DEFINED"
 
 *Arguments*:
 1. `varName` (string starting with `$`)
@@ -233,7 +233,7 @@ Returns `true` if the variable with the given name is defined, `false` otherwise
 (boolean) The result of the check.
 
 
-# DELETE_CARD
+### "DELETE_CARD"
 
 *Arguments*:
 1. `cardId` (string)
@@ -244,7 +244,7 @@ Deletes the card with `cardId` from the game state. If the card is the only card
 (game state) The game state with the card deleted.
 
 
-# DIVIDE
+### "DIVIDE"
 
 *Arguments*:
 1. `dividend` (number)
@@ -256,7 +256,7 @@ Divides the `dividend` by the `divisor`. If either number is `null`, it is treat
 (number | null) The result of the division.
 
 
-# DRAW_CARD
+### "DRAW_CARD"
 
 *Arguments*:
 1. `num` (number)
@@ -268,7 +268,7 @@ Draws num cards from the `playerI`'s deck to their hand. If `playerI` is not pro
 (game state) The game state with the cards drawn.
 
 
-# EQUAL
+### "EQUAL"
 
 *Arguments*:
 1. `lhs` (any)
@@ -291,7 +291,7 @@ Compares the two values for equality.
 ```
 
 
-# ERROR
+### "ERROR"
 
 *Arguments*:
 1. `message` (string)
@@ -302,7 +302,7 @@ Adds an error message to the log.
 (game state) The game state with the error message added to the log.
 
 
-# FACEUP_NAME_FROM_CARD_ID
+### "FACEUP_NAME_FROM_CARD_ID"
 
 *Arguments*:
 1. `cardId` (string)
@@ -318,7 +318,7 @@ Gets the name of the faceup side of card `cardId`.
 ```
 
 
-# FACEUP_NAME_FROM_STACK_ID
+### "FACEUP_NAME_FROM_STACK_ID"
 
 *Arguments*:
 1. `stackId` (string)
@@ -329,7 +329,7 @@ Gets the name of the faceup side of the card on the top of the stack with `stack
 (string) The name of the faceup side of the card on the top of the stack with `stackId`.
 
 
-# FALSE
+### "FALSE"
 
 *Arguments*:
 None
@@ -349,7 +349,7 @@ None
 ```
 
 
-# FILTER_CARDS
+### "FILTER_CARDS"
 
 *Arguments*:
 1. `varName` (string starting with `$`)
@@ -381,7 +381,7 @@ Filters the cards in the game by the given condition. `varName` is the name of t
 
 
 
-# FOR_EACH_KEY_VAL
+### "FOR_EACH_KEY_VAL"
 
 *Arguments*:
 1. `keyName` (string starting with $)
@@ -423,7 +423,7 @@ If `sortOrder` is provided, it will be used to determine the sort order ("ASC" o
 
 
 
-# FOR_EACH_START_STOP_STEP
+### "FOR_EACH_START_STOP_STEP"
 
 *Arguments*:
 1. `varName` (string starting with `$`)
@@ -455,7 +455,7 @@ Iterates over the numbers from `start` to `stop - 1`, incrementing by step each 
 ```
 
 
-# FOR_EACH_VAL
+### "FOR_EACH_VAL"
 
 *Arguments*:
 1. `valName` (string starting with $)
@@ -476,7 +476,7 @@ Iterates over the values in `list`, assigning each value to `valName`.
 ]
 
 
-# FUNCTION
+### "FUNCTION"
 
 *Arguments*:
 First argument: function_name (string, all caps)
@@ -500,7 +500,7 @@ It is recommended that you define all functions in advance in gameDef.functions 
 ]
 
 
-# GET
+### "GET"
 
 *Arguments*:
 1. `keyList` (list)
@@ -520,7 +520,7 @@ This is equivalent to:
 ```
 
 
-# GET_ALIAS
+### "GET_ALIAS"
 
 *Arguments*:
 1. `playerI` (a string such as "player1" or "player2")
@@ -530,7 +530,7 @@ This is equivalent to:
 
 
 
-# GET_CARD
+### "GET_CARD"
 
 *Arguments*:
 1. `cardId` (string)
@@ -539,7 +539,7 @@ This is equivalent to:
 (card) The card with the given `cardId`.
 
 
-# GET_CARD_ID
+### "GET_CARD_ID"
 
 *Arguments*:
 1. `groupId` (string)
@@ -573,7 +573,7 @@ or:
 
 
 
-# GET_INDEX
+### "GET_INDEX"
 
 *Arguments*:
 1. list (list)
@@ -583,7 +583,7 @@ or:
 (number) The index of the first occurrence of the given `value` in `list`.
 
 
-# GET_STACK_ID
+### "GET_STACK_ID"
 
 *Arguments*:
 1. `groupId` (string)
@@ -607,7 +607,7 @@ This is equivalent to:
 
 
 
-# GREATER_EQUAL
+### "GREATER_EQUAL"
 
 *Arguments*:
 1. `lhs` (number)
@@ -627,7 +627,7 @@ This is equivalent to:
 ```
 
 
-# GREATER_THAN
+### "GREATER_THAN"
 
 *Arguments*:
 1. `lhs` (number)
@@ -647,7 +647,7 @@ This is equivalent to:
 ```
 
 
-# INCREASE_VAL
+### "INCREASE_VAL"
 
 *Arguments*:
 1. `path` (string of keys separated by `/`)
@@ -669,7 +669,7 @@ Increase the nummber of damage tokens on the active card by 5:
 
 
 
-# INCREASE_VAR
+### "INCREASE_VAR"
 
 *Arguments*:
 1. `varName` (string starting with `$`)
@@ -681,7 +681,7 @@ Increases the value of the variable with the given name by the given delta. If t
 (game state) The game state with the value of the variable with the given name increased by the given delta.
 
 
-# IN_LIST
+### "IN_LIST"
 
 *Arguments*:
 1. `list` (list)
@@ -691,7 +691,7 @@ Increases the value of the variable with the given name by the given delta. If t
 (boolean) `true` if the member is in the list, `false` otherwise.
 
 
-# IN_STRING
+### "IN_STRING"
 
 *Arguments*:
 1. `container` (string)
@@ -701,7 +701,7 @@ Increases the value of the variable with the given name by the given delta. If t
 (boolean) `true` if `containee` is a substring of `container`, `false` otherwise. If `container == containee`, it returns `true`.
 
 
-# JOIN_STRING
+### "JOIN_STRING"
 
 *Arguments*:
 1. `left` (string)
@@ -713,7 +713,7 @@ Concatenates the two strings together. If either string is null, it is treated a
 (string) The result of the concatenation.
 
 
-# LENGTH
+### "LENGTH"
 
 *Arguments*:
 1. `stringOrList` (string | list)
@@ -723,7 +723,7 @@ Concatenates the two strings together. If either string is null, it is treated a
 
 
 
-# LESS_EQUAL
+### "LESS_EQUAL"
 
 *Arguments*:
 1. `lhs` (number)
@@ -743,7 +743,7 @@ Concatenates the two strings together. If either string is null, it is treated a
 ```
 
 
-# LESS_THAN
+### "LESS_THAN"
 
 *Arguments*:
 1. `lhs` (number)
@@ -763,7 +763,7 @@ Concatenates the two strings together. If either string is null, it is treated a
 ```
 
 
-# LIST
+### "LIST"
 
 *Arguments*:
 Any number of arguments
@@ -791,7 +791,7 @@ So this would likely crash because it would attempt to call the function `1` wit
 ```
 
 
-# LOAD_CARDS
+### "LOAD_CARDS"
 
 *Arguments*:
 1. `loadListId` (string): The id of a pre-built deck to load. Must be present in `gameDef.preBuiltDecks`.
@@ -800,7 +800,7 @@ So this would likely crash because it would attempt to call the function `1` wit
 (game state) The game with the cards from the pre-built deck loaded.
 
 
-# LOG
+### "LOG"
 
 *Arguments*:
 Any number of string arguments.
@@ -828,7 +828,7 @@ It is often more convenient to write logs as a single string using the `{{}}` sy
 
 
 
-# LOG_DEV
+### "LOG_DEV"
 
 *Arguments*:
 1. `value` (any)
@@ -839,7 +839,7 @@ Logs `value` to the console. Only for local development purposes.
 (game state) The game state.
 
 
-# LOOK_AT
+### "LOOK_AT"
 
 *Arguments*:
 1. `playerI` (string like "player1")
@@ -865,7 +865,7 @@ To hide the browse window and hide the cards from the player, set `groupId` to `
 
 
 
-# MAP
+### "MAP"
 
 *Arguments*:
 1. `inputList` (list)
@@ -889,7 +889,7 @@ Assuming you have `MULTIPLY_BY_TWO` defined, this would return:
 ```
 
 
-# MOVE_CARD
+### "MOVE_CARD"
 
 *Arguments*:
 1. `cardId` (string)
@@ -934,7 +934,7 @@ Move the top of your deck to your play area without flipping it:
 
 
 
-# MOVE_STACK
+### "MOVE_STACK"
 
 *Arguments*:
 1. `stackId` (string)
@@ -970,7 +970,7 @@ Also note that moving an entire stack to a discard in this way might not result 
 
 
 
-# MOVE_STACKS
+### "MOVE_STACKS"
 
 *Arguments*:
 1. `origGroupId` (string)
@@ -1016,7 +1016,7 @@ Move 10 stacks from the group called `player1Deck` to the rightmost of the group
 ```
 
 
-# MULTIPLY
+### "MULTIPLY"
 
 *Arguments*:
 1. `lhs` (number)
@@ -1039,7 +1039,7 @@ Multiply the value of the variable `X` by 5:
 ```
 
 
-# NEXT_PLAYER
+### "NEXT_PLAYER"
 
 *Arguments*:
 1. `currentPlayerI` (string like "player1")
@@ -1071,7 +1071,7 @@ In a 1-player game:
 
 
 
-# NOT
+### "NOT"
 
 *Arguments*:
 1. `value` (boolean)
@@ -1089,7 +1089,7 @@ Check if the value of the variable `X` is not true:
 ```
 
 
-# NOT_EQUAL
+### "NOT_EQUAL"
 
 *Arguments*:
 1. `lhs` (any)
@@ -1108,7 +1108,7 @@ Check if the value of the variable `X` is not equal to 5:
 ```
 
 
-# OBJ_GET_BY_PATH
+### "OBJ_GET_BY_PATH"
 
 *Arguments*:
 1. `object` (object)
@@ -1140,7 +1140,7 @@ This is equivalent to the dot syntax:
 
 
 
-# OBJ_GET_VAL
+### "OBJ_GET_VAL"
 
 *Arguments*:
 1. `object` (object)
@@ -1177,7 +1177,7 @@ This is equivalent to the dot syntax:
 ```
 
 
-# OBJ_SET_VAL
+### "OBJ_SET_VAL"
 
 *Arguments*:
 1. `object` (object)
@@ -1205,7 +1205,7 @@ To update a card's property and return the new game state you must use the `SET`
 
 
 
-# ONE_CARD
+### "ONE_CARD"
 
 *Arguments*:
 1. `varialeName` (string)
@@ -1253,7 +1253,7 @@ Find a card in the game that has the `"suit": "spades"` and `"value": "Queen"` p
 ]
 
 
-# OR
+### "OR"
 
 *Arguments*:
 Any number of boolean values
@@ -1275,7 +1275,7 @@ Check if the value of the variable `X` is true or the value of the variable `Y` 
 ```
 
 
-# POINTER
+### "POINTER"
 
 *Arguments*:
 1. `code` (DragnLang code)
@@ -1300,7 +1300,7 @@ To call the code that was passed in, use the `"ACTION_LIST"` function to evaluat
 ]
 
 
-# PREV
+### "PREV"
 
 *Arguments*:
 None
@@ -1326,7 +1326,7 @@ In `gameDef.automation`:
 },
 
 
-# PROCESS_MAP
+### "PROCESS_MAP"
 
 *Arguments*:
 1. `object` (object)
@@ -1349,7 +1349,7 @@ Normally, when DragnLang evaluates an object, it returns that raw object. This f
 
 
 
-# PROMPT
+### "PROMPT"
 
 *Arguments*:
 1. `targetPlayerI` (string like "player1") or `targetPlayerList` (list of such strings)
@@ -1376,7 +1376,7 @@ Show a prompt to all players to choose a target player (using the built-in `$PLA
 ```
 
 
-# PROMPT_ADD_OPTION
+### "PROMPT_ADD_OPTION"
 
 *Arguments*:
 1. `targetPlayerI` (string like "player1") or `targetPlayerList` (list of such strings)
@@ -1405,7 +1405,7 @@ Assuming player1 currently has a prompt to let them press `1` to "Deal 1 damage 
 ```
 
 
-# RANDOM_INT
+### "RANDOM_INT"
 
 *Arguments*:
 1. `min` (integer)
@@ -1417,7 +1417,7 @@ Returns a random integer between `min` and `max`, inclusive.
 (integer) The random integer.
 
 
-# REMOVE_FROM_LIST_BY_VALUE
+### "REMOVE_FROM_LIST_BY_VALUE"
 
 *Arguments*:
 1. `list` (list)
@@ -1429,7 +1429,7 @@ Removes all occurrences of `value` from `list`.
 (list) The updated list.
 
 
-# RESET_INDEX
+### "RESET_INDEX"
 
 *Arguments*:
 None
@@ -1442,7 +1442,7 @@ The built-in move functions like `MOVE_CARD` and `MOVE_STACK` update the `stackI
 (game state) The game state.
 
 
-# SET
+### "SET"
 
 *Arguments*:
 1. `path` (string of keys separated by `/`)
@@ -1471,7 +1471,7 @@ Make a facedown active card visible to the player that triggered the action list
 
 
 
-# SET_LAYOUT
+### "SET_LAYOUT"
 
 *Arguments*:
 1. `playerI` (string like "player1")
@@ -1487,7 +1487,7 @@ The shared layout id is found at `/layoutId` and the player-specific layout id i
 (game state) The updated game state.
 
 
-# SHUFFLE_BOTTOM_X
+### "SHUFFLE_BOTTOM_X"
 
 *Arguments*:
 1. `groupId` (string)
@@ -1499,7 +1499,7 @@ Shuffles the bottom `x` cards of the group with the given ID.
 (game state) The updated game state.
 
 
-# SHUFFLE_GROUP
+### "SHUFFLE_GROUP"
 
 *Arguments*:
 1. `groupId` (string)
@@ -1517,7 +1517,7 @@ Shuffle the cards in the group with the ID `player1Deck`:
 ```
 
 
-# SHUFFLE_LIST
+### "SHUFFLE_LIST"
 
 *Arguments*:
 1. `list` (list)
@@ -1539,7 +1539,7 @@ Or
 ```
 
 
-# SHUFFLE_TOP_X
+### "SHUFFLE_TOP_X"
 
 *Arguments*:
 1. `groupId` (string)
@@ -1551,7 +1551,7 @@ Shuffles the top `x` cards of the group with the given ID.
 (game state) The updated game state.
 
 
-# SUBSTRING
+### "SUBSTRING"
 
 *Arguments*:
 1. `string` (string)
@@ -1565,7 +1565,7 @@ Returns a substring of the given string, starting at the given index and with th
 
 
 
-# SUBTRACT
+### "SUBTRACT"
 
 *Arguments*:
 1. `lhs` (number)
@@ -1577,7 +1577,7 @@ Subtracts the second number from the first. If either number is null, it is trea
 (number) The result of the subtraction.
 
 
-# TARGET
+### "TARGET"
 
 *Arguments*:
 1. `cardId` (string)
@@ -1595,7 +1595,7 @@ Target the active card with the ID `card1`:
 ```
 
 
-# TRUE
+### "TRUE"
 
 *Arguments*:
 None
@@ -1615,7 +1615,7 @@ None
 ```
 
 
-# UNSET
+### "UNSET"
 
 *Arguments*:
 1. `path` (string of keys separated by `/`)
@@ -1638,7 +1638,7 @@ Removes the key and is associated value at the given path in the game state. Doe
 
 
 
-# UPDATE_LAYOUT
+### "UPDATE_LAYOUT"
 
 *Arguments*:
 1. `path` (string of keys separated by `/`)
@@ -1658,7 +1658,7 @@ For example, if `path` is `"/layout/regions/sharedMainDeck/groupId"` and the val
 ```
 
 
-# UPDATE_ROOM_NAME
+### "UPDATE_ROOM_NAME"
 
 *Arguments*:
 1. `name` (string)
@@ -1669,7 +1669,7 @@ Updates the name of the room with the given name.
 (game state) The updated game state.
 
 
-# UPDATE_VAR
+### "UPDATE_VAR"
 
 *Arguments*:
 1. `varName` (string beginning with `$`)
@@ -1711,7 +1711,7 @@ You also overwrite the variable with a new `VAR` operation. This works when at t
 
 
 
-# VAR
+### "VAR"
 
 *Arguments*:
 1. `varName` (string beginning with `$`)
@@ -1743,7 +1743,7 @@ Scoping:
 ```
 
 
-# WHILE
+### "WHILE"
 
 *Arguments*:
 1. `condition` (DragnLang code)
