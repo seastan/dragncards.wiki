@@ -1361,6 +1361,8 @@ To call the code that was passed in, use the `"ACTION_LIST"` function to evaluat
 (DragnLang code) The code that was passed in.
 
 *Examples*:
+
+```
 [
   ["VAR", "$LAZY_ADD", ["POINTER", ["ADD", "$A", "$B"]]],
   ["VAR", "$A", 5],
@@ -1371,6 +1373,7 @@ To call the code that was passed in, use the `"ACTION_LIST"` function to evaluat
   ["VAR", "$RESULT", ["ACTION_LIST", "$LAZY_ADD"]],
   ["LOG", "$RESULT"], // Logs 25
 ]
+```
 
 ---
 
@@ -1397,7 +1400,8 @@ In `gameDef.automation`:
                   ["NOT_EQUAL", "$TARGET.currentSide", ["PREV", "$TARGET.currentSide"]]
               ],
   "then": ["COMPUTE_STAGING_THREAT"]
-},
+}
+```
 
 ---
 
