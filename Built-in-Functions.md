@@ -409,7 +409,7 @@ Filters the cards in the game by the given condition. `varName` is the name of t
 *Arguments*:
 1. `keyName` (string starting with $)
 2. `valName` (string starting with $)
-3. `obj (object)
+3. `obj` (object)
 4. `function` (actionList)
 5. `sortProp` (string) (optional)
 6. `sortOrder` (string) (optional)
@@ -423,13 +423,18 @@ If `sortOrder` is provided, it will be used to determine the sort order ("ASC" o
 *Returns*:
 (any) The result of the successive calling of the function on each key-value pair.
 
-*Example*:
+*Examples*:
+
+Log the name of each card in the game:
 ```
 [
   ["FOR_EACH_KEY_VAL", "$CARD_ID", "$CARD", "$GAME.cardById, [
     ["LOG", "{{$CARD_ID}}: {{$CARD.currentFace.name}}"]
   ]
 ]
+```
+
+Readies any cards that are rotated 90 degrees:
 ```
 [
   ["FOR_EACH_KEY_VAL", "$CARD_ID", "$CARD", "$GAME.cardById, [
@@ -516,7 +521,8 @@ It is recommended that you define all functions in advance in gameDef.functions 
 *Returns*:
 (game state) The game state with the new function defined.
 
-*Example*:
+*Examples*:
+
 ```
 [
   ["FUNCTION", "MY_FUNCTION", "$ARG1", "$ARG2", [
@@ -524,6 +530,7 @@ It is recommended that you define all functions in advance in gameDef.functions 
   ],
   ["MY_FUNCTION", "Hello", "World"]
 ]
+```
 
 ---
 
