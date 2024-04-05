@@ -116,7 +116,7 @@ Some examples:
 - `$ACTIVE_CARD_ID`: Evaluates to the id of the card that was being hovered over by `$PLAYER_N` when they triggered the backend process.
 - `$ACTIVE_CARD`: Evaluates to the card object corresponding to `$ACTIVE_CARD_ID`. 
 
-The full list of these are found in the [Built-in Variables documentation](https://github.com/seastan/dragncards/wiki/Built-in-Functions). Built-in variables are defined globally and are therefore available from within any action list called during the backend process.
+The full list of these are found in the [Built-in Variables documentation](https://github.com/seastan/dragncards/wiki/Built%E2%80%90in-Variables). Built-in variables are defined globally and are therefore available from within any action list called during the backend process.
 
 For example, to decrease the `hitPoints`` of the player triggering the backend process by 1:
 ```["DECREASE_VAL", "/playerData/$PLAYER_N/hitPoints", 1]```
