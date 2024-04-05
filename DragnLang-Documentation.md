@@ -2,7 +2,7 @@
 
 The language used to automate game functions in DragnCards is a custom language called DragnLang. It is designed so that it can be written directly in your `.json` game files. It comes built-in with most basic functions needed to manipulate the state of a card game, and provides a method for defining your own funtions for more complex tasks.
 
-### Functions
+## Functions
 
 The syntax to call a function in DragnLang is a list, where the first element of the list is the name of a function and the remaining elements are the arguments to that function. If you are familiar with LISP, DragnLang's syntax may be somewhat familiar to you.
 
@@ -32,7 +32,7 @@ Functions can be nested:
 ```
 Returns `false`.
 
-### Actions
+## Actions
 
 To manilulate te game state, you must perform an action. Actions are functions that return a game state. The return values for each built-in function are listed in the function documentation.
 
@@ -46,7 +46,7 @@ This action will return a game state where the card with id `abc123` has been mo
 ["MOVE_CARD", "abc123", "player1Deck", 0]
 ```
 
-### Action List
+## Action List
 
 The core of DragnLang is the "action list": a list of actions (so a list of lists) that you want to perform on the game state.
 
@@ -63,7 +63,7 @@ In the above action list, the `LOG` action is performed first, resulting in a ga
 > Best practice: Most of the time, you should place a `LOG` action before calling one or more non-`LOG` actions, rather than after. This is because if you have automation that is triggered by your non-`LOG` statement, and that automation produces its own log statements, you will still maintain proper chronilogical ordering of your log.
 
 
-### Variables
+## Variables
 
 Variables in DragnLang must begin with a `$` and can be set using the `VAR` action.
 
@@ -104,7 +104,7 @@ You can define a global variable that is accessible at any scope using `DEFINE`.
 ]
 ```
 
-## Backend Process
+# Backend Process
 
 When a player triggers an action list by pressing a hotkey or a button, the action list is sent to the server backend to be evaluated. The final result of this action list is then broadcast to all players and their clients are updated accordingly. This is known as the "backend process". At the beginning of a backend process, any variable that may have been set during other backend processes are cleared. In addition, several built-in variables are set, such as:
 
@@ -123,7 +123,7 @@ For example, to decrease the `hitPoints`` of the player triggering the backend p
 Or to set the rotation of the card being highlighted to 90:
 ```["SET", "/cardById/$ACTIVE_CARD_ID/rotation", 90]```
 
-## String Pre-processing Using `{{}}`
+# String Pre-processing Using `{{}}`
 
 When a string argument in DragnLang is evaluated, it first undergoes a preprocessing step, where variables contained inside `{{}}` are evaluated and the results are inserted in the place of the `{{}}`. 
 
@@ -137,7 +137,7 @@ If `$PLAYER_N` in this case is `player2`, the pre-processing would simplify this
 ```["MOVE_CARD", "$GAME.groupById.player2Deck.parentCardIds.[0], "player2Discard", 0]```
 
 
-## Example Action Lists:
+# Example Action Lists:
 
 **Flip the active card**
 ```
