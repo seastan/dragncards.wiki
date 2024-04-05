@@ -34,7 +34,7 @@ Returns `false`.
 
 ## Actions
 
-To manipulate the game state, you must perform an action. Actions are functions that return a game state. The return values for each built-in function are listed in the (function documentation)[https://github.com/seastan/dragncards/wiki/Built-in-Functions].
+To manipulate the game state, you must perform an action. Actions are functions that return a game state. The return values for each built-in function are listed in the [function documentation](https://github.com/seastan/dragncards/wiki/Built-in-Functions).
 
 Here is an example of an action. It will return a game state where a message `Hello World!` has been added to the log.
 ```
@@ -104,7 +104,7 @@ You can define a global variable that is accessible at any scope using `DEFINE`.
 ]
 ```
 
-# Backend Process
+## Backend Process
 
 When a player triggers an action list by pressing a hotkey or a button, the action list is sent to the server backend to be evaluated. The final result of this action list is then broadcast to all players and their clients are updated accordingly. This is known as the "backend process". At the beginning of a backend process, any variable that may have been set during other backend processes are cleared. In addition, several built-in variables are set, such as:
 
@@ -116,7 +116,7 @@ Some examples:
 - `$ACTIVE_CARD_ID`: Evaluates to the id of the card that was being hovered over by `$PLAYER_N` when they triggered the backend process.
 - `$ACTIVE_CARD`: Evaluates to the card object corresponding to `$ACTIVE_CARD_ID`. 
 
-The full list of these are found in the Built-in Variables documentation. Built-in variables are defined globally and are therefore available from within any action list called during the backend process.
+The full list of these are found in the [Built-in Variables documentation](https://github.com/seastan/dragncards/wiki/Built-in-Functions). Built-in variables are defined globally and are therefore available from within any action list called during the backend process.
 
 For example, to decrease the `hitPoints`` of the player triggering the backend process by 1:
 ```["DECREASE_VAL", "/playerData/$PLAYER_N/hitPoints", 1]```
