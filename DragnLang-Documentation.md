@@ -137,11 +137,11 @@ Before the `LOG` function is called the string argument will be pre-processed, a
 
 This can be helpful in working with groups corresponding to the player that triggered the backend process (`$PLAYER_N`). To discard the top card of that player's deck into that player's discard, you could do:
 
-```["MOVE_CARD", "$GAME.groupById.{{$PLAYER_N}}Deck.parentCardIds.[0], "{{$PLAYER_N}}Discard", 0]```
+```["MOVE_CARD", "$GAME.groupById.{{$PLAYER_N}}Deck.parentCardIds.[0]", "{{$PLAYER_N}}Discard", 0]```
 
 If `$PLAYER_N` in this case is `player2`, the pre-processing would simplify this to:
 
-```["MOVE_CARD", "$GAME.groupById.player2Deck.parentCardIds.[0], "player2Discard", 0]```
+```["MOVE_CARD", "$GAME.groupById.player2Deck.parentCardIds.[0]", "player2Discard", 0]```
 
 
 # Example Action Lists:
