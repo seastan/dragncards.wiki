@@ -34,7 +34,7 @@ Returns `false`.
 
 ## Actions
 
-To manilulate te game state, you must perform an action. Actions are functions that return a game state. The return values for each built-in function are listed in the function documentation.
+To manipulate the game state, you must perform an action. Actions are functions that return a game state. The return values for each built-in function are listed in the (function documentation)[https://github.com/seastan/dragncards/wiki/Built-in-Functions].
 
 Here is an example of an action. It will return a game state where a message `Hello World!` has been added to the log.
 ```
