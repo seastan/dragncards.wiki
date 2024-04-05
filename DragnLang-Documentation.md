@@ -119,21 +119,28 @@ Some examples:
 The full list of these are found in the [Built-in Variables documentation](https://github.com/seastan/dragncards/wiki/Built%E2%80%90in-Variables). Built-in variables are defined globally and are therefore available from within any action list called during the backend process.
 
 For example, to decrease the `hitPoints`` of the player triggering the backend process by 1:
+
 ```["DECREASE_VAL", "/playerData/$PLAYER_N/hitPoints", 1]```
+
 Or to set the rotation of the card being highlighted to 90:
+
 ```["SET", "/cardById/$ACTIVE_CARD_ID/rotation", 90]```
 
-# String Pre-processing Using `{{}}`
+## String Pre-processing Using `{{}}`
 
 When a string argument in DragnLang is evaluated, it first undergoes a preprocessing step, where variables contained inside `{{}}` are evaluated and the results are inserted in the place of the `{{}}`. 
 
 Consider:
 ```["LOG", "{{$ALIAS_N}} flipped {{$ACTIVE_CARD.sides.A.name}} facedown."]```
+
 Before the `LOG` function is called the string argument will be pre-processed, and the variables inside `{{}}` will be resolved and inserted into the string. So the log statement might read something like `MyUser123 flipped Queen of Spades facedown.`
 
 This can be helpful in working with groups corresponding to the player that triggered the backend process (`$PLAYER_N`). To discard the top card of that player's deck into that player's discard, you could do:
+
 ```["MOVE_CARD", "$GAME.groupById.{{$PLAYER_N}}Deck.parentCardIds.[0], "{{$PLAYER_N}}Discard", 0]```
+
 If `$PLAYER_N` in this case is `player2`, the pre-processing would simplify this to:
+
 ```["MOVE_CARD", "$GAME.groupById.player2Deck.parentCardIds.[0], "player2Discard", 0]```
 
 
