@@ -24,7 +24,7 @@ Every .tsv must have at least the following columns:
 
 ### Other columns
 
-The remaining columns are up to you. You can add any number of columns describing various aspects of the card. These properties will be granted to the card when loaded into a game. Note that all data types are treated as strings by default. You can override this by using `gameDef.cardProperties`. 
+The remaining columns are up to you. You can add any number of columns describing various aspects of the card. These properties will be granted to the card when loaded into a game. Note that all data types are treated as strings by default. You can override this by using `gameDef.faceProperties`. 
 
 ### Examples
 
