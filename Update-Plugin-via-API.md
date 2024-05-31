@@ -9,7 +9,7 @@ There are multiple methods for updating your plugin via API:
 
 ```tar -czf jsons.tar.gz <JSON_DIRECTORY>; curl -X POST https://beta.dragncards.com/api/plugin-repo-update -F "repo_url=<GITHUB_REPO_URL>" -F "file=@jsons.tar.gz";```
 
-This will create an archive of your json files and sent them to DragnCards. Note that this method allows for your jsons to be stored in a deeply nested directory structure if you prefer to organize them that way (it will search through the whole structure for json files).
+This will create an archive of your json files and send them to DragnCards. Note that this method allows for your jsons to be stored in a deeply nested directory structure if you prefer to organize them that way (it will search through the whole structure for json files).
 
 For example, for the dragncards-lotrlcg-plugin, for steps 3 & 4 I would do:
 
