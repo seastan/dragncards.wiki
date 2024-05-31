@@ -1,6 +1,6 @@
 There are multiple methods for updating your plugin via API:
 
-### From the Command Line
+## From the Command Line
 
 1. Update your plugin on DragnCards to include the GitHub URL to your repository.
 2. Open a room for your plugin.
@@ -24,7 +24,7 @@ tar -czf jsons.tar.gz jsons; curl -X POST https://beta.dragncards.com/api/plugin
 **This method also works for local instances of the DragnCards website. If you are running DragnCards locally, just replace with `https://beta.dragncards.com` with `http://localhost:3000`.**
 
 
-### Via GitHub actions
+## Via GitHub actions
 
 1. Update your plugin on DragnCards to include the GitHub URL to your repository.
 2. Open a room for your plugin.
