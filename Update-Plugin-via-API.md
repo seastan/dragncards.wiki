@@ -21,7 +21,7 @@ tar -czf jsons.tar.gz jsons; curl -X POST https://beta.dragncards.com/api/plugin
 
 5. In your open DragnCards room, a message will appear that an update has been received, and you can press a hotkey to refresh your plugin and your game with the latest changes. Check out the hotkey menu for another hotkey that will enable the refreshes to trigger automatically. These messages only appear to plugin creators - other players with open rooms will not notice an update and will not be able to refresh your plugin.
 
-**This method also works for local instances of the DragnCards website. If you are running DragnCards locally, just replace with `https://beta.dragncards.com` with `http://localhost:3000`.**
+**This method also works for local instances of the DragnCards website. If you are running DragnCards locally, just replace with `https://beta.dragncards.com` with `http://localhost:4000`.**
 
 
 ## Via GitHub actions
