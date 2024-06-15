@@ -122,6 +122,19 @@ Evaluates the given string as a mathematical expression.
 
 ---
 
+### "CHOOSE_N"
+
+*Arguments*:
+1. `list` (list)
+2. `n` (integer)
+
+Returns a random selection of `n` elements of `list`, without replacement. If `n` is greater than the length of `list`, it returns the entire list in a random order.
+
+*Returns*:
+(list) The random sublist.
+
+---
+
 ### "COND"
 
 *Arguments*:
@@ -570,10 +583,14 @@ This is equivalent to:
 ### "GET_CARD"
 
 *Arguments*:
-1. `cardId` (string)
+1. `groupId` (string)
+2. `stackIndex` (number)
+3. `cardIndex` (number)
+
+Returns the card at the given `cardIndex` in the stack with the given `groupId` and `stackIndex`. If the stack is null, it returns null.
 
 *Returns*:
-(card) The card with the given `cardId`.
+(card) The card.
 
 ---
 
@@ -620,6 +637,40 @@ or:
 
 *Returns*:
 (number) The index of the first occurrence of the given `value` in `list`.
+
+---
+
+### "GET_LOAD_LIST"
+
+*Arguments*:
+1. `loadListId` (string)
+
+Takes either the id of a pre-built deck to load (must be present in `gameDef.preBuiltDecks`) and returns a load list.
+The returned list can be manipulated before being passed to `LOAD_CARDS`.
+
+*Returns*:
+(list) The game with the cards from the pre-built deck loaded.
+
+*Examples*:
+
+Get the load list for `starterDeck`:
+```
+["GET_LOAD_LIST", "starterDeck"]
+```
+
+Example return value:
+```
+[
+  %{"databaseId" => "da365fcc-385e-4824-901a-30381b769561", "loadGroupId" => "player1Deck", "quantity" => 1},
+  %{"databaseId" => "4c4cccd3-576a-41f1-8b6c-ba11b4cc3d4b", "loadGroupId" => "player1Play1", "quantity" => 1}
+]
+```
+
+Load a random card from the `starterDeck`:
+```
+["LOAD_CARDS", ["CHOOSE_N", ["GET_LOAD_LIST", "starterDeck"], 1]]
+```
+
 
 ---
 
@@ -846,10 +897,29 @@ So this would likely crash because it would attempt to call the function `1` wit
 ### "LOAD_CARDS"
 
 *Arguments*:
-1. `loadListId` (string): The id of a pre-built deck to load. Must be present in `gameDef.preBuiltDecks`.
+1. `loadListId` (string) or `loadList` (list)
+
+Takes either the id of a pre-built deck to load (must be present in `gameDef.preBuiltDecks`) or a raw load list.
 
 *Returns*:
 (game state) The game with the cards from the pre-built deck loaded.
+
+*Examples*:
+
+Load a pre-built deck with the id `starterDeck`:
+```
+["LOAD_CARDS", "starterDeck"]
+```
+
+Load a raw list of cards:
+```
+["LOAD_CARDS",
+  ["LIST",
+    %{"databaseId" => "da365fcc-385e-4824-901a-30381b769561", "loadGroupId" => "player1Deck", "quantity" => 1},
+    %{"databaseId" => "4c4cccd3-576a-41f1-8b6c-ba11b4cc3d4b", "loadGroupId" => "player1Play1", "quantity" => 1}
+  ]
+]
+```
 
 ---
 
@@ -906,7 +976,7 @@ Opens up the browse window for the given player, and sets the visibility of the 
 
 To show all cards in the group, set `topN` to `-1`.
 
-To hide the browse window and hide the cards from the player, set `groupId` to `null` and `visibility` to `false`.
+To hide the browse window and hide the cards from the player, see `STOP_LOOKING`.
 
 *Returns*:
 (game state) The game state with the specified browse window opened.
@@ -1007,7 +1077,7 @@ Takes the stack with the given `stackId` and inserts it into the group with the 
 
 If `destStackIndex` is -1, the stack will be inserted at the end of the group.
 
-If the `options` object contains `{"combine": true}`, then instead of inserting it at `destStackIndex`, the stack will be attached to the back of the stack at `destStackIndex`.
+If the `options` object contains `{"combine": "left"|"right"|"top"|"bottom"}`, then instead of inserting it at `destStackIndex`, the stack will be attached to the back of the stack at `destStackIndex` in the direction specified.
 
 If the `options` object contains `{"allowFlip": false}`, then all the cards in the stack will ignore the `onCardEnter.currentSide` setting of whatever group they are moving to.
 
@@ -1642,6 +1712,24 @@ Shuffles the top `x` cards of the group with the given ID.
 
 ---
 
+### "STOP_LOOKING"
+
+*Arguments*:
+1. `playerI` (string like "player1")
+2. `option` (string, optional, defaults to "hide")
+
+Closes the browse window for the given player. By default it sets that player's visibility of all cards in the group to false, but
+if `option` is `keepPeeking`, it keeps the visibility of the cards as it was when the browse window was opened.
+
+To shuffle the cards in the group after closing the browse window, see `SHUFFLE_GROUP`.
+
+*Returns*:
+(game state) The game state with the browse window closed.
+
+
+
+---
+
 ### "SUBSTRING"
 
 *Arguments*:
@@ -1752,18 +1840,6 @@ For example, if `path` is `"/layout/regions/sharedMainDeck/groupId"` and the val
 ```
 ["UPDATE_LAYOUT", "/layout/regions/sharedMainDeck/groupId", "sharedDeck2"]
 ```
-
----
-
-### "UPDATE_ROOM_NAME"
-
-*Arguments*:
-1. `name` (string)
-
-Updates the name of the room with the given name.
-
-*Returns*:
-(game state) The updated game state.
 
 ---
 
