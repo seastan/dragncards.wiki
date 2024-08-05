@@ -10,4 +10,4 @@ To start, I recommend cloning an existing game definition and modifying it, rath
 
 To add custom automation to your plugin you will need to use DragnLang. Documentation for that can be found in the sidebar.
 
-# JSON Schema
+### [JSON Schema](https://github.com/seastan/dragncards/wiki/JSON-Schema)
