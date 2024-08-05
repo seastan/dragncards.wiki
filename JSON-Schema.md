@@ -2,41 +2,49 @@
 - **Description**: The game definition schema
 - **Type**: object
 
+## _gameDef.pluginName_
 #### `gameDef.pluginName`
 - **Description**: The name of the plugin
 - **Type**: string
 - **Required**: Yes
 
+## _gameDef.tutorialUrl_
 #### `gameDef.tutorialUrl`
 - **Description**: The URL of the tutorial
 - **Type**: string
 - **Required**: No
 
+## _gameDef.minPlayers_
 #### `gameDef.minPlayers`
 - **Description**: The minimum number of players
 - **Type**: integer
 - **Required**: Yes
 
+## _gameDef.maxPlayers_
 #### `gameDef.maxPlayers`
 - **Description**: The maximum number of players
 - **Type**: integer
 - **Required**: Yes
 
+## _gameDef.backgroundUrl_
 #### `gameDef.backgroundUrl`
 - **Description**: The URL of the background image
 - **Type**: string
 - **Required**: No
 
+## _gameDef.loadPreBuiltOnNewGame_
 #### `gameDef.loadPreBuiltOnNewGame`
 - **Description**: If set to true, it will open the pre-built deck menu when the game starts
 - **Type**: boolean
 - **Required**: No
 
+## _gameDef.vacantSeatOnNewGame_
 #### `gameDef.vacantSeatOnNewGame`
 - **Description**: If set to true, the user that created the room for the game will not be automatically seated in the player1 seat.
 - **Type**: boolean
 - **Required**: No
 
+## _gameDef.actionLists_
 #### `gameDef.actionLists`
 - **Description**: Predefined action lists that care called using hotkeys or clicking on buttons. The key is the actionListId.
 - **Type**: object
@@ -50,6 +58,7 @@
 - **Description**: An action list
 - **Type**: actionList
 
+## _gameDef.announcements_
 #### `gameDef.announcements`
 - **Description**: List of announcements that are displayed to users in the 'Create Room' lobby
 - **Type**: array
@@ -62,6 +71,7 @@
 - **Description**: A single announcement
 - **Type**: string
 
+## _gameDef.automation_
 #### `gameDef.automation`
 - **Description**: Automation settings
 - **Type**: object
@@ -222,6 +232,7 @@
 - **Type**: actionList
 - **Required**: No
 
+## _gameDef.browse_
 #### `gameDef.browse`
 - **Description**: Settings for the browse group feature
 - **Type**: object
@@ -260,6 +271,7 @@
 - **Description**: A property to search through. Example: 'name'
 - **Type**: any
 
+## _gameDef.cardBacks_
 #### `gameDef.cardBacks`
 - **Description**: Card back settings
 - **Type**: object
@@ -288,6 +300,7 @@
 - **Type**: string
 - **Required**: Yes
 
+## _gameDef.cardMenu_
 #### `gameDef.cardMenu`
 - **Description**: Settings for the card menu
 - **Type**: object
@@ -348,6 +361,7 @@
 - **Type**: code
 - **Required**: No
 
+## _gameDef.cardProperties_
 #### `gameDef.cardProperties`
 - **Description**: Card properties
 - **Type**: object
@@ -372,6 +386,7 @@
 - **Type**: any
 - **Required**: Yes
 
+## _gameDef.cardTypes_
 #### `gameDef.cardTypes`
 - **Description**: Card types. The key is the name of the card type.
 - **Type**: object
@@ -436,6 +451,7 @@
 - **Description**: A card type that this card type can only have as attachments
 - **Type**: string
 
+## _gameDef.clearTableOptions_
 #### `gameDef.clearTableOptions`
 - **Description**: Options for clearing the table
 - **Type**: array
@@ -458,6 +474,7 @@
 - **Type**: actionList
 - **Required**: Yes
 
+## _gameDef.closeRoomOptions_
 #### `gameDef.closeRoomOptions`
 - **Description**: Options for closing the room
 - **Type**: array
@@ -480,6 +497,7 @@
 - **Type**: actionList
 - **Required**: Yes
 
+## _gameDef.deckbuilder_
 #### `gameDef.deckbuilder`
 - **Description**: Settings for the deckbuilder
 - **Type**: object
@@ -564,6 +582,7 @@
 - **Type**: label
 - **Required**: Yes
 
+## _gameDef.deckMenu_
 #### `gameDef.deckMenu`
 - **Description**: Settings for the pre-built deck menu
 - **Type**: object
@@ -676,6 +695,7 @@
 - **Required**: Yes
 - **Allowed values**: `"gameDef.preBuiltDecks"`
 
+## _gameDef.defaultActions_
 #### `gameDef.defaultActions`
 - **Description**: Default actions to perform when a card is tapped in touch mode. The conditions are checked in order, and the first one that is met is displayed.
 - **Type**: array
@@ -709,6 +729,7 @@
 - **Required**: No
 - **Allowed values**: `"[\"top\", \"bottom\"]"`
 
+## _gameDef.faceProperties_
 #### `gameDef.faceProperties`
 - **Description**: Card face properties
 - **Type**: object
@@ -733,6 +754,7 @@
 - **Type**: selfType
 - **Required**: Yes
 
+## _gameDef.functions_
 #### `gameDef.functions`
 - **Description**: Plugin-defined functions that can be called in any action list. The key is the function name, for example 'SHUFFLE_PLAYER_I_DECK'.
 - **Type**: object
@@ -756,6 +778,7 @@
 - **Type**: code
 - **Required**: Yes
 
+## _gameDef.gameProperties_
 #### `gameDef.gameProperties`
 - **Description**: Game properties
 - **Type**: object
@@ -816,6 +839,7 @@
 - **Type**: string
 - **Required**: Yes
 
+## _gameDef.groupMenu_
 #### `gameDef.groupMenu`
 - **Description**: Settings for the group hamburger menu
 - **Type**: object
@@ -883,6 +907,7 @@
 - **Type**: actionList
 - **Required**: Yes
 
+## _gameDef.groupTypes_
 #### `gameDef.groupTypes`
 - **Description**: Group type definitions. Any properties of a group type that are defined will be passed onto any groups that are given that type.
 - **Type**: object
@@ -964,6 +989,7 @@
 - **Type**: actionList
 - **Required**: Yes
 
+## _gameDef.groups_
 #### `gameDef.groups`
 - **Description**: Group definitions
 - **Type**: object
@@ -1051,6 +1077,7 @@
 - **Type**: actionList
 - **Required**: Yes
 
+## _gameDef.hotkeys_
 #### `gameDef.hotkeys`
 - **Description**: 
 - **Type**: object
@@ -1142,6 +1169,7 @@
 - **Type**: label
 - **Required**: Yes
 
+## _gameDef.labels_
 #### `gameDef.labels`
 - **Description**: Labels used in the game. The [key] is the labelId, and it can be used for any label in the gameDef by referencing it via `id:labelId`. This is optional, and mainly used for localization. For example, if you have some button with the label 'Draw Card', you can instead define a label `drawCard: {'English': 'Draw Card', 'Spanish': 'Robar Carta'}` and then use `id:drawCard` as the label for the button.
 - **Type**: object
@@ -1155,6 +1183,7 @@
 - **Description**: undefined
 - **Type**: object
 
+## _gameDef.layoutMenu_
 #### `gameDef.layoutMenu`
 - **Description**: Layout menu options
 - **Type**: array
@@ -1183,6 +1212,7 @@
 - **Type**: any
 - **Required**: Yes
 
+## _gameDef.layouts_
 #### `gameDef.layouts`
 - **Description**: Layout definitions
 - **Type**: object
@@ -1412,6 +1442,7 @@
 - **Type**: boolean
 - **Required**: No
 
+## _gameDef.phases_
 #### `gameDef.phases`
 - **Description**: Phases of the game. The [key] is the phaseId.
 - **Type**: object
@@ -1435,6 +1466,7 @@
 - **Type**: string
 - **Required**: Yes
 
+## _gameDef.phaseOrder_
 #### `gameDef.phaseOrder`
 - **Description**: List of phaseIds in the order they should be displayed
 - **Type**: array
@@ -1447,6 +1479,7 @@
 - **Description**: The phaseId
 - **Type**: string
 
+## _gameDef.playerProperties_
 #### `gameDef.playerProperties`
 - **Description**: Player properties. The [key] is the player property name.
 - **Type**: object
@@ -1507,6 +1540,7 @@
 - **Type**: string
 - **Required**: Yes
 
+## _gameDef.pluginMenu_
 #### `gameDef.pluginMenu`
 - **Description**: 
 - **Type**: object
@@ -1538,6 +1572,7 @@
 - **Type**: actionList
 - **Required**: Yes
 
+## _gameDef.preBuiltDecks_
 #### `gameDef.preBuiltDecks`
 - **Description**: Pre-built decks. The [key] is the deck ID.
 - **Type**: object
@@ -1609,6 +1644,7 @@
 - **Type**: boolean
 - **Required**: No
 
+## _gameDef.preferences_
 #### `gameDef.preferences`
 - **Description**: User preferences.
 - **Type**: object
@@ -1642,6 +1678,7 @@
 - **Description**: undefined
 - **Type**: string
 
+## _gameDef.prompts_
 #### `gameDef.prompts`
 - **Description**: Plugin-defined prompts that can be called in any action list. The key is the prompt name, for example 'CHOOSE_PLAYER_I'.
 - **Type**: object
@@ -1704,6 +1741,7 @@
 - **Type**: actionList
 - **Required**: No
 
+## _gameDef.saveGame_
 #### `gameDef.saveGame`
 - **Description**: Settings for saving the game
 - **Type**: object
@@ -1726,6 +1764,7 @@
 - **Description**: Either a value or an actionList that returns a value
 - **Type**: any
 
+## _gameDef.spawnExistingCardModal_
 #### `gameDef.spawnExistingCardModal`
 - **Description**: Settings for the 'Spawn Existing Card' modal
 - **Type**: object
@@ -1759,6 +1798,7 @@
 - **Description**: The group ID
 - **Type**: string
 
+## _gameDef.stepReminderRegex_
 #### `gameDef.stepReminderRegex`
 - **Description**: List of step reminder regexes
 - **Type**: array
@@ -1786,6 +1826,7 @@
 - **Type**: string
 - **Required**: Yes
 
+## _gameDef.steps_
 #### `gameDef.steps`
 - **Description**: Steps of the game. The [key] is the stepId.
 - **Type**: object
@@ -1809,6 +1850,7 @@
 - **Type**: label
 - **Required**: Yes
 
+## _gameDef.stepOrder_
 #### `gameDef.stepOrder`
 - **Description**: List of stepIds in the order they should be displayed
 - **Type**: array
@@ -1821,6 +1863,7 @@
 - **Description**: The stepId
 - **Type**: string
 
+## _gameDef.textBoxes_
 #### `gameDef.textBoxes`
 - **Description**: Definitions for text boxes that can be appliet to layouts. The [key] is the textBoxId.
 - **Type**: object
@@ -1839,6 +1882,7 @@
 - **Type**: any
 - **Required**: Yes
 
+## _gameDef.tokens_
 #### `gameDef.tokens`
 - **Description**: Token definitions. The [key] is the token type.
 - **Type**: object
@@ -1892,6 +1936,7 @@
 - **Type**: boolean
 - **Required**: No
 
+## _gameDef.topBarCounters_
 #### `gameDef.topBarCounters`
 - **Description**: Top bar counters
 - **Type**: object
@@ -1957,6 +2002,7 @@
 - **Required**: Yes
 - **Allowed values**: `"gameDef.playerProperties"`
 
+## _gameDef.touchBar_
 #### `gameDef.touchBar`
 - **Description**: List of touch bar rows
 - **Type**: array
@@ -1969,6 +2015,7 @@
 - **Description**: A touch bar row, which is a list of touch bar buttons
 - **Type**: array
 
+## _gameDef.imageUrlPrefix_
 #### `gameDef.imageUrlPrefix`
 - **Description**: Object describing the prefix to add to image URLs. The [key] is the language. This can be used to reduce character count in the TSV if many URLs contain a similar prefix. It can be used for localization if your images are hosted in such a way that the the URLs for the same card in different languages have the save suffix but different prefix. Example: {'Default': 'https://hostingsite.com/English/', 'English': 'https://hostingsite.com/English/', 'French': 'https://hostingsite.com/French/'}
 - **Type**: object
