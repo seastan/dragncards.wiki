@@ -7,49 +7,42 @@
 - **Description**: The name of the plugin
 - **Type**: string
 - **Required**: Yes
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/pluginName.json)
 
 # `gameDef.tutorialUrl`
 - **Description**: The URL of the tutorial
 - **Type**: string
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/tutorialUrl.json)
 
 # `gameDef.minPlayers`
 - **Description**: The minimum number of players
 - **Type**: integer
 - **Required**: Yes
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/minPlayers.json)
 
 # `gameDef.maxPlayers`
 - **Description**: The maximum number of players
 - **Type**: integer
 - **Required**: Yes
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/maxPlayers.json)
 
 # `gameDef.backgroundUrl`
 - **Description**: The URL of the background image
 - **Type**: string
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/backgroundUrl.json)
 
 # `gameDef.loadPreBuiltOnNewGame`
 - **Description**: If set to true, it will open the pre-built deck menu when the game starts
 - **Type**: boolean
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/loadPreBuiltOnNewGame.json)
 
 # `gameDef.vacantSeatOnNewGame`
 - **Description**: If set to true, the user that created the room for the game will not be automatically seated in the player1 seat.
 - **Type**: boolean
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/vacantSeatOnNewGame.json)
 
 # `gameDef.actionLists`
 - **Description**: Predefined action lists that care called using hotkeys or clicking on buttons. The key is the actionListId.
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/actionLists.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/actionLists.json)
 
 #### `gameDef.actionLists.[key]`
 - **Description**: An action list
@@ -60,7 +53,7 @@
 - **Description**: List of announcements that are displayed to users in the 'Create Room' lobby
 - **Type**: array
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/announcements.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/announcements.json)
 
 #### `gameDef.announcements.[key]`
 - **Description**: A single announcement
@@ -71,7 +64,7 @@
 - **Description**: Automation settings
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/automation.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/automation.json)
 
 #### `gameDef.automation.postNewGameActionList`
 - **Description**: Action list that is called right after a new game is created
@@ -214,7 +207,7 @@
 - **Description**: Settings for the browse group feature
 - **Type**: object
 - **Required**: Yes
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/browse.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/browse.json)
 
 #### `gameDef.browse.filterPropertySideA`
 - **Description**: The property to filter on (only side A is supported). Example: 'type'
@@ -245,7 +238,7 @@
 - **Description**: Card back settings
 - **Type**: object
 - **Required**: Yes
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/cardBacks.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/cardBacks.json)
 
 #### `gameDef.cardBacks.[key]`
 - **Description**: A card back
@@ -271,7 +264,7 @@
 - **Description**: Settings for the card menu
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/cardMenu.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/cardMenu.json)
 
 #### `gameDef.cardMenu.moveToGroupIds`
 - **Description**: The group IDs to provide as options to move the card to
@@ -324,7 +317,7 @@
 - **Description**: Card properties
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/cardProperties.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/cardProperties.json)
 
 #### `gameDef.cardProperties.[key]`
 - **Description**: A card property
@@ -346,7 +339,7 @@
 - **Description**: Card types. The key is the name of the card type.
 - **Type**: object
 - **Required**: Yes
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/cardTypes.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/cardTypes.json)
 
 #### `gameDef.cardTypes.[key]`
 - **Description**: Details of the card type
@@ -405,7 +398,7 @@
 - **Description**: Options for clearing the table
 - **Type**: array
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/clearTableOptions.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/clearTableOptions.json)
 
 #### `gameDef.clearTableOptions.[key]`
 - **Description**: A clear table option
@@ -426,7 +419,7 @@
 - **Description**: Options for closing the room
 - **Type**: array
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/closeRoomOptions.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/closeRoomOptions.json)
 
 #### `gameDef.closeRoomOptions.[key]`
 - **Description**: The label of the option
@@ -447,7 +440,7 @@
 - **Description**: Settings for the deckbuilder
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/deckbuilder.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/deckbuilder.json)
 
 #### `gameDef.deckbuilder.addButtons`
 - **Description**: List of increment/decrement button values to add to the deckbuilder. Example: [1, 2, 3]
@@ -519,7 +512,7 @@
 - **Description**: Settings for the pre-built deck menu
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/deckMenu.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/deckMenu.json)
 
 #### `gameDef.deckMenu.subMenus`
 - **Description**: Second-level menus to display in the deck menu
@@ -618,7 +611,7 @@
 - **Description**: Default actions to perform when a card is tapped in touch mode. The conditions are checked in order, and the first one that is met is displayed.
 - **Type**: array
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/defaultActions.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/defaultActions.json)
 
 #### `gameDef.defaultActions.[key]`
 - **Description**: A default action
@@ -650,7 +643,7 @@
 - **Description**: Card face properties
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/faceProperties.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/faceProperties.json)
 
 #### `gameDef.faceProperties.[key]`
 - **Description**: A card face property. The key is the face property name.
@@ -672,7 +665,7 @@
 - **Description**: Plugin-defined functions that can be called in any action list. The key is the function name, for example 'SHUFFLE_PLAYER_I_DECK'.
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/functions.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/functions.json)
 
 #### `gameDef.functions.[key]`
 - **Description**: A plugin-defined function
@@ -698,7 +691,7 @@
 - **Description**: Game properties
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/gameProperties.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/gameProperties.json)
 
 #### `gameDef.gameProperties.[key]`
 - **Description**: A game property
@@ -754,7 +747,7 @@
 - **Description**: Settings for the group hamburger menu
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/groupMenu.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/groupMenu.json)
 
 #### `gameDef.groupMenu.peekAtTopN`
 - **Description**: List of options for the number of cards to peek at the top of the group. Example: [5, 10]
@@ -812,7 +805,7 @@
 - **Description**: Group type definitions. Any properties of a group type that are defined will be passed onto any groups that are given that type.
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/groupTypes.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/groupTypes.json)
 
 #### `gameDef.groupTypes.[key]`
 - **Description**: A group type
@@ -888,7 +881,7 @@
 - **Description**: Group definitions
 - **Type**: object
 - **Required**: Yes
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/groups.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/groups.json)
 
 #### `gameDef.groups.[key]`
 - **Description**: Definition of a group
@@ -970,7 +963,7 @@
 - **Description**: 
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/hotkeys.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/hotkeys.json)
 
 #### `gameDef.hotkeys.token`
 - **Description**: List of hotkeys for tokens
@@ -1052,7 +1045,7 @@
 - **Description**: Labels used in the game. The [key] is the labelId, and it can be used for any label in the gameDef by referencing it via `id:labelId`. This is optional, and mainly used for localization. For example, if you have some button with the label 'Draw Card', you can instead define a label `drawCard: {'English': 'Draw Card', 'Spanish': 'Robar Carta'}` and then use `id:drawCard` as the label for the button.
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/labels.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/labels.json)
 
 #### `gameDef.labels.[key]`
 - **Description**: 
@@ -1068,7 +1061,7 @@
 - **Description**: Layout menu options
 - **Type**: array
 - **Required**: Yes
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/layoutMenu.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/layoutMenu.json)
 
 #### `gameDef.layoutMenu.[key]`
 - **Description**: A layout menu option
@@ -1095,7 +1088,7 @@
 - **Description**: Layout definitions
 - **Type**: object
 - **Required**: Yes
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/layouts.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/layouts.json)
 
 #### `gameDef.layouts.[key]`
 - **Description**: Definition of a layout
@@ -1306,7 +1299,7 @@
 - **Description**: Phases of the game. The [key] is the phaseId.
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/phases.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/phases.json)
 
 #### `gameDef.phases.[key]`
 - **Description**: A phase of the game
@@ -1327,7 +1320,7 @@
 - **Description**: List of phaseIds in the order they should be displayed
 - **Type**: array
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/phaseOrder.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/phaseOrder.json)
 
 #### `gameDef.phaseOrder.[key]`
 - **Description**: The phaseId
@@ -1338,7 +1331,7 @@
 - **Description**: Player properties. The [key] is the player property name.
 - **Type**: object
 - **Required**: Yes
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/playerProperties.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/playerProperties.json)
 
 #### `gameDef.playerProperties.[key]`
 - **Description**: A player property
@@ -1394,7 +1387,7 @@
 - **Description**: 
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/pluginMenu.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/pluginMenu.json)
 
 #### `gameDef.pluginMenu.options`
 - **Description**: 
@@ -1420,7 +1413,7 @@
 - **Description**: Pre-built decks. The [key] is the deck ID.
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/preBuiltDecks.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/preBuiltDecks.json)
 
 #### `gameDef.preBuiltDecks.[key]`
 - **Description**: A pre-built deck
@@ -1487,7 +1480,7 @@
 - **Description**: User preferences.
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/preferences.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/preferences.json)
 
 #### `gameDef.preferences.game`
 - **Description**: List of game properties to display in the Preferences panel. Values a user sets in this way will be stored in their account and automatically applied when they create a game.
@@ -1515,7 +1508,7 @@
 - **Description**: Plugin-defined prompts that can be called in any action list. The key is the prompt name, for example 'CHOOSE_PLAYER_I'.
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/prompts.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/prompts.json)
 
 #### `gameDef.prompts.[key]`
 - **Description**: A plugin-defined prompt
@@ -1571,7 +1564,7 @@
 - **Description**: Settings for saving the game
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/saveGame.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/saveGame.json)
 
 #### `gameDef.saveGame.metadata`
 - **Description**: Metadata to save with the game, which will be displayed in the saved games section of the user profile.
@@ -1587,7 +1580,7 @@
 - **Description**: Settings for the 'Spawn Existing Card' modal
 - **Type**: object
 - **Required**: Yes
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/spawnExistingCardModal.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/spawnExistingCardModal.json)
 
 #### `gameDef.spawnExistingCardModal.columnProperties`
 - **Description**: Face properties to display in the columns of the modal. Only the value for side A is displayed.
@@ -1614,7 +1607,7 @@
 - **Description**: List of step reminder regexes
 - **Type**: array
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/stepReminderRegex.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/stepReminderRegex.json)
 
 #### `gameDef.stepReminderRegex.[key]`
 - **Description**: A step reminder regex
@@ -1640,7 +1633,7 @@
 - **Description**: Steps of the game. The [key] is the stepId.
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/steps.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/steps.json)
 
 #### `gameDef.steps.[key]`
 - **Description**: A step of the game
@@ -1661,7 +1654,7 @@
 - **Description**: List of stepIds in the order they should be displayed
 - **Type**: array
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/stepOrder.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/stepOrder.json)
 
 #### `gameDef.stepOrder.[key]`
 - **Description**: The stepId
@@ -1672,7 +1665,7 @@
 - **Description**: Definitions for text boxes that can be appliet to layouts. The [key] is the textBoxId.
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/textBoxes.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/textBoxes.json)
 
 #### `gameDef.textBoxes.[key]`
 - **Description**: A text box definition
@@ -1688,7 +1681,7 @@
 - **Description**: Token definitions. The [key] is the token type.
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/tokens.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/tokens.json)
 
 #### `gameDef.tokens.[key]`
 - **Description**: A token definition
@@ -1739,7 +1732,7 @@
 - **Description**: Top bar counters
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/topBarCounters.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/topBarCounters.json)
 
 #### `gameDef.topBarCounters.shared`
 - **Description**: List of shared counters
@@ -1797,7 +1790,7 @@
 - **Description**: List of touch bar rows
 - **Type**: array
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/touchBar.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/touchBar.json)
 
 #### `gameDef.touchBar.[arrayelement]`
 - **Description**: A touch bar row, which is a list of touch bar buttons
@@ -1845,7 +1838,7 @@
 - **Description**: Object describing the prefix to add to image URLs. The [key] is the language. This can be used to reduce character count in the TSV if many URLs contain a similar prefix. It can be used for localization if your images are hosted in such a way that the the URLs for the same card in different languages have the save suffix but different prefix. Example: {'Default': 'https://hostingsite.com/English/', 'English': 'https://hostingsite.com/English/', 'French': 'https://hostingsite.com/French/'}
 - **Type**: object
 - **Required**: No
-- **[Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/imageUrlPrefix.json)
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/imageUrlPrefix.json)
 
 #### `gameDef.imageUrlPrefix.[key]`
 - **Description**: The image URL prefix
