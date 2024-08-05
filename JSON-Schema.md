@@ -39,12 +39,12 @@
 - **Required**: No
 
 ### `gameDef.announcements`
-- **Description**: Announcements that are displayed to users in the 'Create Room' lobby
+- **Description**: List of announcements that are displayed to users in the 'Create Room' lobby
 - **Type**: array
 - **Required**: No
 
 ### `gameDef.announcements.[arrayelement]`
-- **Description**: Announcements that are displayed to users in the 'Create Room' lobby
+- **Description**: A single announcement
 - **Type**: string
 ### `gameDef.automation`
 - **Description**: Automation settings
@@ -77,7 +77,7 @@
 - **Required**: No
 
 ### `gameDef.automation.gameRules.[arrayelement]`
-- **Description**: Game rules
+- **Description**: A rule that is triggered automatically by the game state
 - **Type**: object
 ### `gameDef.automation.gameRules.[arrayelement].type`
 - **Description**: The type of rule
@@ -91,7 +91,7 @@
 - **Required**: Yes
 
 ### `gameDef.automation.gameRules.[arrayelement].listenTo.[arrayelement]`
-- **Description**: The path in the game state to listen to for changes
+- **Description**: undefined
 - **Type**: any
 ### `gameDef.automation.gameRules.[arrayelement].condition`
 - **Description**: The condition that must be met for the rule to trigger
@@ -99,7 +99,7 @@
 - **Required**: Yes
 
 ### `gameDef.automation.gameRules.[arrayelement].condition.[arrayelement]`
-- **Description**: The condition that must be met for the rule to trigger
+- **Description**: undefined
 - **Type**: actionList
 ### `gameDef.automation.gameRules.[arrayelement].then`
 - **Description**: (`trigger` type only) The action list to call when the rule triggers
@@ -137,7 +137,7 @@
 - **Required**: Yes
 
 ### `gameDef.browse.filterValuesSideA.[arrayelement]`
-- **Description**: The values to filter on (only side A is supported)
+- **Description**: undefined
 - **Type**: string
 ### `gameDef.browse.textPropertiesSideA`
 - **Description**: The properties to search through when typing in the text box (only side A is supported)
@@ -145,7 +145,7 @@
 - **Required**: Yes
 
 ### `gameDef.browse.textPropertiesSideA.[arrayelement]`
-- **Description**: The properties to search through when typing in the text box (only side A is supported)
+- **Description**: undefined
 - **Type**: any
 ### `gameDef.cardBacks`
 - **Description**: Card back settings
@@ -163,7 +163,7 @@
 - **Required**: No
 
 ### `gameDef.cardMenu.moveToGroupIds.[arrayelement]`
-- **Description**: The group IDs to provide as options to move the card to
+- **Description**: The group ID
 - **Type**: string
 ### `gameDef.cardMenu.suppress`
 - **Description**: The options to suppress in the card menu
@@ -171,7 +171,7 @@
 - **Required**: No
 
 ### `gameDef.cardMenu.suppress.[arrayelement]`
-- **Description**: The options to suppress in the card menu
+- **Description**: undefined
 - **Type**: string
 ### `gameDef.cardMenu.options`
 - **Description**: Custom options to display in the card menu
@@ -179,7 +179,7 @@
 - **Required**: No
 
 ### `gameDef.cardMenu.options.[arrayelement]`
-- **Description**: Custom options to display in the card menu
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.cardMenu.options.[arrayelement].label`
 - **Description**: The label of the option
@@ -212,7 +212,7 @@
 - **Required**: No
 
 ### `gameDef.clearTableOptions.[arrayelement]`
-- **Description**: Options for clearing the table
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.clearTableOptions.[arrayelement].label`
 - **Description**: The label of the option
@@ -230,7 +230,7 @@
 - **Required**: No
 
 ### `gameDef.closeRoomOptions.[arrayelement]`
-- **Description**: Options for closing the room
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.closeRoomOptions.[arrayelement].label`
 - **Description**: The label of the option
@@ -253,7 +253,7 @@
 - **Required**: No
 
 ### `gameDef.deckbuilder.addButtons.[arrayelement]`
-- **Description**: Buttons to add to the deckbuilder
+- **Description**: undefined
 - **Type**: integer
 ### `gameDef.deckbuilder.colorKey`
 - **Description**: The face property to use set the text color in the builder
@@ -271,7 +271,7 @@
 - **Required**: No
 
 ### `gameDef.deckbuilder.columns.[arrayelement]`
-- **Description**: The columns to display in the deckbuilder
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.deckbuilder.columns.[arrayelement].propName`
 - **Description**: The name of the face property to display
@@ -289,7 +289,7 @@
 - **Required**: No
 
 ### `gameDef.deckbuilder.spawnGroups.[arrayelement]`
-- **Description**: The groups to allow the user to load cards into.
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.deckbuilder.spawnGroups.[arrayelement].loadGroupId`
 - **Description**: The group ID
@@ -313,7 +313,7 @@
 - **Required**: No
 
 ### `gameDef.deckMenu.subMenus.[arrayelement]`
-- **Description**: Second-level menus to display in the deck menu
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.deckMenu.subMenus.[arrayelement].label`
 - **Description**: The label of the second-level menu
@@ -326,7 +326,7 @@
 - **Required**: No
 
 ### `gameDef.deckMenu.subMenus.[arrayelement].subMenus.[arrayelement]`
-- **Description**: Third-level menus to display in the second-level menu
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.deckMenu.subMenus.[arrayelement].subMenus.[arrayelement].label`
 - **Description**: The label of the third-level menu
@@ -339,7 +339,7 @@
 - **Required**: Yes
 
 ### `gameDef.deckMenu.subMenus.[arrayelement].subMenus.[arrayelement].deckLists.[arrayelement]`
-- **Description**: The deck lists to display in the third-level menu
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.deckMenu.subMenus.[arrayelement].subMenus.[arrayelement].deckLists.[arrayelement].label`
 - **Description**: The label of the deck list
@@ -358,7 +358,7 @@
 - **Required**: No
 
 ### `gameDef.deckMenu.subMenus.[arrayelement].deckLists.[arrayelement]`
-- **Description**: The deck lists to display in the second-level menu
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.deckMenu.subMenus.[arrayelement].deckLists.[arrayelement].label`
 - **Description**: The label of the deck list
@@ -377,7 +377,7 @@
 - **Required**: No
 
 ### `gameDef.deckMenu.deckLists.[arrayelement]`
-- **Description**: The deck lists to display in the first-level deck menu
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.deckMenu.deckLists.[arrayelement].label`
 - **Description**: The label of the deck list
@@ -396,7 +396,7 @@
 - **Required**: No
 
 ### `gameDef.defaultActions.[arrayelement]`
-- **Description**: Default actions to perform when a card is tapped in touch mode. The conditions are checked in order, and the first one that is met is displayed.
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.defaultActions.[arrayelement].actionList`
 - **Description**: The action list to call when the card is tapped
@@ -445,7 +445,7 @@
 - **Required**: No
 
 ### `gameDef.groupMenu.peekAtTopN.[arrayelement]`
-- **Description**: The number of cards to peek at the top of the group
+- **Description**: undefined
 - **Type**: integer
 ### `gameDef.groupMenu.moveToGroupIds`
 - **Description**: The group IDs to provide as options to move the cards in the group to
@@ -453,7 +453,7 @@
 - **Required**: No
 
 ### `gameDef.groupMenu.moveToGroupIds.[arrayelement]`
-- **Description**: The group IDs to provide as options to move the cards in the group to
+- **Description**: undefined
 - **Type**: string
 ### `gameDef.groupMenu.suppress`
 - **Description**: The options to suppress in the group menu
@@ -461,7 +461,7 @@
 - **Required**: No
 
 ### `gameDef.groupMenu.suppress.[arrayelement]`
-- **Description**: The options to suppress in the group menu
+- **Description**: undefined
 - **Type**: string
 ### `gameDef.groupMenu.options`
 - **Description**: Custom options to display in the group menu
@@ -469,7 +469,7 @@
 - **Required**: Yes
 
 ### `gameDef.groupMenu.options.[arrayelement]`
-- **Description**: Custom options to display in the group menu
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.groupMenu.options.[arrayelement].label`
 - **Description**: The label of the option
@@ -502,7 +502,7 @@
 - **Required**: No
 
 ### `gameDef.hotkeys.token.[arrayelement]`
-- **Description**: Hotkeys for tokens
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.hotkeys.token.[arrayelement].key`
 - **Description**: The key to press
@@ -526,7 +526,7 @@
 - **Required**: No
 
 ### `gameDef.hotkeys.game.[arrayelement]`
-- **Description**: Hotkeys for game actions
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.hotkeys.game.[arrayelement].key`
 - **Description**: The key to press
@@ -549,7 +549,7 @@
 - **Required**: No
 
 ### `gameDef.hotkeys.card.[arrayelement]`
-- **Description**: Hotkeys for cards
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.hotkeys.card.[arrayelement].key`
 - **Description**: The key to press
@@ -577,7 +577,7 @@
 - **Required**: Yes
 
 ### `gameDef.layoutMenu.[arrayelement]`
-- **Description**: Layout menu options
+- **Description**: A layout menu option
 - **Type**: object
 ### `gameDef.layoutMenu.[arrayelement].label`
 - **Description**: The label to display in the layout menu
@@ -611,7 +611,7 @@
 - **Required**: No
 
 ### `gameDef.phaseOrder.[arrayelement]`
-- **Description**: The order of the phases
+- **Description**: undefined
 - **Type**: string
 ### `gameDef.playerProperties`
 - **Description**: Player properties
@@ -629,7 +629,7 @@
 - **Required**: No
 
 ### `gameDef.pluginMenu.options.[arrayelement]`
-- **Description**: 
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.pluginMenu.options.[arrayelement].label`
 - **Description**: 
@@ -657,7 +657,7 @@
 - **Required**: No
 
 ### `gameDef.preferences.game.[arrayelement]`
-- **Description**: 
+- **Description**: undefined
 - **Type**: string
 ### `gameDef.preferences.player`
 - **Description**: 
@@ -665,7 +665,7 @@
 - **Required**: No
 
 ### `gameDef.preferences.player.[arrayelement]`
-- **Description**: 
+- **Description**: undefined
 - **Type**: string
 ### `gameDef.prompts`
 - **Description**: 
@@ -693,7 +693,7 @@
 - **Required**: No
 
 ### `gameDef.spawnExistingCardModal.columnProperties.[arrayelement]`
-- **Description**: 
+- **Description**: undefined
 - **Type**: string
 ### `gameDef.spawnExistingCardModal.loadGroupIds`
 - **Description**: 
@@ -701,7 +701,7 @@
 - **Required**: No
 
 ### `gameDef.spawnExistingCardModal.loadGroupIds.[arrayelement]`
-- **Description**: 
+- **Description**: undefined
 - **Type**: string
 ### `gameDef.stepReminderRegex`
 - **Description**: 
@@ -709,7 +709,7 @@
 - **Required**: No
 
 ### `gameDef.stepReminderRegex.[arrayelement]`
-- **Description**: 
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.stepReminderRegex.[arrayelement].faceProperty`
 - **Description**: 
@@ -737,7 +737,7 @@
 - **Required**: No
 
 ### `gameDef.stepOrder.[arrayelement]`
-- **Description**: 
+- **Description**: undefined
 - **Type**: string
 ### `gameDef.textBoxes`
 - **Description**: 
@@ -760,7 +760,7 @@
 - **Required**: No
 
 ### `gameDef.topBarCounters.shared.[arrayelement]`
-- **Description**: 
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.topBarCounters.shared.[arrayelement].label`
 - **Description**: 
@@ -784,7 +784,7 @@
 - **Required**: No
 
 ### `gameDef.topBarCounters.player.[arrayelement]`
-- **Description**: 
+- **Description**: undefined
 - **Type**: object
 ### `gameDef.topBarCounters.player.[arrayelement].label`
 - **Description**: 
@@ -808,7 +808,7 @@
 - **Required**: No
 
 ### `gameDef.touchBar.[arrayelement]`
-- **Description**: 
+- **Description**: undefined
 - **Type**: array
 ### `gameDef.imageUrlPrefix`
 - **Description**: The prefix to add to image URLs
