@@ -1,3 +1,8 @@
+#### `gameDef`
+- **Description**: The game definition schema
+- **Type**: object
+- **Required**: No
+
 ## `gameDef.pluginName`
 - **Description**: The name of the plugin
 - **Type**: string
@@ -38,14 +43,21 @@
 - **Type**: object
 - **Required**: No
 
+#### `[key]`
+- **Description**: An action list
+- **Type**: actionList
+- **Required**: No
+
 ## `gameDef.announcements`
 - **Description**: List of announcements that are displayed to users in the 'Create Room' lobby
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.announcements.[arrayelement]`
+#### `[key]`
 - **Description**: A single announcement
 - **Type**: string
+- **Required**: No
+
 ## `gameDef.automation`
 - **Description**: Automation settings
 - **Type**: object
@@ -76,39 +88,43 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.automation.gameRules.[arrayelement]`
+#### `[key]`
 - **Description**: A rule that is triggered automatically by the game state
 - **Type**: object
-#### `gameDef.automation.gameRules.[arrayelement].type`
+- **Required**: No
+
+## `[key].type`
 - **Description**: The type of rule
 - **Type**: string
 - **Required**: Yes
 - **Allowed values**: `"[\"trigger\", \"passive\"]"`
 
-#### `gameDef.automation.gameRules.[arrayelement].listenTo`
+## `[key].listenTo`
 - **Description**: The paths in the game state to listen to for changes
 - **Type**: array
 - **Required**: Yes
 
-#### `gameDef.automation.gameRules.[arrayelement].listenTo.[arrayelement]`
+#### `[key]`
 - **Description**: A path in the game state
 - **Type**: any
-#### `gameDef.automation.gameRules.[arrayelement].condition`
+- **Required**: No
+
+## `[key].condition`
 - **Description**: The condition that must be met for the rule to trigger
 - **Type**: code
 - **Required**: No
 
-#### `gameDef.automation.gameRules.[arrayelement].then`
+## `[key].then`
 - **Description**: (`trigger` type only) The action list to call when the rule triggers
 - **Type**: actionList
 - **Required**: No
 
-#### `gameDef.automation.gameRules.[arrayelement].onDo`
+## `[key].onDo`
 - **Description**: (`passive` type only) The action list to call when the condition is met
 - **Type**: actionList
 - **Required**: No
 
-#### `gameDef.automation.gameRules.[arrayelement].offDo`
+## `[key].offDo`
 - **Description**: (`passive` type only) The action list to call when the condition is no longer met
 - **Type**: actionList
 - **Required**: No
@@ -118,54 +134,68 @@
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.automation.cards.[key].ability`
+#### `[key]`
+- **Description**: Rules for a specific card
+- **Type**: object
+- **Required**: No
+
+## `[key].ability`
 - **Description**: The abilities of the card, which can be triggered manually by the player. The key is the side of the card corresponding to the ability, such as 'A' or 'B'.
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.automation.cards.[key].rules`
+#### `[key]`
+- **Description**: An ability of the card's [key] side
+- **Type**: actionList
+- **Required**: No
+
+## `[key].rules`
 - **Description**: Rules that are triggered automatically by the card
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.automation.cards.[key].rules.[arrayelement]`
+#### `[key]`
 - **Description**: A rule that is triggered automatically by the card
 - **Type**: object
-#### `gameDef.automation.cards.[key].rules.[arrayelement].type`
+- **Required**: No
+
+## `[key].type`
 - **Description**: The type of rule
 - **Type**: string
 - **Required**: Yes
 - **Allowed values**: `"[\"trigger\", \"passive\", \"entersPlay\", \"inPlay\"]"`
 
-#### `gameDef.automation.cards.[key].rules.[arrayelement].listenTo`
+## `[key].listenTo`
 - **Description**: The paths in the game state to listen to for changes
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.automation.cards.[key].rules.[arrayelement].listenTo.[arrayelement]`
+#### `[key]`
 - **Description**: A path in the game state
 - **Type**: any
-#### `gameDef.automation.cards.[key].rules.[arrayelement].condition`
+- **Required**: No
+
+## `[key].condition`
 - **Description**: The condition that must be met for the rule to trigger
 - **Type**: code
 - **Required**: No
 
-#### `gameDef.automation.cards.[key].rules.[arrayelement].side`
+## `[key].side`
 - **Description**: The side of the card the rule belongs to
 - **Type**: string
 - **Required**: No
 
-#### `gameDef.automation.cards.[key].rules.[arrayelement].then`
+## `[key].then`
 - **Description**: (`trigger` and `entersPlay` types only) The action list to call when the rule triggers
 - **Type**: actionList
 - **Required**: No
 
-#### `gameDef.automation.cards.[key].rules.[arrayelement].onDo`
+## `[key].onDo`
 - **Description**: (`passive` and `whileInPlay` types only) The action list to call when the condition is met
 - **Type**: actionList
 - **Required**: No
 
-#### `gameDef.automation.cards.[key].rules.[arrayelement].offDo`
+## `[key].offDo`
 - **Description**: (`passive` and `whileInPlay` types only) The action list to call when the condition is no longer met
 - **Type**: actionList
 - **Required**: No
@@ -185,33 +215,42 @@
 - **Type**: array
 - **Required**: Yes
 
-#### `gameDef.browse.filterValuesSideA.[arrayelement]`
+#### `[key]`
 - **Description**: A value of filterPropertySideA. Example: 'Ally'
 - **Type**: string
+- **Required**: No
+
 #### `gameDef.browse.textPropertiesSideA`
 - **Description**: The properties to search through when typing in the text box (only side A is supported). Example: ['name', 'text', 'traits']
 - **Type**: array
 - **Required**: Yes
 
-#### `gameDef.browse.textPropertiesSideA.[arrayelement]`
+#### `[key]`
 - **Description**: A property to search through. Example: 'name'
 - **Type**: any
+- **Required**: No
+
 ## `gameDef.cardBacks`
 - **Description**: Card back settings
 - **Type**: object
 - **Required**: Yes
 
-#### `gameDef.cardBacks.[key].width`
+#### `[key]`
+- **Description**: A card back
+- **Type**: object
+- **Required**: No
+
+## `[key].width`
 - **Description**: The width of the card back
 - **Type**: float
 - **Required**: Yes
 
-#### `gameDef.cardBacks.[key].height`
+## `[key].height`
 - **Description**: The height of the card back
 - **Type**: float
 - **Required**: Yes
 
-#### `gameDef.cardBacks.[key].imageUrl`
+## `[key].imageUrl`
 - **Description**: The URL of the image to use as the card back
 - **Type**: string
 - **Required**: Yes
@@ -226,36 +265,44 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.cardMenu.moveToGroupIds.[arrayelement]`
+#### `[key]`
 - **Description**: The group ID
 - **Type**: string
+- **Required**: No
+- **Allowed values**: `"gameDef.groups"`
+
 #### `gameDef.cardMenu.suppress`
 - **Description**: The options to suppress in the card menu
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.cardMenu.suppress.[arrayelement]`
+#### `[key]`
 - **Description**: The option to suppress
 - **Type**: string
+- **Required**: No
+- **Allowed values**: `"[\"Detach\", \"Attachment Direction\", \"Flip\", \"Delete\", \"Move To\", \"Show To\", \"Toggle Trigger\", \"Set Rotation\"]"`
+
 #### `gameDef.cardMenu.options`
 - **Description**: Custom options to display in the card menu
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.cardMenu.options.[arrayelement]`
+#### `[key]`
 - **Description**: A custom option to display in the card menu
 - **Type**: object
-#### `gameDef.cardMenu.options.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the option
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.cardMenu.options.[arrayelement].actionList`
+## `[key].actionList`
 - **Description**: The action list to call when the option is selected
 - **Type**: actionList
 - **Required**: Yes
 
-#### `gameDef.cardMenu.options.[arrayelement].showIf`
+## `[key].showIf`
 - **Description**: The condition that must be met for the option to be displayed
 - **Type**: code
 - **Required**: No
@@ -265,13 +312,18 @@
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.cardProperties.[key].type`
+#### `[key]`
+- **Description**: A card property
+- **Type**: object
+- **Required**: No
+
+## `[key].type`
 - **Description**: The data type of the property
 - **Type**: string
 - **Required**: Yes
 - **Allowed values**: `"[\"boolean\", \"integer\", \"string\", \"float\"]"`
 
-#### `gameDef.cardProperties.[key].default`
+## `[key].default`
 - **Description**: The default value of the property
 - **Type**: any
 - **Required**: Yes
@@ -281,59 +333,75 @@
 - **Type**: object
 - **Required**: Yes
 
-#### `gameDef.cardTypes.[key].width`
+#### `[key]`
+- **Description**: Details of the card type
+- **Type**: object
+- **Required**: No
+
+## `[key].width`
 - **Description**: The width of the card
 - **Type**: float
 - **Required**: Yes
 
-#### `gameDef.cardTypes.[key].height`
+## `[key].height`
 - **Description**: The height of the card
 - **Type**: float
 - **Required**: Yes
 
-#### `gameDef.cardTypes.[key].tokens`
+## `[key].tokens`
 - **Description**: The list of tokenIds that can be placed on the card
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.cardTypes.[key].tokens.[arrayelement]`
+#### `[key]`
 - **Description**: A tokenId that can be placed on the card
 - **Type**: string
-#### `gameDef.cardTypes.[key].zoomFactor`
+- **Required**: No
+- **Allowed values**: `"gameDef.tokens"`
+
+## `[key].zoomFactor`
 - **Description**: The scale factor of the card type
 - **Type**: float
 - **Required**: No
 
-#### `gameDef.cardTypes.[key].canOnlyAttachToTypes`
+## `[key].canOnlyAttachToTypes`
 - **Description**: List of card types that this card type can only attach to
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.cardTypes.[key].canOnlyAttachToTypes.[arrayelement]`
+#### `[key]`
 - **Description**: A card type that this card type can only attach to
 - **Type**: string
-#### `gameDef.cardTypes.[key].canOnlyHaveAttachmentsOfTypes`
+- **Required**: No
+- **Allowed values**: `"gameDef.cardTypes"`
+
+## `[key].canOnlyHaveAttachmentsOfTypes`
 - **Description**: List of card types that this card type can only have as attachments
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.cardTypes.[key].canOnlyHaveAttachmentsOfTypes.[arrayelement]`
+#### `[key]`
 - **Description**: A card type that this card type can only have as attachments
 - **Type**: string
+- **Required**: No
+- **Allowed values**: `"gameDef.cardTypes"`
+
 ## `gameDef.clearTableOptions`
 - **Description**: Options for clearing the table
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.clearTableOptions.[arrayelement]`
+#### `[key]`
 - **Description**: A clear table option
 - **Type**: object
-#### `gameDef.clearTableOptions.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the option
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.clearTableOptions.[arrayelement].actionList`
+## `[key].actionList`
 - **Description**: The action list to call when the option is selected
 - **Type**: actionList
 - **Required**: Yes
@@ -343,15 +411,17 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.closeRoomOptions.[arrayelement]`
+#### `[key]`
 - **Description**: The label of the option
 - **Type**: object
-#### `gameDef.closeRoomOptions.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the option
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.closeRoomOptions.[arrayelement].actionList`
+## `[key].actionList`
 - **Description**: The action list to call when the option is selected
 - **Type**: actionList
 - **Required**: Yes
@@ -366,9 +436,11 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.deckbuilder.addButtons.[arrayelement]`
+#### `[key]`
 - **Description**: An increment/decrement button values to add to the deckbuilder
 - **Type**: integer
+- **Required**: No
+
 #### `gameDef.deckbuilder.colorKey`
 - **Description**: The face property to use set the text color in the builder
 - **Type**: string
@@ -379,20 +451,27 @@
 - **Type**: object
 - **Required**: No
 
+#### `[key]`
+- **Description**: A hex color value to use to set the text color in the builder
+- **Type**: string
+- **Required**: No
+
 #### `gameDef.deckbuilder.columns`
 - **Description**: The columns to display in the deckbuilder
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.deckbuilder.columns.[arrayelement]`
+#### `[key]`
 - **Description**: A column to display in the deckbuilder
 - **Type**: object
-#### `gameDef.deckbuilder.columns.[arrayelement].propName`
+- **Required**: No
+
+## `[key].propName`
 - **Description**: The name of the face property to display
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.deckbuilder.columns.[arrayelement].label`
+## `[key].label`
 - **Description**: The label to display for the column
 - **Type**: label
 - **Required**: Yes
@@ -402,16 +481,18 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.deckbuilder.spawnGroups.[arrayelement]`
+#### `[key]`
 - **Description**: groupId to allow the user to load cards into
 - **Type**: object
-#### `gameDef.deckbuilder.spawnGroups.[arrayelement].loadGroupId`
+- **Required**: No
+
+## `[key].loadGroupId`
 - **Description**: The group ID
 - **Type**: string
 - **Required**: Yes
 - **Allowed values**: `"gameDef.groups"`
 
-#### `gameDef.deckbuilder.spawnGroups.[arrayelement].label`
+## `[key].label`
 - **Description**: The label to display for the group
 - **Type**: label
 - **Required**: Yes
@@ -426,60 +507,68 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.deckMenu.subMenus.[arrayelement]`
+#### `[key]`
 - **Description**: Second-level menu option
 - **Type**: object
-#### `gameDef.deckMenu.subMenus.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the second-level menu
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.deckMenu.subMenus.[arrayelement].subMenus`
+## `[key].subMenus`
 - **Description**: Third-level menus to display in the second-level menu
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.deckMenu.subMenus.[arrayelement].subMenus.[arrayelement]`
+#### `[key]`
 - **Description**: Third-level menu option
 - **Type**: object
-#### `gameDef.deckMenu.subMenus.[arrayelement].subMenus.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the third-level menu
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.deckMenu.subMenus.[arrayelement].subMenus.[arrayelement].deckLists`
+## `[key].deckLists`
 - **Description**: The deck lists to display in the third-level menu
 - **Type**: array
 - **Required**: Yes
 
-#### `gameDef.deckMenu.subMenus.[arrayelement].subMenus.[arrayelement].deckLists.[arrayelement]`
+#### `[key]`
 - **Description**: A deck list to display in the third-level menu
 - **Type**: object
-#### `gameDef.deckMenu.subMenus.[arrayelement].subMenus.[arrayelement].deckLists.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the deck list
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.deckMenu.subMenus.[arrayelement].subMenus.[arrayelement].deckLists.[arrayelement].deckListId`
+## `[key].deckListId`
 - **Description**: The ID of the deck list
 - **Type**: string
 - **Required**: Yes
 - **Allowed values**: `"gameDef.preBuiltDecks"`
 
-#### `gameDef.deckMenu.subMenus.[arrayelement].deckLists`
+## `[key].deckLists`
 - **Description**: The deck lists to display in the second-level menu
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.deckMenu.subMenus.[arrayelement].deckLists.[arrayelement]`
+#### `[key]`
 - **Description**: A deck list to display in the second-level menu
 - **Type**: object
-#### `gameDef.deckMenu.subMenus.[arrayelement].deckLists.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the deck list
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.deckMenu.subMenus.[arrayelement].deckLists.[arrayelement].deckListId`
+## `[key].deckListId`
 - **Description**: The ID of the deck list
 - **Type**: string
 - **Required**: Yes
@@ -490,15 +579,17 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.deckMenu.deckLists.[arrayelement]`
+#### `[key]`
 - **Description**: A deck list to display in the first-level deck menu
 - **Type**: object
-#### `gameDef.deckMenu.deckLists.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the deck list
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.deckMenu.deckLists.[arrayelement].deckListId`
+## `[key].deckListId`
 - **Description**: The ID of the deck list
 - **Type**: string
 - **Required**: Yes
@@ -509,25 +600,27 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.defaultActions.[arrayelement]`
+#### `[key]`
 - **Description**: A default action
 - **Type**: object
-#### `gameDef.defaultActions.[arrayelement].actionList`
+- **Required**: No
+
+## `[key].actionList`
 - **Description**: The action list to call when the card is tapped
 - **Type**: actionList
 - **Required**: Yes
 
-#### `gameDef.defaultActions.[arrayelement].label`
+## `[key].label`
 - **Description**: The label of the action
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.defaultActions.[arrayelement].condition`
+## `[key].condition`
 - **Description**: The condition that must be met for the action to be displayed
 - **Type**: actionList
 - **Required**: Yes
 
-#### `gameDef.defaultActions.[arrayelement].position`
+## `[key].position`
 - **Description**: The position of the action in the menu bar
 - **Type**: string
 - **Required**: No
@@ -538,13 +631,18 @@
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.faceProperties.[key].type`
+#### `[key]`
+- **Description**: A card face property. The key is the face property name.
+- **Type**: object
+- **Required**: No
+
+## `[key].type`
 - **Description**: The data type of the property
 - **Type**: string
 - **Required**: Yes
 - **Allowed values**: `"[\"boolean\", \"integer\", \"string\", \"float\"]"`
 
-#### `gameDef.faceProperties.[key].default`
+## `[key].default`
 - **Description**: The default value of the property
 - **Type**: selfType
 - **Required**: Yes
@@ -554,12 +652,22 @@
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.functions.[key].args`
+#### `[key]`
+- **Description**: A plugin-defined function
+- **Type**: object
+- **Required**: No
+
+## `[key].args`
 - **Description**: The arguments of the function. Example: ['$PLAYER_I']
 - **Type**: any
 - **Required**: No
 
-#### `gameDef.functions.[key].code`
+#### `[key]`
+- **Description**: An argument of the function. Example: '$PLAYER_I'
+- **Type**: string
+- **Required**: No
+
+## `[key].code`
 - **Description**: The DragnLang code to execute. Example: ['SHUFFLE_GROUP', '{{$PLAYER_I}}Deck']
 - **Type**: code
 - **Required**: Yes
@@ -569,45 +677,52 @@
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.gameProperties.[key].label`
+#### `[key]`
+- **Description**: A game property
+- **Type**: object
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the property
 - **Type**: label
 - **Required**: No
 
-#### `gameDef.gameProperties.[key].type`
+## `[key].type`
 - **Description**: The data type of the property
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.gameProperties.[key].default`
+## `[key].default`
 - **Description**: The default value of the property
 - **Type**: selfType
 - **Required**: Yes
 
-#### `gameDef.gameProperties.[key].min`
+## `[key].min`
 - **Description**: The minimum value of the property
 - **Type**: selfType
 - **Required**: No
 
-#### `gameDef.gameProperties.[key].max`
+## `[key].max`
 - **Description**: The maximum value of the property
 - **Type**: selfType
 - **Required**: No
 
-#### `gameDef.gameProperties.[key].options`
+## `[key].options`
 - **Description**: If the type is 'option', these are the options to choose from
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.gameProperties.[key].options.[arrayelement]`
+#### `[key]`
 - **Description**: An option to choose from
 - **Type**: object
-#### `gameDef.gameProperties.[key].options.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the option
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.gameProperties.[key].options.[arrayelement].id`
+## `[key].id`
 - **Description**: The ID of the option, which the game property will be set to when selected
 - **Type**: string
 - **Required**: Yes
@@ -622,39 +737,49 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.groupMenu.peekAtTopN.[arrayelement]`
+#### `[key]`
 - **Description**: The number of cards to peek at the top of the group
 - **Type**: integer
+- **Required**: No
+
 #### `gameDef.groupMenu.moveToGroupIds`
 - **Description**: The group IDs to provide as options to move the cards in the group to
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.groupMenu.moveToGroupIds.[arrayelement]`
+#### `[key]`
 - **Description**: The group ID
 - **Type**: string
+- **Required**: No
+- **Allowed values**: `"gameDef.groups"`
+
 #### `gameDef.groupMenu.suppress`
 - **Description**: List of options to suppress in the group menu
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.groupMenu.suppress.[arrayelement]`
+#### `[key]`
 - **Description**: The option to suppress
 - **Type**: string
+- **Required**: No
+- **Allowed values**: `"[\"Browse\", \"Look at top\", \"Look at top X\", \"Choose Random\", \"Set Visibility\", \"Move To\"]"`
+
 #### `gameDef.groupMenu.options`
 - **Description**: Custom options to display in the group menu
 - **Type**: array
 - **Required**: Yes
 
-#### `gameDef.groupMenu.options.[arrayelement]`
+#### `[key]`
 - **Description**: A custom option to display in the group menu
 - **Type**: object
-#### `gameDef.groupMenu.options.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the option
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.groupMenu.options.[arrayelement].actionList`
+## `[key].actionList`
 - **Description**: The action list to call when the option is selected
 - **Type**: actionList
 - **Required**: Yes
@@ -664,112 +789,156 @@
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.groupTypes.[key].label`
+#### `[key]`
+- **Description**: A group type
+- **Type**: object
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the group type
 - **Type**: label
 - **Required**: No
 
-#### `gameDef.groupTypes.[key].tableLabel`
+## `[key].tableLabel`
 - **Description**: The label of the group type in the table
 - **Type**: label
 - **Required**: No
 
-#### `gameDef.groupTypes.[key].canHaveAttachments`
+## `[key].canHaveAttachments`
 - **Description**: Whether the group can have attachments
 - **Type**: boolean
 - **Required**: No
 
-#### `gameDef.groupTypes.[key].shuffleOnLoad`
+## `[key].shuffleOnLoad`
 - **Description**: Whether the group should be shuffled when loaded
 - **Type**: boolean
 - **Required**: No
 
-#### `gameDef.groupTypes.[key].onCardEnter`
+## `[key].onCardEnter`
 - **Description**: Properties to apply to a card when it enters the group. The key is the cardProperty to set, and the value is the value to set it to.
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.groupTypes.[key].onCardLeave`
+#### `[key]`
+- **Description**: The value to apply to the card's [key] property
+- **Type**: any
+- **Required**: No
+
+## `[key].onCardLeave`
 - **Description**: Properties to apply to a card when it leaves the group. The key is the cardProperty to set, and the value is the value to set it to.
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.groupTypes.[key].menuOptions`
+#### `[key]`
+- **Description**: The value to apply to the card's [key] property
+- **Type**: any
+- **Required**: No
+
+## `[key].menuOptions`
 - **Description**: Options to display in the group hamburger menu
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.groupTypes.[key].menuOptions.[arrayelement]`
+#### `[key]`
 - **Description**: A menu option to display in the group hamburger menu
 - **Type**: object
-#### `gameDef.groupTypes.[key].menuOptions.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the option
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.groupTypes.[key].menuOptions.[arrayelement].actionList`
+## `[key].actionList`
 - **Description**: The action list to call when the option is selected
 - **Type**: actionList
 - **Required**: Yes
+
+#### `[key]`
+- **Description**: 
+- **Type**: any
+- **Required**: No
 
 ## `gameDef.groups`
 - **Description**: Group definitions
 - **Type**: object
 - **Required**: Yes
 
-#### `gameDef.groups.[key].groupType`
+#### `[key]`
+- **Description**: Definition of a group
+- **Type**: object
+- **Required**: No
+
+## `[key].groupType`
 - **Description**: The type of the group
 - **Type**: string
 - **Required**: No
 - **Allowed values**: `"gameDef.groupTypes"`
 
-#### `gameDef.groups.[key].label`
+## `[key].label`
 - **Description**: The label of the group
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.groups.[key].tableLabel`
+## `[key].tableLabel`
 - **Description**: The label of the group in the table
 - **Type**: label
 - **Required**: No
 
-#### `gameDef.groups.[key].canHaveAttachments`
+## `[key].canHaveAttachments`
 - **Description**: Whether the group can have attachments
 - **Type**: boolean
 - **Required**: No
 
-#### `gameDef.groups.[key].shuffleOnLoad`
+## `[key].shuffleOnLoad`
 - **Description**: Whether the group should be shuffled when loaded
 - **Type**: boolean
 - **Required**: No
 
-#### `gameDef.groups.[key].onCardEnter`
+## `[key].onCardEnter`
 - **Description**: Properties to apply to a card when it enters the group. The key is the cardProperty to set, and the value is the value to set it to.
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.groups.[key].onCardLeave`
+#### `[key]`
+- **Description**: The value to apply to the card's [key] property
+- **Type**: any
+- **Required**: No
+
+## `[key].onCardLeave`
 - **Description**: Properties to apply to a card when it leaves the group. The key is the cardProperty to set, and the value is the value to set it to.
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.groups.[key].menuOptions`
+#### `[key]`
+- **Description**: The value to apply to the card's [key] property
+- **Type**: any
+- **Required**: No
+
+## `[key].menuOptions`
 - **Description**: Options to display in the group hamburger menu
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.groups.[key].menuOptions.[arrayelement]`
+#### `[key]`
 - **Description**: A menu option to display in the group hamburger menu
 - **Type**: object
-#### `gameDef.groups.[key].menuOptions.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the option
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.groups.[key].menuOptions.[arrayelement].actionList`
+## `[key].actionList`
 - **Description**: The action list to call when the option is selected
 - **Type**: actionList
 - **Required**: Yes
+
+#### `[key]`
+- **Description**: Value of some arbitrary [key] you can define, which the group will have when the game starts
+- **Type**: any
+- **Required**: No
 
 ## `gameDef.hotkeys`
 - **Description**: 
@@ -781,21 +950,23 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.hotkeys.token.[arrayelement]`
+#### `[key]`
 - **Description**: A hotkey for a token
 - **Type**: object
-#### `gameDef.hotkeys.token.[arrayelement].key`
+- **Required**: No
+
+## `[key].key`
 - **Description**: The key to press
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.hotkeys.token.[arrayelement].tokenType`
+## `[key].tokenType`
 - **Description**: The token type to spawn
 - **Type**: string
 - **Required**: Yes
 - **Allowed values**: `"gameDef.tokens"`
 
-#### `gameDef.hotkeys.token.[arrayelement].label`
+## `[key].label`
 - **Description**: The label of the hotkey
 - **Type**: label
 - **Required**: Yes
@@ -805,20 +976,22 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.hotkeys.game.[arrayelement]`
+#### `[key]`
 - **Description**: A hotkey for a game action
 - **Type**: object
-#### `gameDef.hotkeys.game.[arrayelement].key`
+- **Required**: No
+
+## `[key].key`
 - **Description**: The key to press
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.hotkeys.game.[arrayelement].actionList`
+## `[key].actionList`
 - **Description**: The action list to call when the key is pressed
 - **Type**: actionList
 - **Required**: Yes
 
-#### `gameDef.hotkeys.game.[arrayelement].label`
+## `[key].label`
 - **Description**: The label of the hotkey
 - **Type**: label
 - **Required**: Yes
@@ -828,20 +1001,22 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.hotkeys.card.[arrayelement]`
+#### `[key]`
 - **Description**: A hotkey for a card
 - **Type**: object
-#### `gameDef.hotkeys.card.[arrayelement].key`
+- **Required**: No
+
+## `[key].key`
 - **Description**: The key to press
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.hotkeys.card.[arrayelement].actionList`
+## `[key].actionList`
 - **Description**: The action list to call when the key is pressed
 - **Type**: actionList
 - **Required**: Yes
 
-#### `gameDef.hotkeys.card.[arrayelement].label`
+## `[key].label`
 - **Description**: The label of the hotkey
 - **Type**: label
 - **Required**: Yes
@@ -851,26 +1026,38 @@
 - **Type**: object
 - **Required**: No
 
+#### `[key]`
+- **Description**: 
+- **Type**: object
+- **Required**: No
+
+#### `[key]`
+- **Description**: The label text
+- **Type**: string
+- **Required**: No
+
 ## `gameDef.layoutMenu`
 - **Description**: Layout menu options
 - **Type**: array
 - **Required**: Yes
 
-#### `gameDef.layoutMenu.[arrayelement]`
+#### `[key]`
 - **Description**: A layout menu option
 - **Type**: object
-#### `gameDef.layoutMenu.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label to display in the layout menu
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.layoutMenu.[arrayelement].layoutId`
+## `[key].layoutId`
 - **Description**: The ID of the layout
 - **Type**: string
 - **Required**: Yes
 - **Allowed values**: `"gameDef.layouts"`
 
-#### `gameDef.layoutMenu.[arrayelement].numPlayers`
+## `[key].numPlayers`
 - **Description**: The number of players the layout supports
 - **Type**: any
 - **Required**: Yes
@@ -880,182 +1067,207 @@
 - **Type**: object
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].postSetActionList`
+#### `[key]`
+- **Description**: Definition of a layout
+- **Type**: object
+- **Required**: No
+
+## `[key].postSetActionList`
 - **Description**: The action list to call after the layout is set
 - **Type**: actionList
 - **Required**: No
 
-#### `gameDef.layouts.[key].cardSize`
+## `[key].cardSize`
 - **Description**: The size of the cards in the layout
 - **Type**: float
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].rowSpacing`
+## `[key].rowSpacing`
 - **Description**: The spacing between rows in the layout
 - **Type**: float
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].chat`
+## `[key].chat`
 - **Description**: Chat settings
 - **Type**: object
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].chat.left`
+#### `[key].chat.left`
 - **Description**: The left position of the chat
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].chat.top`
+#### `[key].chat.top`
 - **Description**: The top position of the chat
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].chat.width`
+#### `[key].chat.width`
 - **Description**: The width of the chat
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].chat.height`
+#### `[key].chat.height`
 - **Description**: The height of the chat
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].regions`
+## `[key].regions`
 - **Description**: Regions in the layout
 - **Type**: object
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].regions.[key].groupId`
+#### `[key]`
+- **Description**: A region in the layout
+- **Type**: object
+- **Required**: No
+
+## `[key].groupId`
 - **Description**: The group ID
 - **Type**: groupId
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].regions.[key].type`
+## `[key].type`
 - **Description**: The type of the region
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].regions.[key].direction`
+## `[key].direction`
 - **Description**: The direction of the region
 - **Type**: string
 - **Required**: No
 
-#### `gameDef.layouts.[key].regions.[key].left`
+## `[key].left`
 - **Description**: The left position of the region
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].regions.[key].top`
+## `[key].top`
 - **Description**: The top position of the region
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].regions.[key].width`
+## `[key].width`
 - **Description**: The width of the region
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].regions.[key].height`
+## `[key].height`
 - **Description**: The height of the region
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].regions.[key].style`
+## `[key].style`
 - **Description**: The style of the region, in the form of a CSS object. Example: {'background-color': 'red'}
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.layouts.[key].regions.[key].layerIndex`
+#### `[key]`
+- **Description**: A CSS style property
+- **Type**: string
+- **Required**: No
+
+## `[key].layerIndex`
 - **Description**: The layer index of the region. Higher index regions are drawn on top of lower index regions.
 - **Type**: integer
 - **Required**: No
 
-#### `gameDef.layouts.[key].regions.[key].hideTitle`
+## `[key].hideTitle`
 - **Description**: Whether to hide the title of the region
 - **Type**: boolean
 - **Required**: No
 
-#### `gameDef.layouts.[key].regions.[key].showMenu`
+## `[key].showMenu`
 - **Description**: Whether to show the hamburger menu for the region
 - **Type**: boolean
 - **Required**: No
 
-#### `gameDef.layouts.[key].regions.[key].visible`
+## `[key].visible`
 - **Description**: Whether the region is visible
 - **Type**: boolean
 - **Required**: No
 
-#### `gameDef.layouts.[key].regions.[key].cardSizeFactor`
+## `[key].cardSizeFactor`
 - **Description**: The scale factor of the card size in the region
 - **Type**: float
 - **Required**: No
 
-#### `gameDef.layouts.[key].regions.[key].disableDroppableAttachments`
+## `[key].disableDroppableAttachments`
 - **Description**: Whether to disable dropping attachments on cards in the region
 - **Type**: boolean
 - **Required**: No
 
-#### `gameDef.layouts.[key].tableButtons`
+## `[key].tableButtons`
 - **Description**: Buttons to display on the table. The [key] is the buttonId.
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.layouts.[key].tableButtons.[key].actionList`
+#### `[key]`
+- **Description**: A button to display on the table
+- **Type**: object
+- **Required**: No
+
+## `[key].actionList`
 - **Description**: The action list to call when the button is clicked
 - **Type**: actionList
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].tableButtons.[key].label`
+## `[key].label`
 - **Description**: The label of the button
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].tableButtons.[key].left`
+## `[key].left`
 - **Description**: The left position of the button
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].tableButtons.[key].top`
+## `[key].top`
 - **Description**: The top position of the button
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].tableButtons.[key].width`
+## `[key].width`
 - **Description**: The width of the button
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].tableButtons.[key].height`
+## `[key].height`
 - **Description**: The height of the button
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].textBoxes`
+## `[key].textBoxes`
 - **Description**: Text boxes to display on the table. The [key] is the textBoxId.
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.layouts.[key].textBoxes.[key].left`
+#### `[key]`
+- **Description**: A text box to display on the table
+- **Type**: object
+- **Required**: No
+
+## `[key].left`
 - **Description**: The left position of the text box
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].textBoxes.[key].top`
+## `[key].top`
 - **Description**: The top position of the text box
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].textBoxes.[key].width`
+## `[key].width`
 - **Description**: The width of the text box
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].textBoxes.[key].height`
+## `[key].height`
 - **Description**: The height of the text box
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.layouts.[key].textBoxes.[key].visible`
+## `[key].visible`
 - **Description**: Whether the text box is visible
 - **Type**: boolean
 - **Required**: No
@@ -1065,12 +1277,17 @@
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.phases.[key].label`
+#### `[key]`
+- **Description**: A phase of the game
+- **Type**: object
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the phase
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.phases.[key].height`
+## `[key].height`
 - **Description**: The screen height of the phase label
 - **Type**: string
 - **Required**: Yes
@@ -1080,53 +1297,62 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.phaseOrder.[arrayelement]`
+#### `[key]`
 - **Description**: The phaseId
 - **Type**: string
+- **Required**: No
+
 ## `gameDef.playerProperties`
 - **Description**: Player properties. The [key] is the player property name.
 - **Type**: object
 - **Required**: Yes
 
-#### `gameDef.playerProperties.[key].label`
+#### `[key]`
+- **Description**: A player property
+- **Type**: object
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the property
 - **Type**: label
 - **Required**: No
 
-#### `gameDef.playerProperties.[key].type`
+## `[key].type`
 - **Description**: The data type of the property
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.playerProperties.[key].default`
+## `[key].default`
 - **Description**: 
 - **Type**: selfType
 - **Required**: Yes
 
-#### `gameDef.playerProperties.[key].min`
+## `[key].min`
 - **Description**: 
 - **Type**: selfType
 - **Required**: No
 
-#### `gameDef.playerProperties.[key].max`
+## `[key].max`
 - **Description**: 
 - **Type**: selfType
 - **Required**: No
 
-#### `gameDef.playerProperties.[key].options`
+## `[key].options`
 - **Description**: 
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.playerProperties.[key].options.[arrayelement]`
+#### `[key]`
 - **Description**: An option to choose from
 - **Type**: object
-#### `gameDef.playerProperties.[key].options.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: 
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.playerProperties.[key].options.[arrayelement].id`
+## `[key].id`
 - **Description**: 
 - **Type**: string
 - **Required**: Yes
@@ -1141,15 +1367,17 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.pluginMenu.options.[arrayelement]`
+#### `[key]`
 - **Description**: A plugin menu option
 - **Type**: object
-#### `gameDef.pluginMenu.options.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the option
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.pluginMenu.options.[arrayelement].actionList`
+## `[key].actionList`
 - **Description**: The action list to call when the option is selected
 - **Type**: actionList
 - **Required**: Yes
@@ -1159,56 +1387,63 @@
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.preBuiltDecks.[key].label`
+#### `[key]`
+- **Description**: A pre-built deck
+- **Type**: object
+- **Required**: No
+
+## `[key].label`
 - **Description**: 
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.preBuiltDecks.[key].cards`
+## `[key].cards`
 - **Description**: List of objects containing the card databaseIds to load, their quantity, and their loadGroupId
 - **Type**: array
 - **Required**: Yes
 
-#### `gameDef.preBuiltDecks.[key].cards.[arrayelement]`
+#### `[key]`
 - **Description**: Load information for a card
 - **Type**: object
-#### `gameDef.preBuiltDecks.[key].cards.[arrayelement].databaseId`
+- **Required**: No
+
+## `[key].databaseId`
 - **Description**: The databaseId of the card
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.preBuiltDecks.[key].cards.[arrayelement].quantity`
+## `[key].quantity`
 - **Description**: The quantity of the card to load
 - **Type**: integer
 - **Required**: Yes
 
-#### `gameDef.preBuiltDecks.[key].cards.[arrayelement].loadGroupId`
+## `[key].loadGroupId`
 - **Description**: The group ID to load the card into
 - **Type**: string
 - **Required**: Yes
 - **Allowed values**: `"gameDef.groups"`
 
-#### `gameDef.preBuiltDecks.[key].cards.[arrayelement].left`
+## `[key].left`
 - **Description**: Optional: If being loaded into a 'free' region type, the initial left position of the card
 - **Type**: any
 - **Required**: No
 
-#### `gameDef.preBuiltDecks.[key].cards.[arrayelement].top`
+## `[key].top`
 - **Description**: Optional: If being loaded into a 'free' region type, the initial top position of the card
 - **Type**: any
 - **Required**: No
 
-#### `gameDef.preBuiltDecks.[key].preLoadActionList`
+## `[key].preLoadActionList`
 - **Description**: The action list to call before the deck is loaded
 - **Type**: actionList
 - **Required**: No
 
-#### `gameDef.preBuiltDecks.[key].postLoadActionList`
+## `[key].postLoadActionList`
 - **Description**: The action list to call after the deck is loaded
 - **Type**: actionList
 - **Required**: No
 
-#### `gameDef.preBuiltDecks.[key].hideFromSearch`
+## `[key].hideFromSearch`
 - **Description**: Whether the deck should be hidden from the pre-built search menu
 - **Type**: boolean
 - **Required**: No
@@ -1223,59 +1458,74 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.preferences.game.[arrayelement]`
+#### `[key]`
 - **Description**: A game property key
 - **Type**: string
+- **Required**: No
+- **Allowed values**: `"gameDef.gameProperties"`
+
 #### `gameDef.preferences.player`
 - **Description**: List of player properties to display in the Preferences panel. Values a user sets in this way will be stored in their account and automatically applied when they sit in a seat.
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.preferences.player.[arrayelement]`
-- **Description**: undefined
+#### `[key]`
+- **Description**: 
 - **Type**: string
+- **Required**: No
+- **Allowed values**: `"gameDef.playerProperties"`
+
 ## `gameDef.prompts`
 - **Description**: Plugin-defined prompts that can be called in any action list. The key is the prompt name, for example 'CHOOSE_PLAYER_I'.
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.prompts.[key].args`
+#### `[key]`
+- **Description**: A plugin-defined prompt
+- **Type**: object
+- **Required**: No
+
+## `[key].args`
 - **Description**: The arguments of the prompt. Example: ['$PLAYER_I']
 - **Type**: array
 - **Required**: Yes
 
-#### `gameDef.prompts.[key].args.[arrayelement]`
+#### `[key]`
 - **Description**: An argument of the prompt. Example: '$PLAYER_I'
 - **Type**: string
-#### `gameDef.prompts.[key].message`
+- **Required**: No
+
+## `[key].message`
 - **Description**: The message to display in the prompt
 - **Type**: any
 - **Required**: Yes
 
-#### `gameDef.prompts.[key].options`
+## `[key].options`
 - **Description**: The options to choose from in the prompt
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.prompts.[key].options.[arrayelement]`
+#### `[key]`
 - **Description**: An option to choose from
 - **Type**: object
-#### `gameDef.prompts.[key].options.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the option
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.prompts.[key].options.[arrayelement].hotkey`
+## `[key].hotkey`
 - **Description**: The hotkey to press to select the option. Example: '1'
 - **Type**: string
 - **Required**: No
 
-#### `gameDef.prompts.[key].options.[arrayelement].code`
+## `[key].code`
 - **Description**: The DragnLang code to execute when the option is selected.
 - **Type**: code
 - **Required**: No
 
-#### `gameDef.prompts.[key].optionsActionList`
+## `[key].optionsActionList`
 - **Description**: 
 - **Type**: actionList
 - **Required**: No
@@ -1290,6 +1540,11 @@
 - **Type**: object
 - **Required**: No
 
+#### `[key]`
+- **Description**: Either a value or an actionList that returns a value
+- **Type**: any
+- **Required**: No
+
 ## `gameDef.spawnExistingCardModal`
 - **Description**: Settings for the 'Spawn Existing Card' modal
 - **Type**: object
@@ -1300,36 +1555,43 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.spawnExistingCardModal.columnProperties.[arrayelement]`
+#### `[key]`
 - **Description**: A face property
 - **Type**: string
+- **Required**: No
+
 #### `gameDef.spawnExistingCardModal.loadGroupIds`
 - **Description**: The group IDs to provide as options to load the card into
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.spawnExistingCardModal.loadGroupIds.[arrayelement]`
+#### `[key]`
 - **Description**: The group ID
 - **Type**: string
+- **Required**: No
+- **Allowed values**: `"gameDef.groups"`
+
 ## `gameDef.stepReminderRegex`
 - **Description**: List of step reminder regexes
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.stepReminderRegex.[arrayelement]`
+#### `[key]`
 - **Description**: A step reminder regex
 - **Type**: object
-#### `gameDef.stepReminderRegex.[arrayelement].faceProperty`
+- **Required**: No
+
+## `[key].faceProperty`
 - **Description**: The face property to apply the regex to
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.stepReminderRegex.[arrayelement].regex`
+## `[key].regex`
 - **Description**: The regex to match
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.stepReminderRegex.[arrayelement].stepId`
+## `[key].stepId`
 - **Description**: The stepId to place a reminder on
 - **Type**: string
 - **Required**: Yes
@@ -1339,12 +1601,17 @@
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.steps.[key].phaseId`
+#### `[key]`
+- **Description**: A step of the game
+- **Type**: object
+- **Required**: No
+
+## `[key].phaseId`
 - **Description**: The phaseId the step belongs to
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.steps.[key].label`
+## `[key].label`
 - **Description**: The label of the step
 - **Type**: label
 - **Required**: Yes
@@ -1354,15 +1621,22 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.stepOrder.[arrayelement]`
+#### `[key]`
 - **Description**: The stepId
 - **Type**: string
+- **Required**: No
+
 ## `gameDef.textBoxes`
 - **Description**: Definitions for text boxes that can be appliet to layouts. The [key] is the textBoxId.
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.textBoxes.[key].content`
+#### `[key]`
+- **Description**: A text box definition
+- **Type**: object
+- **Required**: No
+
+## `[key].content`
 - **Description**: The content of the text box
 - **Type**: any
 - **Required**: Yes
@@ -1372,42 +1646,47 @@
 - **Type**: object
 - **Required**: No
 
-#### `gameDef.tokens.[key].label`
+#### `[key]`
+- **Description**: A token definition
+- **Type**: object
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the token
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.tokens.[key].left`
+## `[key].left`
 - **Description**: The left position of the token
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.tokens.[key].top`
+## `[key].top`
 - **Description**: The top position of the token
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.tokens.[key].width`
+## `[key].width`
 - **Description**: The width of the token
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.tokens.[key].height`
+## `[key].height`
 - **Description**: The height of the token
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.tokens.[key].imageUrl`
+## `[key].imageUrl`
 - **Description**: The image URL of the token
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.tokens.[key].canBeNegative`
+## `[key].canBeNegative`
 - **Description**: Whether the token can be negative
 - **Type**: boolean
 - **Required**: No
 
-#### `gameDef.tokens.[key].hideLabel1`
+## `[key].hideLabel1`
 - **Description**: Whether to hide label if the value is '1'
 - **Type**: boolean
 - **Required**: No
@@ -1422,20 +1701,22 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.topBarCounters.shared.[arrayelement]`
+#### `[key]`
 - **Description**: Details for a shared counter
 - **Type**: object
-#### `gameDef.topBarCounters.shared.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the counter
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.topBarCounters.shared.[arrayelement].imageUrl`
+## `[key].imageUrl`
 - **Description**: The image URL of the counter
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.topBarCounters.shared.[arrayelement].gameProperty`
+## `[key].gameProperty`
 - **Description**: The game property whose value is displayed
 - **Type**: string
 - **Required**: Yes
@@ -1446,20 +1727,22 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.topBarCounters.player.[arrayelement]`
+#### `[key]`
 - **Description**: Details for a player counter
 - **Type**: object
-#### `gameDef.topBarCounters.player.[arrayelement].label`
+- **Required**: No
+
+## `[key].label`
 - **Description**: The label of the counter
 - **Type**: label
 - **Required**: Yes
 
-#### `gameDef.topBarCounters.player.[arrayelement].imageUrl`
+## `[key].imageUrl`
 - **Description**: The image URL of the counter
 - **Type**: string
 - **Required**: Yes
 
-#### `gameDef.topBarCounters.player.[arrayelement].playerProperty`
+## `[key].playerProperty`
 - **Description**: The player property whose value is displayed
 - **Type**: string
 - **Required**: Yes
@@ -1470,11 +1753,55 @@
 - **Type**: array
 - **Required**: No
 
-#### `gameDef.touchBar.[arrayelement]`
+#### `[key]`
 - **Description**: A touch bar row, which is a list of touch bar buttons
 - **Type**: array
+- **Required**: No
+
+#### `[key]`
+- **Description**: A touch bar button
+- **Type**: object
+- **Required**: No
+
+## `[key].id`
+- **Description**: The button ID
+- **Type**: string
+- **Required**: No
+
+## `[key].label`
+- **Description**: The label of the button
+- **Type**: label
+- **Required**: No
+
+## `[key].imageUrl`
+- **Description**: The image URL of the button
+- **Type**: string
+- **Required**: No
+
+## `[key].actionType`
+- **Description**: The type of action to perform when the button is clicked
+- **Type**: string
+- **Required**: No
+- **Allowed values**: `"[\"token\", \"card\", \"game\", \"engine\"]"`
+
+## `[key].tokenType`
+- **Description**: The token type to spawn when the button is clicked
+- **Type**: string
+- **Required**: No
+- **Allowed values**: `"gameDef.tokens"`
+
+## `[key].actionList`
+- **Description**: The action list to call when the button is clicked
+- **Type**: actionList
+- **Required**: No
+
 ## `gameDef.imageUrlPrefix`
 - **Description**: Object describing the prefix to add to image URLs. The [key] is the language. This can be used to reduce character count in the TSV if many URLs contain a similar prefix. It can be used for localization if your images are hosted in such a way that the the URLs for the same card in different languages have the save suffix but different prefix. Example: {'Default': 'https://hostingsite.com/English/', 'English': 'https://hostingsite.com/English/', 'French': 'https://hostingsite.com/French/'}
 - **Type**: object
+- **Required**: No
+
+#### `[key]`
+- **Description**: The image URL prefix
+- **Type**: string
 - **Required**: No
 
