@@ -693,7 +693,7 @@ To get the leftmost stack id in your play area (supposing it's a group with the 
 ```
 This is equivalent to:
 ```
-"$GAME.groupById.{{$PLAYER_N}}Deck.stackIds.[0]"
+"$GAME.groupById.playArea.stackIds.[0]"
 ```
 
 
@@ -915,8 +915,8 @@ Load a raw list of cards:
 ```
 ["LOAD_CARDS",
   ["LIST",
-    %{"databaseId" => "da365fcc-385e-4824-901a-30381b769561", "loadGroupId" => "player1Deck", "quantity" => 1},
-    %{"databaseId" => "4c4cccd3-576a-41f1-8b6c-ba11b4cc3d4b", "loadGroupId" => "player1Play1", "quantity" => 1}
+    {"databaseId": "da365fcc-385e-4824-901a-30381b769561", "loadGroupId": "player1Deck", "quantity": 1},
+    {"databaseId": "4c4cccd3-576a-41f1-8b6c-ba11b4cc3d4b", "loadGroupId": "player1Play1", "quantity": 1}
   ]
 ]
 ```
@@ -1365,20 +1365,20 @@ Find a card in the game that has the `"suit": "spades"` and `"value": "Queen"` p
 ["ONE_CARD",
   "$CARD",
   ["AND",
-    ["EQUAL", "$CARD.suit", "spades"],
-    ["EQUAL", "$CARD.value", "Queen"]
+    ["EQUAL", "$CARD.sides.A.suit", "spades"],
+    ["EQUAL", "$CARD.sides.A.value", "Queen"]
   ]
 ]
 ```
 
-Find a card in the game that has the `"suit": "spades"` and `"value": "Queen"` properties, and log whether it is in play or not.
+Find a card in the game that has the `"suit": "spades"` and `"value": "Queen"` face properties, and log whether it is in play or not.
 ```
 [
   ["VAR", "$MATCHED_CARD", ["ONE_CARD",
     "$CARD",
     ["AND",
-      ["EQUAL", "$CARD.suit", "spades"],
-      ["EQUAL", "$CARD.value", "Queen"]
+      ["EQUAL", "$CARD.sides.A.suit", "spades"],
+      ["EQUAL", "$CARD.sides.A.value", "Queen"]
     ]
   ]],
   ["COND",
@@ -1570,6 +1570,32 @@ Returns a random integer between `min` and `max`, inclusive.
 
 ---
 
+### "REGEX_REPLACE"
+
+*Arguments*:
+1. `inputString` (string)
+2. `regexString` (string)
+
+Replaces the first occurrence of the regex in the input string with the given value.
+
+*Returns*:
+(string) The updated string.
+
+---
+
+### "REMOVE_FIRST_FROM_LIST_BY_VALUE"
+
+*Arguments*:
+1. `list` (list)
+2. `value` (any)
+
+Removes first occurrence of `value` from `list`.
+
+*Returns*:
+(list) The updated list.
+
+---
+
 ### "REMOVE_FROM_LIST_BY_VALUE"
 
 *Arguments*:
@@ -1594,6 +1620,29 @@ The built-in move functions like `MOVE_CARD` and `MOVE_STACK` update the `stackI
 
 *Returns*:
 (game state) The game state.
+
+---
+
+### "REVERSE_LIST"
+
+*Arguments*:
+1. `list` (list)
+
+Reverses a list.
+
+*Returns*:
+(list) The reversed list.
+
+*Examples*:
+
+```
+["REVERSE_LIST", ["LIST", "player1", "player2", "player3", "player4"]]
+```
+Or
+```
+["REVERSE_LIST", "$PLAYER_ORDER"]
+```
+
 
 ---
 
@@ -1712,6 +1761,44 @@ Shuffles the top `x` cards of the group with the given ID.
 
 ---
 
+### "SORT_OBJ_LIST"
+
+*Arguments*:
+1. `listOfObjects` (list)
+2. `variableName` (string)
+3. `lambdaFunction` (DragnLang code)
+
+Sorts the given list or objects by the given key in ascending order. To sort in descending order, combine with the `REVERSE_LIST` function.
+
+As it loops through the objects, it will assign each object to the variable name given in the second argument. This variable can then be used in the lambda function to reference the object.
+
+The return value of the lambda function should be a value that can be compared with the `<` operator. For example, if you are sorting a list of objects by their `name` property, the lambda function should return the value of the `name` property.
+
+*Returns*:
+(list) The sorted list of objects.
+
+*Examples*:
+
+Sort the cards in player1Deck by their side A `name` property:
+```
+["SORT_OBJ_LIST", "$GAME.groupById.player1Deck.parentCards", "$CARD", "$CARD.sides.A.name"]
+```
+Sort the cards in player1Deck such that all Event type cards are at the end. We have the lambda function return 1 if the card is an Event, and 0 otherwise:
+```
+["SORT_OBJ_LIST",
+  $GAME.groupById.player1Deck.parentCards,
+  "$CARD",
+  ["COND",
+    ["EQUAL", "$CARD.sides.A.type", "Event"],
+    1,
+    ["TRUE"],
+    0
+  ]
+]
+```
+
+---
+
 ### "STOP_LOOKING"
 
 *Arguments*:
@@ -1774,6 +1861,29 @@ Target the active card with the ID `card1`:
 ```
 ["TARGET", "$ACTIVE_CARD_ID"]
 ```
+
+---
+
+### "TO_INT"
+
+*Arguments*:
+1. `val` (string or float)
+
+Converts a `val` to an integer.
+
+*Returns*:
+(int) The integer value of `val`.
+
+*Examples*:
+
+```
+["TO_INT", "5"]
+```
+Or
+```
+["TO_INT", 5.5]
+```
+
 
 ---
 
