@@ -424,14 +424,8 @@ Filters the cards in the game by the given condition. `varName` is the name of t
 2. `valName` (string starting with $)
 3. `obj` (object)
 4. `function` (actionList)
-5. `sortProp` (string) (optional)
-6. `sortOrder` (string) (optional)
 
 Iterates over the key-value pairs of an object, assigning the key to `keyName` and the value to `valName`.
-
-If `sortProp` is provided, the list will be sorted by that property before iteration.
-
-If `sortOrder` is provided, it will be used to determine the sort order ("ASC" or "DESC").
 
 *Returns*:
 (any) The result of the successive calling of the function on each key-value pair.
@@ -1173,6 +1167,32 @@ Multiply the value of the variable `X` by 5:
 
 ---
 
+### "MULTI_VAR"
+
+*Arguments*:
+Any number of pairs of variable names and values
+
+Defines a the local variables with the given names and values. This variable can only be accessed within the current scope or lower/child scopes.
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Define a variable `X` with the value 5 and `Y` with the value 10:
+```
+["VAR", "$X", 5, "$Y", 10]
+```
+```
+[
+  ["VAR", "$X", 5],
+  ["MULTI_VAR", "$X", 10, "$Y", "$X"] // This will define X as 10 and Y as 5
+]
+```
+
+
+---
+
 ### "NEXT_PLAYER"
 
 *Arguments*:
@@ -1575,8 +1595,9 @@ Returns a random integer between `min` and `max`, inclusive.
 *Arguments*:
 1. `inputString` (string)
 2. `regexString` (string)
+3. `replacementString` (string)
 
-Replaces the first occurrence of the regex in the input string with the given value.
+Replaces each occurrence of the regex in the input string with the given value.
 
 *Returns*:
 (string) The updated string.
@@ -1993,39 +2014,6 @@ You also overwrite the variable with a new `VAR` operation. This works when at t
 ]
 ```
 
-
----
-
-### "VAR"
-
-*Arguments*:
-1. `varName` (string beginning with `$`)
-2. `value` (any)
-
-Defines a local variable with the given name and value. This variable can only be accessed within the current scope or lower/child scopes.
-
-*Returns*:
-(game state) The updated game state.
-
-*Examples*:
-
-Define a variable `X` with the value 5:
-```
-["VAR", "$X", 5]
-```
-Scoping:
-```
-[
-  ["VAR", "$X", 5],
-  [
-    ["VAR", "$Y", 10],
-    ["LOG", "$X"], // 5
-    ["LOG", "$Y"] // 10
-  ],
-  ["LOG", "$X"], // 5
-  ["LOG", "$Y"] // Error: Y is not defined
-]
-```
 
 ---
 
