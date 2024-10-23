@@ -48,6 +48,18 @@ Adds the two numbers together. If either number is null, it is treated as 0.
 
 ---
 
+### "ADVANCE_TO_STEP"
+
+*Arguments*:
+1. `stepId` (string)
+
+Advances `$GAME.stepId` from its present value to `stepId`. Calls `SET` on each stepId in between to trigger automations.
+
+*Returns*:
+(game state) The game state with the step advanced to `stepId`.
+
+---
+
 ### "AND"
 
 *Arguments*:
@@ -288,7 +300,7 @@ Divides the `dividend` by the `divisor`. If either number is `null`, it is treat
 ### "DRAW_CARD"
 
 *Arguments*:
-1. `num` (number)
+1. `num` (number) (optional, defaults to 1)
 2. `playerI` (string) (optional)
 
 Draws num cards from the `playerI`'s deck to their hand. If `playerI` is not provided, it defaults to the current player. This function requires that you have groups named `playerIDeck` and `playerIHand` for `I = 1, 2, ... gameDef.maxplayers`.
@@ -1172,7 +1184,7 @@ Multiply the value of the variable `X` by 5:
 *Arguments*:
 Any number of pairs of variable names and values
 
-Defines a the local variables with the given names and values. This variable can only be accessed within the current scope or lower/child scopes.
+Defines a the local variables with the given names and values. This variable can only be accessed within the current scope or lower/child scopes. The values are evaluated prior to assignment.
 
 *Returns*:
 (game state) The updated game state.
@@ -1187,6 +1199,36 @@ Define a variable `X` with the value 5 and `Y` with the value 10:
 [
   ["VAR", "$X", 5],
   ["MULTI_VAR", "$X", 10, "$Y", "$X"] // This will define X as 10 and Y as 5
+  ["LOG", "$X"], // Logs 10
+  ["LOG", "$Y"] // Logs 5
+]
+```
+
+
+---
+
+### "MULTI_VAR_NO_EVAL"
+
+*Arguments*:
+Any number of pairs of variable names and values
+
+Defines a the local variables with the given names and values. This variable can only be accessed within the current scope or lower/child scopes. The values are not evaluated prior to assignment.
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Define a variable `X` with the value 5 and `Y` with the value 10:
+```
+["VAR", "$X", 5, "$Y", 10]
+```
+```
+[
+  ["VAR", "$X", 5],
+  ["MULTI_VAR_NO_EVAL", "$X", 10, "$Y", "$X"] // This will define X as 10 and Y as '$X'
+  ["LOG", "$X"], // Logs 10
+  ["LOG", "$Y"] // Logs '$X'
 ]
 ```
 
@@ -1223,6 +1265,18 @@ In a 1-player game:
 ["NEXT_PLAYER", "player1"] -> "player1"
 ```
 
+
+---
+
+### "NEXT_STEP"
+
+*Arguments*:
+None
+
+Advances `$GAME.stepId` by one step.
+
+*Returns*:
+(game state) The game state with the step advanced by one.
 
 ---
 
@@ -1495,6 +1549,18 @@ In `gameDef.automation`:
 
 ---
 
+### "PREV_STEP"
+
+*Arguments*:
+None
+
+Moves `$GAME.stepId` backward one step.
+
+*Returns*:
+(game state) The game state with the step advanced backward by one.
+
+---
+
 ### "PROCESS_MAP"
 
 *Arguments*:
@@ -1553,7 +1619,7 @@ Show a prompt to all players to choose a target player (using the built-in `$PLA
 1. `targetPlayerI` (string like "player1") or `targetPlayerList` (list of such strings)
 2. `label` (string)
 3. `hotkey` (string)
-4. `promptCode` (DragnLang code)
+4. `promptCode` (DragnLang code, optional)
 
 Adds an option to the most recent prompt for the given player(s).
 
@@ -1627,6 +1693,20 @@ Removes all occurrences of `value` from `list`.
 
 *Returns*:
 (list) The updated list.
+
+---
+
+### "REPLACE_STRING_IN_LIST"
+
+*Arguments*:
+1. `inputList` (list)
+2. `stringToReplace` (string)
+3. `replacementString` (string)
+
+Replaces each occurrence of the `stringToReplace` in the input list (even substrings) with the given `replacementString`. Works on deeply nested lists.
+
+*Returns*:
+(string) The updated list.
 
 ---
 
@@ -1878,9 +1958,30 @@ Shorthand for `["SET", "/cardById/cardId/targeting/$PLAYER_N", true]`
 
 *Examples*:
 
-Target the active card with the ID `card1`:
+Target the active card:
 ```
 ["TARGET", "$ACTIVE_CARD_ID"]
+```
+
+---
+
+### "TARGET_PLAYER_I"
+
+*Arguments*:
+1. `cardId` (string)
+2. `playerI` (string)
+3. `value` (boolean, optional)
+
+Sets `playerI`'s targeting of `cardId` to `value` (default `true`).
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Set `player3`'s targeting of the active card:
+```
+["TARGET_PLAYER_N", "$ACTIVE_CARD_ID", "player3"]
 ```
 
 ---
@@ -2014,6 +2115,39 @@ You also overwrite the variable with a new `VAR` operation. This works when at t
 ]
 ```
 
+
+---
+
+### "VAR"
+
+*Arguments*:
+1. `varName` (string beginning with `$`)
+2. `value` (any)
+
+Defines a local variable with the given name and value. This variable can only be accessed within the current scope or lower/child scopes.
+
+*Returns*:
+(game state) The updated game state.
+
+*Examples*:
+
+Define a variable `X` with the value 5:
+```
+["VAR", "$X", 5]
+```
+Scoping:
+```
+[
+  ["VAR", "$X", 5],
+  [
+    ["VAR", "$Y", 10],
+    ["LOG", "$X"], // 5
+    ["LOG", "$Y"] // 10
+  ],
+  ["LOG", "$X"], // 5
+  ["LOG", "$Y"] // Error: Y is not defined
+]
+```
 
 ---
 
