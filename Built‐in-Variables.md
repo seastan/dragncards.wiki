@@ -33,7 +33,7 @@ Returns the group object corresponding to `$ACTIVE_GROUP_ID`.
 
 ### `$ACTIVE_GROUP_ID`
 
-Returns the id of the active group. The active group is set when a player clicks on a group's dropdown menu. If the user has not clicked on a group's dropown menu, then the the active group is the one containing the card currently being hovered over.
+Returns the id of the active group for the player triggering the backend process. The active group is set when a player clicks on a group's dropdown menu. If the user has not clicked on a group's dropown menu, then the the active group is the one containing the card currently being hovered over.
 
 If `$ACTIVE_GROUP_ID` is redefined during an action list by `VAR` or `DEFINE`, all variables that inherit from it will be updated automatically:
 
@@ -60,9 +60,33 @@ Shortcut for `$GAME.cardById`.
 
 ----
 
+### `$CARD_DB`
+
+Returns the card database object.
+
+*Examples*:
+
+```
+["$CARD_DB.51223bd0.A.hitPoints"] # Returns the hitPoints value of side A for the card from the database with databaseId 51223bd0.
+```
+
+----
+
 ### `$GAME`
 
-Returns the game object.
+Returns the game state.
+
+----
+
+### `$GAME_DEF`
+
+Returns the game definition object that was used to create the game. Can be used for reference purposes, but note that the game definition cannot be updated during the game.
+
+*Examples*:
+
+```
+["$GAME_DEF.gameProperties.hitPoints.default"] # Returns the default value for the hitPoints game property from the game definition.
+```
 
 ----
 
@@ -74,24 +98,25 @@ Shortcut for `$GAME.groupById`.
 
 ### `$PLAYER_DATA`
 
-Returns the playerData object.
+Shorthand for `$GAME.playerData`
 
 ----
 
 ### `$PLAYER_N`
 
-Returns the id of the player who triggered the actionList, such as "player1" or "player2".
+Returns the id of the player who triggered the backend process, such as `player1` or `player2`.
 
-If `$PLAYER_N` is redefined during an action list by `VAR` or `DEFINE`, all variables that inherit from it will be updated automatically:
+If `$PLAYER_N` is redefined by `VAR` or `DEFINE`, all variables that inherit from it will be updated automatically:
 
 `$PLAYER_N`\
 └ `$ALIAS_N`
+
 
 ----
 
 ### `$PLAYER_ORDER`
 
-Returns a list of player ids in turn order. So if there ar 4 players and player2 is first, the list will be ["player2", "player3", "player4", "player1"].
+Returns a list of player ids in turn order. So if there are 4 players and `player2` is first, the list will be `["player2", "player3", "player4", "player1"]`.
 
 ----
 
