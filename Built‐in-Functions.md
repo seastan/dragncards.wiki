@@ -74,9 +74,9 @@ Any number of boolean arguments
 
 *Arguments*:
 1. `list1` (list)
-2. `list2` (list)
+2. `val` (any)
 
-Appends `list2` to `list1`. If the first list is null, it is treated as an empty list.
+Appends `val` to `list1`. If the first list is null, it is treated as an empty list.
 
 *Returns*:
 (list) The result of the append operation.
@@ -88,8 +88,11 @@ Appends `list2` to `list1`. If the first list is null, it is treated as an empty
 *Arguments*:
 1. `cardId` (string)
 2. `destCardId` (string)
+3. `options` (object, optional)
 
 Attaches the card with `cardId` to the card with `destCardId`.
+
+  See `MOVE_CARD` for details on the `options` object.
 
 *Returns*:
 (game state) The game state with the card attached.
@@ -106,6 +109,30 @@ Returns the element at the given index in the list. If the list is null, it retu
 
 *Returns*:
 (any) The element at the given index in the list.
+
+---
+
+### "BASE64_DECODE"
+
+*Arguments*:
+1. `inputString` (string)
+
+Decodes the given Base64 encoded (URL safe, without padding) inputString into a string.
+
+*Returns*:
+(string) The result of the operation.
+
+---
+
+### "BASE64_ENCODE"
+
+*Arguments*:
+1. `inputString` (string)
+
+Encodes the given inputString into a Base64 encoded string (URL safe, without padding).
+
+*Returns*:
+(string) The result of the operation.
 
 ---
 
@@ -144,6 +171,19 @@ Returns a random selection of `n` elements of `list`, without replacement. If `n
 
 *Returns*:
 (list) The random sublist.
+
+---
+
+### "CONCAT_LISTS"
+
+*Arguments*:
+1. `list1` (list)
+2. `list2` (any)
+
+Concatenates `list1` and `list2`. If a list is null, it is treated as an empty list.
+
+*Returns*:
+(list) The result of the CONCAT_LISTS operation.
 
 ---
 
@@ -303,7 +343,7 @@ Divides the `dividend` by the `divisor`. If either number is `null`, it is treat
 1. `num` (number) (optional, defaults to 1)
 2. `playerI` (string) (optional)
 
-Draws num cards from the `playerI`'s deck to their hand. If `playerI` is not provided, it defaults to the current player. This function requires that you have groups named `playerIDeck` and `playerIHand` for `I = 1, 2, ... gameDef.maxplayers`.
+Draws `num` cards from the `playerI`'s deck to their hand. If `playerI` is not provided, it defaults to the current player. This function requires that you have groups named `playerIDeck` and `playerIHand` for `I = 1, 2, ... gameDef.maxplayers`.
 
 *Returns*:
 (game state) The game state with the cards drawn.
@@ -414,8 +454,8 @@ Filters the cards in the game by the given condition. `varName` is the name of t
     ["FILTER_CARDS",
       "$CARD",
       ["AND",
-        ["EQUAL", ["VAR", "$CARD.type"], "Hero"],
-        ["EQUAL", ["VAR", "$CARD.controller"], "player1"]
+        ["EQUAL", "$CARD.type", "Hero"],
+        ["EQUAL", "$CARD.controller", "player1"]
       ]
     ]
   ],
@@ -426,6 +466,21 @@ Filters the cards in the game by the given condition. `varName` is the name of t
 ]
 ```
 
+
+---
+
+### "FORMAT"
+
+*Arguments*:
+1. `formatString` (string)
+2. Any number of arguments
+
+Returns a formatted string using `formatString` and additional arguments converted using the `LABEL` operation.
+
+Placeholders to insert additional arguments are in the `{index}` format, for example `{0}`.
+
+*Returns*:
+(string) The result of the operation.
 
 ---
 
@@ -783,6 +838,19 @@ Increases the value of the variable with the given name by the given delta. If t
 
 ---
 
+### "INDEX_OF"
+
+*Arguments*:
+1. `inputString` (string)
+2. `subString` (string)
+
+Finds the index at which the given subString starts in inputString. If subString is not present, returns -1.
+
+*Returns*:
+(integer) The result of the operation.
+
+---
+
 ### "IN_LIST"
 
 *Arguments*:
@@ -805,6 +873,19 @@ Increases the value of the variable with the given name by the given delta. If t
 
 ---
 
+### "JOIN_LIST"
+
+*Arguments*:
+1. `inputList` (list)
+2. `separatorString` (string)
+
+Joins the given inputList into a string using separatorString as a separator.
+
+*Returns*:
+(string) The result of the operation.
+
+---
+
 ### "JOIN_STRING"
 
 *Arguments*:
@@ -815,6 +896,24 @@ Concatenates the two strings together. If either string is null, it is treated a
 
 *Returns*:
 (string) The result of the concatenation.
+
+---
+
+### "LABEL"
+
+*Arguments*:
+1. `input` (anything)
+
+Returns best-effort string representation of `input`.
+
+Recognizes the same types as `TYPE_OF` operation.
+
+For faces returns their `name`. For cards/cardIds returns the `name` of their `currentFace` (or side A `name`, if `currentFace` is not set). For groups/groupIds returns their `label`. For players/playerIds returns their alias obtained using `GET_ALIAS`. For the game returns its `pluginName` alongside `pluginId` and `pluginVersion`. Lists are enclosed in `()`, their individual elements are also converted using this method and separated using `, `.
+
+Uses the following labels for default/missing values: `id:null`, `id:true`, `id:false`, `id:face`, `id:card`, `id:group`, `id:player`, `id:plugin`, `id:object`, `id:unknown`.
+
+*Returns*:
+(string) The result of the operation.
 
 ---
 
@@ -1025,6 +1124,55 @@ Assuming you have `MULTIPLY_BY_TWO` defined, this would return:
 
 ---
 
+### "MAX"
+
+*Arguments*:
+1. `list` (list of numbers)
+
+*Returns*:
+(number) The lowest number in the list. Non-numbers are removed from the list.
+
+*Examples*:
+```
+["MAX", ["LIST", 5, 4, 6]] => 4
+["MAX", ["LIST", 5, 4, 6, null]] => 4
+["MAX", ["LIST", null, 5, -1, 6]] => -1
+["MAX", ["LIST", null, null, null]] => error
+```
+
+---
+
+### "MIN"
+
+*Arguments*:
+1. `list` (list of numbers)
+
+*Returns*:
+(number) The lowest number in the list. Non-numbers are removed from the list.
+
+*Examples*:
+```
+["MIN", ["LIST", 5, 4, 6]] => 4
+["MIN", ["LIST", 5, 4, 6, null]] => 4
+["MIN", ["LIST", null, 5, -1, 6]] => -1
+["MIN", ["LIST", null, null, null]] => error
+```
+
+---
+
+### "MODULO"
+
+*Arguments*:
+1. `dividend` (integer)
+2. `divisor` (integer)
+
+Computes the modulo remainder of an integer division of the `dividend` by the `divisor`. The result will always have the sign of the `divisor`.
+
+*Returns*:
+(integer) The result of the division.
+
+---
+
 ### "MOVE_CARD"
 
 *Arguments*:
@@ -1038,8 +1186,8 @@ Moves the card with the given `cardId` to a new stack inserted at position `dest
 
 If `destCardIndex` is provided, the card is inserted at that index within the stack. To attach the card to the back of a stack, set `destCardIndex` to -1. Not that if you are setting this to a value other than 0, you must also provide {"combine": true} in the `options` object, as you are combining this card with an existing stack.
 
-The `options` object can contain the following properties:
-- `combine` (boolean): If true, the card will be combined with the stack at `destStackIndex` instead of inserting a new stack.
+The `options` object can contain the following optional properties:
+- `combine` (boolean): `"left"|"right"|"top"|"bottom"|"behind"` The card will be combined with the stack at `destStackIndex` instead of inserting a new stack, in the direction specified.
 - `allowFlip` (boolean): If false, the card will ignore the `onCardEnter.currentSide` setting of whatever group it is moving to.
 
 *Returns*:
@@ -1083,9 +1231,7 @@ Takes the stack with the given `stackId` and inserts it into the group with the 
 
 If `destStackIndex` is -1, the stack will be inserted at the end of the group.
 
-If the `options` object contains `{"combine": "left"|"right"|"top"|"bottom"}`, then instead of inserting it at `destStackIndex`, the stack will be attached to the back of the stack at `destStackIndex` in the direction specified.
-
-If the `options` object contains `{"allowFlip": false}`, then all the cards in the stack will ignore the `onCardEnter.currentSide` setting of whatever group they are moving to.
+See `MOVE_CARD` for details on the `options` object.
 
 *Returns*:
 (game state) The game state with the stack moved.
@@ -1747,6 +1893,29 @@ Or
 
 ---
 
+### "ROUND_TO_INT"
+
+*Arguments*:
+1. `val` (string or float)
+
+Converts a `val` to nearest integer.
+
+*Returns*:
+(int) The integer value closest to `val`.
+
+*Examples*:
+
+```
+["ROUND_TO_INT", "4.9"] # returns 5
+```
+Or
+```
+["ROUND_TO_INT", 5.5] # returns 6
+```
+
+
+---
+
 ### "SET"
 
 *Arguments*:
@@ -1887,7 +2056,7 @@ Sort the cards in player1Deck by their side A `name` property:
 Sort the cards in player1Deck such that all Event type cards are at the end. We have the lambda function return 1 if the card is an Event, and 0 otherwise:
 ```
 ["SORT_OBJ_LIST",
-  $GAME.groupById.player1Deck.parentCards,
+  "$GAME.groupById.player1Deck.parentCards",
   "$CARD",
   ["COND",
     ["EQUAL", "$CARD.sides.A.type", "Event"],
@@ -1897,6 +2066,19 @@ Sort the cards in player1Deck such that all Event type cards are at the end. We 
   ]
 ]
 ```
+
+---
+
+### "SPLIT_STRING"
+
+*Arguments*:
+1. `inputString` (string)
+2. `separatorString` (string)
+
+Divides the given inputString into a list of parts using separatorString as a separator. Empty strings are removed from the result.
+
+*Returns*:
+(list) The result of the operation.
 
 ---
 
@@ -2009,6 +2191,30 @@ Or
 
 ---
 
+### "TO_LOWERCASE"
+
+*Arguments*:
+1. `inputString` (string)
+
+Converts all characters in the given inputString to lowercase.
+
+*Returns*:
+(string) The result of the operation.
+
+---
+
+### "TO_UPPERCASE"
+
+*Arguments*:
+1. `inputString` (string)
+
+Converts all characters in the given inputString to uppercase.
+
+*Returns*:
+(string) The result of the operation.
+
+---
+
 ### "TRUE"
 
 *Arguments*:
@@ -2027,6 +2233,18 @@ None
   ["LOG", "This will get logged"]
 ]
 ```
+
+---
+
+### "TYPE_OF"
+
+*Arguments*:
+1. `input` (anything)
+
+Returns the type of `input`.
+
+*Returns*:
+(string) Type of `input` as string, one of: `null`, `boolean`, `integer`, `float`, `cardId`, `groupId`, `playerId`, `string`, `list`, `face`, `card`, `group`, `player`, `game`, `object`, `unknown`.
 
 ---
 
