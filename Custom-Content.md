@@ -48,5 +48,5 @@ Once you've finished entering in the card details in the Google sheet, export it
  
 If you don't see your card images, something is wrong with your hosting. Make sure your images are visible to the public. To troubleshoot, try pasting one of your image URLs into an incognito tab and see if it's visible. If not, you may need to investigate your access settings with your hosting provider. In the case of AWS S3, you may need to ensure you have set a bucket policy that allows for PublicRead.
 
-# 3. Now Build a Deck!
+# 3. Now build a deck!
 
