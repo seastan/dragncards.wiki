@@ -22,7 +22,24 @@ After you have the URLs for all your images, you can move to the next step.
 
 # 2. Spreadsheet of your card information
 
-To upload your cards to DragnCards, you will need a spreadsheet of card information in the correct format. To get a template for that format 
+To upload your cards to DragnCards, you will need a spreadsheet of card information in the correct format. To get a template for that format, create a room for the plugin, and go to Build->Custom Content. In the popup that appears, click "Download Example Template". This will download a file called "example-cards.tsv".
+
+Take this file import it to Google Sheets. You can do this by creating a blank spreadsheet then File->Import. Then click "Upload", then "Browse" to find the file. It should automatically detect that it is a tab-separated file.
+
+Your spreadsheet should look something similar to this:
+![image](https://github.com/user-attachments/assets/40cbf316-0f15-4cd3-ae35-05a022cf08f3)
+
+This is a set of example cards generated using the plugin's card definitions. While it should serve as a good guide for inputting your own card data, ultimately the idea is to overwrite everything in this file with your own cards, deleting rows if necessary.
+
+Most of the columns should be self-explanatory. The one that might not be is the "databaseId" column. You can put whatever values you want in here (or simply leave them as they are), but there are a couple things to keep in mind. Firstly, these are the ids that the game engine will use to identify your card. So if you later update your spreadsheet and re-upload it (and update the card image as well), if you maintain the same ids across uploads, all your decks that use that card will now use the updated version. But if you change this id, your decks will break. So when uploading new cards, make sure your plugin keeps all your previous cards as well, or you may have other players coming to you  complaining about why you took away their favorite card!
+
+Secondly, the databaseId column is used to denote multi-sided cards. If two consecutive rows are given the same databaseId, and their cardBack column is "multi_sided", DragnCards will understand that each row represents a different side of the same card. You are not limited to just 2-sided cards - in fact you can can have up to 6 "sides" for a single databaseId.
+
+Once you've finished entering in the details in the Google sheet, export it by going File->Download->Tab Separated values. Then switch back over to the Custom Content popup where you downloaded the example template and this time click "Upload Public Cards" and select your file. The list should then populate with all your cards, showing a small card image in each row, like so:
+![image](https://github.com/user-attachments/assets/6d7d7dd1-eca2-4bcc-aef0-1ca8b6fac901)
+ 
+If you don't see your card images, something is wroth with your hosting. Make sure your images are visible to the public. To troubleshoot, try pasting one of your image URLs into an incognito tab and see if it's visible. If not, you may need to investigate your access setting with your hosting provider. In the case of AWS S3, you may need to ensure you have set a bucket policy that allows for PublicRead.
+
 
 ![image](https://github.com/user-attachments/assets/e62a4a83-c4c7-464a-b589-b4b497583756)
 
