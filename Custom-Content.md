@@ -11,9 +11,11 @@ Luckily, hosting images online is not too difficult. I recommend using AWS S3 fo
 The key detail, regardless of the hosting service you use, is that you must obtain direct URLs to all your card images. These URLs will end in ".jpg" or ".png". An example of a hosting service that *doesn't* work is Google Drive, because the URLs you get for those images are not direct image URLs.
 
 Bad URL:
+
 ![Screenshot from 2025-01-30 00-49-39](https://github.com/user-attachments/assets/ab96a1b9-eabe-4c2d-9122-493f54ea2cdb)
 
 Good URL:
+
 ![Screenshot from 2025-01-30 00-49-51](https://github.com/user-attachments/assets/fd5bb994-9d1e-4070-afa2-babba0feac30)
 
 
@@ -27,6 +29,7 @@ To upload your cards to DragnCards, you will need a spreadsheet of card informat
 Take this file import it to Google Sheets. You can do this by creating a blank spreadsheet then File->Import. Then click "Upload", then "Browse" to find the file. It should automatically detect that it is a tab-separated file.
 
 Your spreadsheet should look something similar to this:
+
 ![image](https://github.com/user-attachments/assets/40cbf316-0f15-4cd3-ae35-05a022cf08f3)
 
 This is a set of example cards generated using the plugin's card definitions. While it should serve as a good guide for inputting your own card data, ultimately the idea is to overwrite everything in this file with your own cards, deleting rows if necessary.
@@ -36,6 +39,7 @@ Most of the columns should be self-explanatory. The one that might not be is the
 Secondly, the databaseId column is used to denote multi-sided cards. If two consecutive rows are given the same databaseId, and their cardBack column is "multi_sided", DragnCards will understand that each row represents a different side of the same card. You are not limited to just 2-sided cards - in fact you can can have up to 6 "sides" for a single databaseId.
 
 Once you've finished entering in the details in the Google sheet, export it by going File->Download->Tab Separated values. Then switch back over to the Custom Content popup where you downloaded the example template and this time click "Upload Public Cards" and select your file. The list should then populate with all your cards, showing a small card image in each row, like so:
+
 ![image](https://github.com/user-attachments/assets/6d7d7dd1-eca2-4bcc-aef0-1ca8b6fac901)
  
 If you don't see your card images, something is wroth with your hosting. Make sure your images are visible to the public. To troubleshoot, try pasting one of your image URLs into an incognito tab and see if it's visible. If not, you may need to investigate your access setting with your hosting provider. In the case of AWS S3, you may need to ensure you have set a bucket policy that allows for PublicRead.
