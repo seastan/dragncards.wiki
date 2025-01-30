@@ -38,13 +38,15 @@ Most of the columns should be self-explanatory. The one that might not be is the
 
 Secondly, the databaseId column is used to denote multi-sided cards. If two consecutive rows are given the same databaseId, and their cardBack column is "multi_sided", DragnCards will understand that each row represents a different side of the same card. You are not limited to just 2-sided cards - in fact you can can have up to 6 "sides" for a single databaseId.
 
-Once you've finished entering in the details in the Google sheet, export it by going File->Download->Tab Separated values. Then switch back over to the Custom Content popup where you downloaded the example template and this time click "Upload Public Cards" and select your file. The list should then populate with all your cards, showing a small card image in each row, like so:
-
-![image](https://github.com/user-attachments/assets/6d7d7dd1-eca2-4bcc-aef0-1ca8b6fac901)
- 
-If you don't see your card images, something is wroth with your hosting. Make sure your images are visible to the public. To troubleshoot, try pasting one of your image URLs into an incognito tab and see if it's visible. If not, you may need to investigate your access setting with your hosting provider. In the case of AWS S3, you may need to ensure you have set a bucket policy that allows for PublicRead.
-
+Here is an example of how a sheet might look after being filled in:
 
 ![image](https://github.com/user-attachments/assets/e62a4a83-c4c7-464a-b589-b4b497583756)
 
+Once you've finished entering in the card details in the Google sheet, export it by going File->Download->Tab Separated Values. Then switch back over to the Custom Content popup in DragnCards where you downloaded the example template and this time click "Upload Public Cards" and select your file. The list should then populate with all your cards, showing a small card image in each row, like so:
+
+![image](https://github.com/user-attachments/assets/6d7d7dd1-eca2-4bcc-aef0-1ca8b6fac901)
+ 
+If you don't see your card images, something is wrong with your hosting. Make sure your images are visible to the public. To troubleshoot, try pasting one of your image URLs into an incognito tab and see if it's visible. If not, you may need to investigate your access settings with your hosting provider. In the case of AWS S3, you may need to ensure you have set a bucket policy that allows for PublicRead.
+
+# 3. Now Build a Deck!
 
