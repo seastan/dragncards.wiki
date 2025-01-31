@@ -24,7 +24,7 @@ After you have the URLs for all your images, you can move to the next step.
 
 # 2. Spreadsheet of your card information
 
-To upload your cards to DragnCards, you will need a spreadsheet of card information in the correct format. To get a template for that format, create a room for the plugin, and go to Build->Custom Content. In the popup that appears, click "Download Example Template". This will download a file called "example-cards.tsv".
+To upload your cards to DragnCards, you will need a spreadsheet of card information in the correct format. To get a template for that format, create a room for the plugin, and go to Builder->Custom Content. In the popup that appears, click "Download Example Template". This will download a file called "example-cards.tsv".
 
 Take this file import it to Google Sheets. You can do this by creating a blank spreadsheet then File->Import. Then click "Upload", then "Browse" to find the file. It should automatically detect that it is a tab-separated file.
 
@@ -50,3 +50,6 @@ If you don't see your card images, something is wrong with your hosting. Make su
 
 # 3. Now build a deck!
 
+Back in the game room, go to Builder->Custom Decks. Click the "+" button to create a new deck. To add your custom cards to your deck, click "Public". This will update the table to display all public cards. To filter them to just your own, type your username in the Author filter.
+
+After you have finished building your deck, save it by clicking on the save icon. If you want your deck to be public so that other players can use it, click on the share icon ![image](https://github.com/user-attachments/assets/123631e1-4d68-4176-b73c-311e43b433fa).
