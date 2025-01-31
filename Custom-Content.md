@@ -50,6 +50,6 @@ If you don't see your card images, something is wrong with your hosting. Make su
 
 # 3. Now build a deck!
 
-Back in the game room, go to Builder->Custom Decks. Click the "+" button to create a new deck. To add your custom cards to your deck, click "Public". This will update the table to display all public cards. To filter them to just your own, type your username in the Author filter.
+Back in the game room, go to Builder->Custom Decks. Click the ![image](https://github.com/user-attachments/assets/585f53f6-2619-4232-9d2f-33f73390baf5) icon to create a new deck. To add your custom cards to your deck, click "Public" in the right side of the panel. This will update the table to display all public cards. To filter them to just your own, type your username in the Author filter.
 
-After you have finished building your deck, save it by clicking on the save icon. If you want your deck to be public so that other players can use it, click on the share icon ![image](https://github.com/user-attachments/assets/123631e1-4d68-4176-b73c-311e43b433fa).
+After you have finished building your deck, save it by clicking on the save icon ![image](https://github.com/user-attachments/assets/ea36bae5-171b-4123-b8b3-e36e6b2be980). If you want your deck to be public so that other players can use it, click on the share icon ![image](https://github.com/user-attachments/assets/123631e1-4d68-4176-b73c-311e43b433fa). Public decks can be loaded by users through Menu->Load->Load public custom deck.
