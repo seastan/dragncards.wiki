@@ -1,3 +1,5 @@
+_Note: This article is about uploading custom card designs. If you just want to upload an alt-art image, you can do that by clicking any card and selecting the alt-art menu option._
+
 DragnCards is a unique platform in terms of online card game emulators in the fact that it is designed so that users can upload custom cards to an existing plugin and make them public for anyone to use. 
 
 To do this you need to prepare the following:
