@@ -13,15 +13,32 @@
 - **Type**: string
 - **Required**: No
 
-# `gameDef.minPlayers`
-- **Description**: The minimum number of players
+# `gameDef.playerCountMenu`
+- **Description**: The player count menu settings
+- **Type**: array
+- **Required**: No
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/playerCountMenu.json)
+
+#### `gameDef.playerCountMenu.[key]`
+- **Description**: A player count menu setting
+- **Type**: object
+- **Required**: No
+
+#### `gameDef.playerCountMenu.[key].label`
+- **Description**: The label of the player count menu setting
+- **Type**: label
+- **Required**: Yes
+
+#### `gameDef.playerCountMenu.[key].numPlayers`
+- **Description**: The number of players for this setting
 - **Type**: integer
 - **Required**: Yes
 
-# `gameDef.maxPlayers`
-- **Description**: The maximum number of players
-- **Type**: integer
+#### `gameDef.playerCountMenu.[key].layoutId`
+- **Description**: The layout ID for this setting
+- **Type**: string
 - **Required**: Yes
+- **Allowed values**: `"gameDef.layouts"`
 
 # `gameDef.backgroundUrl`
 - **Description**: The URL of the background image
@@ -101,10 +118,20 @@
 - **Type**: object
 - **Required**: No
 
+#### `gameDef.automation.gameRules.[key].abstract`
+- **Description**: If set to true, it represents an abstract rule is meant to be inherited and expanded upon by other rules
+- **Type**: boolean
+- **Required**: No
+
+#### `gameDef.automation.gameRules.[key].inheritFrom`
+- **Description**: The id of the rule to inherit rules from
+- **Type**: string
+- **Required**: No
+
 #### `gameDef.automation.gameRules.[key].type`
 - **Description**: The type of rule
 - **Type**: string
-- **Required**: Yes
+- **Required**: No
 - **Allowed values**: `"[\"trigger\", \"passive\"]"`
 
 #### `gameDef.automation.gameRules.[key].autoRun`
@@ -113,7 +140,7 @@
 - **Required**: No
 
 #### `gameDef.automation.gameRules.[key].autoRun.status`
-- **Description**: The status of the rule. If set to 'always', the rule will automatically run when the condition is met. If set to 'never', the rule will not automatically run. If set to 'propmt', the user will be prompted to run the rule.
+- **Description**: The status of the rule. If set to 'always', the rule will automatically run when the condition is met. If set to 'never', the rule will not automatically run. If set to 'prompt', the user will be prompted to run the rule.
 - **Type**: string
 - **Required**: Yes
 - **Allowed values**: `"[\"always\", \"never\", \"prompt\", \"promptYN\"]"`
@@ -131,7 +158,7 @@
 #### `gameDef.automation.gameRules.[key].listenTo`
 - **Description**: The paths in the game state to listen to for changes
 - **Type**: array
-- **Required**: Yes
+- **Required**: No
 
 #### `gameDef.automation.gameRules.[key].listenTo.[key]`
 - **Description**: A path in the game state
@@ -173,6 +200,16 @@
 - **Type**: object
 - **Required**: No
 
+#### `gameDef.automation.cards.[key].abstract`
+- **Description**: If set to true, it represents an abstract card is meant to be inherited and expanded upon by other cards. You can choose arbitrary databaseIds for abstract cards, then use the `inheritFrom` property to inherit the rules of the abstract cards.
+- **Type**: boolean
+- **Required**: No
+
+#### `gameDef.automation.cards.[key].inheritFrom`
+- **Description**: The databaseId of the card to inherit rules from
+- **Type**: string
+- **Required**: No
+
 #### `gameDef.automation.cards.[key].ability`
 - **Description**: The abilities of the card, which can be triggered manually by the player. The key is the side of the card corresponding to the ability, such as 'A' or 'B'.
 - **Type**: object
@@ -196,7 +233,7 @@
 #### `gameDef.automation.cards.[key].rules.[key].type`
 - **Description**: The type of rule
 - **Type**: string
-- **Required**: Yes
+- **Required**: No
 - **Allowed values**: `"[\"trigger\", \"passive\", \"entersPlay\", \"whileInPlay\"]"`
 
 #### `gameDef.automation.cards.[key].rules.[key].autoRun`
@@ -205,7 +242,7 @@
 - **Required**: No
 
 #### `gameDef.automation.cards.[key].rules.[key].autoRun.status`
-- **Description**: The status of the rule. If set to 'always', the rule will automatically run when the condition is met. If set to 'never', the rule will not automatically run. If set to 'propmt', the user will be prompted to run the rule.
+- **Description**: The status of the rule. If set to 'always', the rule will automatically run when the condition is met. If set to 'never', the rule will not automatically run. If set to 'prompt', the user will be prompted to run the rule.
 - **Type**: string
 - **Required**: Yes
 - **Allowed values**: `"[\"always\", \"never\", \"prompt\", \"promptYN\"]"`
@@ -379,6 +416,11 @@
 #### `gameDef.cardProperties.[key]`
 - **Description**: A card property
 - **Type**: object
+- **Required**: No
+
+#### `gameDef.cardProperties.[key].label`
+- **Description**: The label of the property
+- **Type**: label
 - **Required**: No
 
 #### `gameDef.cardProperties.[key].type`
@@ -705,6 +747,11 @@
 #### `gameDef.faceProperties.[key]`
 - **Description**: A card face property. The key is the face property name.
 - **Type**: object
+- **Required**: No
+
+#### `gameDef.faceProperties.[key].label`
+- **Description**: The label of the property
+- **Type**: label
 - **Required**: No
 
 #### `gameDef.faceProperties.[key].type`
@@ -1114,33 +1161,6 @@
 - **Type**: string
 - **Required**: No
 
-# `gameDef.layoutMenu`
-- **Description**: Layout menu options
-- **Type**: array
-- **Required**: Yes
-- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/layoutMenu.json)
-
-#### `gameDef.layoutMenu.[key]`
-- **Description**: A layout menu option
-- **Type**: object
-- **Required**: No
-
-#### `gameDef.layoutMenu.[key].label`
-- **Description**: The label to display in the layout menu
-- **Type**: label
-- **Required**: Yes
-
-#### `gameDef.layoutMenu.[key].layoutId`
-- **Description**: The ID of the layout
-- **Type**: string
-- **Required**: Yes
-- **Allowed values**: `"gameDef.layouts"`
-
-#### `gameDef.layoutMenu.[key].numPlayers`
-- **Description**: The number of players the layout supports
-- **Type**: any
-- **Required**: Yes
-
 # `gameDef.layouts`
 - **Description**: Layout definitions
 - **Type**: object
@@ -1332,6 +1352,11 @@
 - **Type**: any
 - **Required**: Yes
 
+#### `gameDef.layouts.[key].tableButtons.[key].visible`
+- **Description**: Whether the button is visible
+- **Type**: boolean
+- **Required**: No
+
 #### `gameDef.layouts.[key].textBoxes`
 - **Description**: Text boxes to display on the table. The [key] is the textBoxId.
 - **Type**: object
@@ -1341,6 +1366,11 @@
 - **Description**: A text box to display on the table
 - **Type**: object
 - **Required**: No
+
+#### `gameDef.layouts.[key].textBoxes.[key].label`
+- **Description**: The label of the text box
+- **Type**: any
+- **Required**: Yes
 
 #### `gameDef.layouts.[key].textBoxes.[key].left`
 - **Description**: The left position of the text box
@@ -1366,6 +1396,27 @@
 - **Description**: Whether the text box is visible
 - **Type**: boolean
 - **Required**: No
+
+# `gameDef.o8dImport`
+- **Description**: Settings for importing .o8d files
+- **Type**: object
+- **Required**: No
+- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/o8dImport.json)
+
+#### `gameDef.o8dImport.o8dSectionToLoadGroupId`
+- **Description**: Mapping of .o8d section names to groupIds to load the cards into
+- **Type**: object
+- **Required**: Yes
+
+#### `gameDef.o8dImport.o8dSectionToLoadGroupId.[key]`
+- **Description**: The groupId to load the cards into
+- **Type**: groupId
+- **Required**: No
+
+#### `gameDef.o8dImport.otherSectionLoadGroupId`
+- **Description**: Load group to load a card into if the section is not found in o8dSectionToLoadGroupId
+- **Type**: groupId
+- **Required**: Yes
 
 # `gameDef.phases`
 - **Description**: Phases of the game. The [key] is the phaseId.
@@ -1602,10 +1653,20 @@
 - **Type**: any
 - **Required**: Yes
 
+#### `gameDef.prompts.[key].input`
+- **Description**: Details for an optional input box
+- **Type**: object
+- **Required**: No
+
+#### `gameDef.prompts.[key].input.type`
+- **Description**: The type of input to expect from the user. Must be one of: 'text', 'number', 'selectCards'. The code in the prompt options can use the `$PROMPT_INPUT` variable to access the input value, which will be a string, number, or a list of card ids depending on the input type.
+- **Type**: string
+- **Required**: Yes
+
 #### `gameDef.prompts.[key].options`
 - **Description**: The options to choose from in the prompt
 - **Type**: array
-- **Required**: No
+- **Required**: Yes
 
 #### `gameDef.prompts.[key].options.[key]`
 - **Description**: An option to choose from
@@ -1627,9 +1688,9 @@
 - **Type**: code
 - **Required**: No
 
-#### `gameDef.prompts.[key].optionsActionList`
-- **Description**: 
-- **Type**: actionList
+#### `gameDef.prompts.[key].options.[key].dontShowAgain`
+- **Description**: Whether to show the option again in the future
+- **Type**: boolean
 - **Required**: No
 
 # `gameDef.saveGame`
@@ -1732,22 +1793,6 @@
 - **Description**: The stepId
 - **Type**: string
 - **Required**: No
-
-# `gameDef.textBoxes`
-- **Description**: Definitions for text boxes that can be appliet to layouts. The [key] is the textBoxId.
-- **Type**: object
-- **Required**: No
-- [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/textBoxes.json)
-
-#### `gameDef.textBoxes.[key]`
-- **Description**: A text box definition
-- **Type**: object
-- **Required**: No
-
-#### `gameDef.textBoxes.[key].content`
-- **Description**: The content of the text box
-- **Type**: any
-- **Required**: Yes
 
 # `gameDef.tokens`
 - **Description**: Token definitions. The [key] is the token type.
@@ -1907,7 +1952,7 @@
 - **Required**: No
 
 # `gameDef.imageUrlPrefix`
-- **Description**: Object describing the prefix to add to image URLs. The [key] is the language. This can be used to reduce character count in the TSV if many URLs contain a similar prefix. It can be used for localization if your images are hosted in such a way that the the URLs for the same card in different languages have the save suffix but different prefix. Example: {'Default': 'https://hostingsite.com/English/', 'English': 'https://hostingsite.com/English/', 'French': 'https://hostingsite.com/French/'}
+- **Description**: Object describing the prefix to add to image URLs. The [key] is the language. This can be used to reduce character count in the TSV if many URLs contain a similar prefix. It can be used for localization if your images are hosted in such a way that the the URLs for the same card in different languages have the same suffix but different prefix. Example: {'Default': 'https://hostingsite.com/English/', 'English': 'https://hostingsite.com/English/', 'French': 'https://hostingsite.com/French/'}
 - **Type**: object
 - **Required**: No
 - [Example](https://github.com/seastan/dragncards-example-plugin/blob/main/jsons/imageUrlPrefix.json)
