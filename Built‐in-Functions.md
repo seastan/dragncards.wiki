@@ -48,6 +48,30 @@ Adds the two numbers together. If either number is null, it is treated as 0.
 
 ---
 
+### "ADD_TEMP_TOKEN"
+
+*Arguments*:
+1. `timing` ('step'|'phase'|'round')
+2. `cardId` (string)
+3. `tokenId` (string)
+4. `amount` (integer)
+
+Adds `amount` temporary token(s) to a card that will be removed the next time `timing` changes value during `NEXT_STEP` or `ADVANCE_TO_STEP`. Will not be removed if `SET` is used to change the game's `stepId` manually.
+
+The `amount` value can be negative to track temporary debuffs.
+
+*Returns*:
+(game state) The game state with the temporary token(s) added to the card.
+
+*Examples*:
+
+```
+["ADD_TEMP_TOKEN", "phase", "$ACTIVE_CARD_ID", "attack", 1]
+```
+
+
+---
+
 ### "ADVANCE_TO_STEP"
 
 *Arguments*:
@@ -178,7 +202,7 @@ Returns a random selection of `n` elements of `list`, without replacement. If `n
 
 *Arguments*:
 1. `list1` (list)
-2. `list2` (any)
+2. `list2` (list)
 
 Concatenates `list1` and `list2`. If a list is null, it is treated as an empty list.
 
@@ -250,6 +274,16 @@ Any number of pairs of booleans and DragnLang code blocks
 
 ---
 
+### "CURRENT_TIME"
+
+*Arguments*:
+none
+Returns the current time in milliseconds since the epoch (January 1, 1970).
+*Returns*:
+(number) The current time in milliseconds since the epoch.
+
+---
+
 ### "DECREASE_VAL"
 
 *Arguments*:
@@ -265,7 +299,7 @@ This function calls the `SET` function under the hood, so it will trigger automa
 
 *Examples*:
 
-Decrease the nummber of damage tokens on the active card by 5:
+Decrease the number of damage tokens on the active card by 5:
 ```
 ["DECREASE_VAL", "/cardById/$ACTIVE_CARD_ID/tokens/damage", 5]
 ```
@@ -475,12 +509,60 @@ Filters the cards in the game by the given condition. `varName` is the name of t
 1. `formatString` (string)
 2. Any number of arguments
 
-Returns a formatted string using `formatString` and additional arguments converted using the `LABEL` operation.
+Returns a formatted string using `formatString` and additional arguments converted using the `INSPECT` operation.
 
-Placeholders to insert additional arguments are in the `{index}` format, for example `{0}`.
+Placeholders to insert additional arguments are in the `{index}` format, for example `{0}`. Hint for the `INSPECT` operation can be provided after a colon, for example `{0:A}`.
+
+`formatString` can contain label references (starting with `id:`), and they will be resolved first in default language (see `LANGUAGE`). Only a subset of characters is supported in label ids, and these are letters `A-Za-z`, digits `0-9`, and underscore `_`. Nesting label references within labels is not supported. A label reference can optionally contain an argument placeholder after a hyphen (without a hint), which will be used to determine plural index (see `PLURAL_INDEX` and `LABEL`) of the label, and whose integer representation will be used to replace `#` placeholder in that label's contents.
 
 *Returns*:
 (string) The result of the operation.
+
+*Examples*:
+
+Direct usage:
+```
+["FORMAT", "{0} = {0}", 2]
+```
+returns `"2 = 2"`.
+
+Hints (returns number of stacks in player1Hand group):
+```
+["FORMAT", "{0:INT} card{0:S} in {0}.", "player1Hand"]
+```
+returns, for example, `"2 cards in Player 1 Hand."`.
+
+Simple label replacement:
+```
+["FORMAT", "id:someLabel", 2]
+```
+with label
+```
+"someLabel": {
+  "English": "{0} = {0}"
+}
+```
+returns `"2 = 2"`.
+
+Advanced label replacement:
+```
+["FORMAT", "id:someLabel-{0}", "player1Hand"]
+```
+with labels
+```
+"someLabel": {
+  "English-0": "# card in {0}.",
+  "English-1": "# cards in {0}."
+}
+```
+returns, for example, `"2 cards in Player 1 Hand."`.
+
+
+Missing label:
+```
+["FORMAT", "id:missing-{0}", "player1Hand"]
+```
+returns, `"missing.English-0"`.
 
 ---
 
@@ -589,7 +671,7 @@ First argument: function_name (string, all caps)
 Next N arguments: the names of the new function arguments (string starting with $)
 Last argument: code (actionList)
 
-Defines a new function with the given name, arguments, and code. The function name must be all caps. The new function will persist across backend proccesses and can be called from any actionList or scope.
+Defines a new function with the given name, arguments, and code. The function name must be all caps. The new function will persist across backend processes and can be called from any actionList or scope.
 
 It is recommended that you define all functions in advance in gameDef.functions rather than using this built-in function.
 
@@ -802,6 +884,17 @@ This is equivalent to:
 
 ---
 
+### "GROUP_EMPTY"
+
+*Arguments*:
+1. `groupId` (string)
+
+*Returns*:
+(boolean) True if the group is empty, false otherwise.
+
+
+---
+
 ### "INCREASE_VAL"
 
 *Arguments*:
@@ -817,7 +910,7 @@ This function calls the `SET` function under the hood, so it will trigger automa
 
 *Examples*:
 
-Increase the nummber of damage tokens on the active card by 5:
+Increase the number of damage tokens on the active card by 5:
 ```
 ["DECREASE_VAL", "/cardById/$ACTIVE_CARD_ID/tokens/damage", 5]
 ```
@@ -845,6 +938,43 @@ Increases the value of the variable with the given name by the given delta. If t
 2. `subString` (string)
 
 Finds the index at which the given subString starts in inputString. If subString is not present, returns -1.
+
+*Returns*:
+(integer) The result of the operation.
+
+---
+
+### "INSPECT"
+
+*Arguments*:
+1. `input` (anything)
+2. `hintString` (string, optional)
+
+Returns best-effort string representation of `input`.
+
+Recognizes the same types as `TYPE_OF` operation.
+
+For faces returns their `name`. For cards/cardIds returns the `name` of their `currentFace` (or side A `name`, if `currentFace` is not set). For groups/groupIds returns their `label`. For players/playerIds returns their alias obtained using `GET_ALIAS`. For the game returns its `pluginName` alongside `pluginId` and `pluginVersion`. Lists are enclosed in `()`, their individual elements are also converted using this method and separated using `, `.
+
+Uses the following labels for default/missing values: `id:null`, `id:true`, `id:false`, `id:face`, `id:card`, `id:group`, `id:player`, `id:plugin`, `id:object`, `id:unknown`.
+
+`hint` can be used to change the representation returned. `INT` forces the operation to return integer representation of input (see `INSPECT_INT`) as string. `S` returns `"s"` when integer representation of input is different than 1, otherwise an empty string (simple plurals for English language). For cards/cardIds `hint` can be a face designator. If it's valid, then the `name` of that face will be returned instead of the default one.
+
+*Returns*:
+(string) The result of the operation.
+
+---
+
+### "INSPECT_INT"
+
+*Arguments*:
+1. `input` (anything)
+
+Returns best-effort integer representation of `input`.
+
+Recognizes the same types as `TYPE_OF` operation.
+
+For `null`, `false`, or unknowns returns 0. For `true`, cardIds, playerIds, or objects (except groups) returns 1. For floats returns their rounded and truncated value. For strings tries to interpret them as floats or integers, otherwise returns their length. For groups/groupIds returns the length of their `stackIds` list. For lists returns their length. Integer values are returned as-is.
 
 *Returns*:
 (integer) The result of the operation.
@@ -902,15 +1032,27 @@ Concatenates the two strings together. If either string is null, it is treated a
 ### "LABEL"
 
 *Arguments*:
-1. `input` (anything)
+1. `labelId` (string)
+2. `languageString` (string, optional)
+3. `pluralIndex` (integer, optional)
 
-Returns best-effort string representation of `input`.
+Returns the contents of a label for given `labelId`, `languageString`, and `pluralIndex`. If such label cannot be found returns its "technical" key as placeholder.
 
-Recognizes the same types as `TYPE_OF` operation.
+This operation handles `labelId` with or without the `"id:"` prefix. It is also able to fall back from a `pluralIndex` version to one without it, in case the first is missing. In addition, it is able to fall back from any language version to English, in case the first is missing. Since plural indices are not compatible between languages the order of fall back is `labelId.languageString-pluralIndex` to `labelId.languageString` to `labelId.English`.
 
-For faces returns their `name`. For cards/cardIds returns the `name` of their `currentFace` (or side A `name`, if `currentFace` is not set). For groups/groupIds returns their `label`. For players/playerIds returns their alias obtained using `GET_ALIAS`. For the game returns its `pluginName` alongside `pluginId` and `pluginVersion`. Lists are enclosed in `()`, their individual elements are also converted using this method and separated using `, `.
+*Returns*:
+(string) The result of the operation.
 
-Uses the following labels for default/missing values: `id:null`, `id:true`, `id:false`, `id:face`, `id:card`, `id:group`, `id:player`, `id:plugin`, `id:object`, `id:unknown`.
+---
+
+### "LANGUAGE"
+
+*Arguments*:
+1. `languageString` (string, optional)
+
+Returns either `languageString` (if it's one of supported languages), `$GAME.options.language` (if it's one of supported languages), or `English`.
+
+Supported languages: Arabic, Bahasa Indonesian, Belarusian, Brazilian Portuguese, Bulgarian, Croatian, Czech, Danish, Dutch, English, Esperanto, Estonian, Faroese, Finnish, French, German, Greek, Hebrew, Hungarian, Irish, Italian, Japanese, Korean, Latvian, Lithuanian, Norwegian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, Vietnamese.
 
 *Returns*:
 (string) The result of the operation.
@@ -1054,6 +1196,19 @@ It is often more convenient to write logs as a single string using the `{{}}` sy
 ```
 
 
+
+---
+
+### "LOGF"
+
+*Arguments*:
+1. `formatString` (string)
+2. Any number of arguments
+
+Combines a call to `FORMAT` operation with a call to `LOG` operation.
+
+*Returns*:
+(game state) The game state with the message added to the log.
 
 ---
 
@@ -1480,7 +1635,7 @@ This function is not normally used due to the convenience of the dot syntax for 
 
 *Examples*:
 
-Check if the number of damage tokesn on the active card equals or exceeeds its hitPoints
+Check if the number of damage tokens on the active card equals or exceeds its hitPoints
 ```
 ["GREATER_EQUAL",
   ["OBJ_GET_BY_PATH",  "$ACTIVE_CARD", ["LIST", "tokens", "damage"]],
@@ -1568,7 +1723,7 @@ To update a card's property and return the new game state you must use the `SET`
 ### "ONE_CARD"
 
 *Arguments*:
-1. `varialeName` (string)
+1. `variableName` (string)
 2. `condition` (DragnLang code)
 
 Searches through the cards in an arbitrary order and returns the first card it finds that matches the condition. As it loops through the cards, it will assign each card to the variable name given in the first argument. This variable can then be used to reference the card in the condition.
@@ -1615,6 +1770,30 @@ Find a card in the game that has the `"suit": "spades"` and `"value": "Queen"` f
 
 ---
 
+### "ONE_CARD_WITH_FACE_KEY_VAL"
+
+*Arguments*:
+1. `key` (string)
+2. `val` (any)
+3. `side` (string, optional, default: "A")
+
+Searches through the cards in an arbitrary order and returns the first card it finds where the card's ["sides"][side][key] == val. This is more heavily optimized compared to the `ONE_CARD` function.
+
+If no card is found that matches the condition, this function will return `null`.
+
+*Returns*:
+(object) The first card that matches the name.
+
+*Examples*:
+
+Find a card in the game that has the name "Queen" on its "A" side:
+```
+["ONE_CARD_WITH_FACE_KEY_VAL", "name", "Queen"]
+```
+
+
+---
+
 ### "OR"
 
 *Arguments*:
@@ -1635,6 +1814,25 @@ Check if the value of the variable `X` is true or the value of the variable `Y` 
 ```
 ["OR", "$X", "$Y", "$Z"]
 ```
+
+---
+
+### "PLURAL_INDEX"
+
+*Arguments*:
+1. `input` (anything)
+2. `languageString` (string, optional)
+
+Returns i18n "plural index" for the abs of integer representation of `input` in a supported language. For integer representation see `INSPECT_INT`. For supported languages, see `LANGUAGE`.
+
+For example, in English, index of 0 is returned for a value of 1, while for all other values index of 1 is returned. Different languages have different rules (and up to 6 indices).
+
+Returned index can be used to select correct form of text to be logged or shown (via labels incorporating that index in their id or language key) for any given integer value in any supported language. See `FORMAT`.
+
+Rules taken from: https://www.gnu.org/savannah-checkouts/gnu/gettext/manual/html_node/Plural-forms.html
+
+*Returns*:
+(integer) The result of the operation.
 
 ---
 
@@ -1816,6 +2014,25 @@ Replaces each occurrence of the regex in the input string with the given value.
 
 ---
 
+### "REMOVE_ALL_TEMP_TOKENS"
+
+*Arguments*:
+1. `timing` ('step'|'phase'|'round')
+
+Removes all temporary tokens from a card that were added during the given `timing` phase.
+
+*Returns*:
+(game state) The game state with all temporary tokens removed for the given `timing`.
+
+*Examples*:
+
+```
+["REMOVE_ALL_TEMP_TOKENS", "phase"]
+```
+
+
+---
+
 ### "REMOVE_FIRST_FROM_LIST_BY_VALUE"
 
 *Arguments*:
@@ -1916,6 +2133,54 @@ Or
 
 ---
 
+### "SELECT_CARDS"
+
+Updates the multiSelect GUI state for specific players by setting which cards are selected.
+This enables multi-selection functionality in the client interface and automatically
+enables the multiSelect mode.
+
+*Arguments*:
+1. `targetPlayerI` (string like "player1") or `targetPlayerList` (list of such strings)
+2. `selectedCards` (list of card IDs)
+
+The specified cards will become selected in the target player(s)'s GUI, enabling
+multi-selection mode and highlighting the selected cards.
+
+*Examples*:
+
+```elixir
+# Select specific cards for player1
+["SELECT_CARDS", "player1", ["LIST", "a27c4ed1-2cb5-43af-b49f-2a9fc7f202cf"]]
+
+# Select cards for multiple players
+["SELECT_CARDS", ["player1", "player2"], ["LIST", "a27c4ed1-2cb5-43af-b49f-2a9fc7f202cf"]]
+
+# Select cards for all players
+["SELECT_CARDS", $PLAYER_ORDER, ["LIST", "a27c4ed1-2cb5-43af-b49f-2a9fc7f202cf"]]
+
+# Clear selection for a player by passing empty array
+["SELECT_CARDS", "player1", []]
+
+# Select all cards in a player's hand
+["SELECT_CARDS", "player1", "$GAME.groupById.player1Hand.parentCardIds"]
+
+# Select cards dynamically based on game state
+["SELECT_CARDS", "$PLAYER_N", ["SOME_CUSTOM_FUNCTION_THAT_RETURNS_A_LIST_OF_CARD_IDS"]]
+```
+
+*GUI Effect*:
+- Sets `playerUi.multiSelect.enabled = true`
+- Sets `playerUi.multiSelect.cardIds = selectedCards`
+- Only affects the specified target players
+- Cards become visually selected in the client interface
+- This only affects the GUI, not the game state, so if a user refreshes their webpage the selection will be lost.
+
+*Returns*:
+(game state) The updated game state with pending GUI updates.
+
+
+---
+
 ### "SET"
 
 *Arguments*:
@@ -1960,6 +2225,55 @@ The shared layout id is found at `/layoutId` and the player-specific layout id i
 
 *Returns*:
 (game state) The updated game state.
+
+---
+
+### "SET_PLUGIN_SETTING"
+
+*Arguments*:
+1. `playerI` (string like "player1")
+2. `path` (string of keys separated by `/`)
+3. `value` (any)
+
+Sets the value at the given path in the player's plugin settings. Will not affect the game state directly, but will change the default
+value of the setting for the next time the default value is used (see the right hand side of the Preferences window in-game).
+
+*Returns*:
+(game state) The game state.
+
+*Examples*:
+
+Set the default value of `cardsDrawn`. This assumes that `cardsDrawn` is a key in `gameDef.playerProperties` and in `gameDef.preferences.player`.
+This will grab `player1`'s user id and set the value of `cardsDrawn` to 2 in the plugin settings for that player, and will be set by default
+the next time that user sits in a seat. Note that this will fail is the seat for `player1` is currently empty.
+```
+["SET_PLUGIN_SETTING", "player1", "/player/cardsDrawn", 2]
+```
+
+Set the default value of `questingStat`. This assumes that `questingStat` is a key in `gameDef.gameProperties` and in `gameDef.preferences.game`.
+This will grab `player1`'s user id and set the value of `questingStat` to "attack" in the plugin settings for that player, and will be set by default
+the next time that user creates a game. Note that this will fail is the seat for `player1` is currently empty.
+```
+["SET_PLUGIN_SETTING", "player1", "/game/questingStat", "battle"]
+```
+
+
+["SET_PLUGIN_SETTING", "player1", "/pluginSettings/cardsDrawn", 2]
+```
+["SET", "/playerData/player1/pluginSettings/cardsDrawn", 2] #
+```
+["SET", "/player/cardsDrawn/", 2] #
+```
+Set the number of damage tokens on the active card to 0:
+```
+["SET", "/cardById/$ACTIVE_CARD_ID/tokens/damage", 0]
+```
+Make a facedown active card visible to the player that triggered the action list:
+```
+["SET", "/cardById/$ACTIVE_CARD_ID/peeking/$PLAYER_N", true]
+```
+
+
 
 ---
 
@@ -2168,6 +2482,26 @@ Set `player3`'s targeting of the active card:
 
 ---
 
+### "TIME_IT"
+
+*Arguments*:
+1. `label` (string)
+2. `code` (array)
+
+Executes the `code` and logs the time taken to execute it with the given `label`.
+*Returns*:
+(game state) The game state after executing the `code`.
+
+*Examples*:
+
+```
+["TIME_IT", "Drawing a card", ["DRAW_CARD"]]
+```
+This will log the time taken to draw a card with the label "Drawing a card".
+
+
+---
+
 ### "TO_INT"
 
 *Arguments*:
@@ -2245,6 +2579,20 @@ Returns the type of `input`.
 
 *Returns*:
 (string) Type of `input` as string, one of: `null`, `boolean`, `integer`, `float`, `cardId`, `groupId`, `playerId`, `string`, `list`, `face`, `card`, `group`, `player`, `game`, `object`, `unknown`.
+
+---
+
+### "UNLOAD_CARDS"
+
+*Arguments*:
+1. `playerI` (string like "shared" or "player1")
+
+Unloads the cards from the given player's deck. If `playerI` is "shared", it unloads the shared cards.
+
+*Returns*:
+(game state) The game with the cards unloaded.
+*Examples*:
+
 
 ---
 
