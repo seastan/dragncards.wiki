@@ -16,7 +16,7 @@ For example, for the dragncards-lotrlcg-plugin, for steps 3 & 4 I would do:
 ```
 cd dragncards-lotrlcg-plugin
 
-tar -czf jsons.tar.gz jsons; curl -X POST https://beta.dragncards.com/api/plugin-repo-update -F "repo_url=https://github.com/seastan/dragncards-lotrlcg-plugin" -F "file=@jsons.tar.gz";```
+tar -czf jsons.tar.gz jsons; curl -X POST https://beta.dragncards.com/api/plugin-repo-update -F "repo_url=https://github.com/seastan/dragncards-lotrlcg-plugin" -F "file=@jsons.tar.gz";
 ```
 
 5. In your open DragnCards room, a message will appear that an update has been received, and you can press a hotkey to refresh your plugin and your game with the latest changes. Check out the hotkey menu for another hotkey that will enable the refreshes to trigger automatically. These messages only appear to plugin creators - other players with open rooms will not notice an update and will not be able to refresh your plugin.
