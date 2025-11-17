@@ -449,6 +449,94 @@ Gets the name of the faceup side of the card on the top of the stack with `stack
 
 ---
 
+### "FADE_TEXT_CARD"
+
+*Arguments*:
+1. `cardId` (string or list of strings) - card id(s) to display text on
+2. `label` (string) - the text to display
+
+Displays fading text on top of the specified card(s). The text will fade in,
+hold for 0.5 seconds, then fade out.
+
+*Returns*:
+(game state) The updated game state with the fade text added.
+
+*Examples*:
+
+Display "+2 Attack" on a specific card:
+```
+["FADE_TEXT_CARD", "$cardId", "+2 Attack"]
+```
+
+Display "Exhausted" on multiple cards:
+```
+["FADE_TEXT_CARD", ["card1", "card2", "card3"], "Exhausted"]
+```
+
+---
+
+### "FADE_TEXT_GAME"
+
+*Arguments*:
+1. `label` (string) - the text to display
+
+Displays fading text in the center of the screen for all players in the game.
+This is a convenience function that internally calls FADE_TEXT_PLAYER with $PLAYER_ORDER.
+The text will fade in, hold for 0.5 seconds, then fade out.
+
+*Returns*:
+(game state) The updated game state with the fade text added for all players.
+
+*Examples*:
+
+Display "Game Started!" to all players:
+```
+["FADE_TEXT_GAME", "Game Started!"]
+```
+
+Display phase transition to all players:
+```
+["FADE_TEXT_GAME", "Draw Phase"]
+```
+
+Display with token:
+```
+["FADE_TEXT_GAME", "All players gain token:resource"]
+```
+
+---
+
+### "FADE_TEXT_PLAYER"
+
+*Arguments*:
+1. `playerI` (string or list of strings) - player(s) to display text to (e.g., "player1")
+2. `label` (string) - the text to display
+
+Displays fading text in the center of the screen for the specified player(s).
+The text will fade in, hold for 0.5 seconds, then fade out.
+
+*Returns*:
+(game state) The updated game state with the fade text added.
+
+*Examples*:
+
+Display "Your Turn!" to player1:
+```
+["FADE_TEXT_PLAYER", "player1", "Your Turn!"]
+```
+
+Display "Draw Phase" to all players:
+```
+["FADE_TEXT_PLAYER", ["player1", "player2", "player3"], "Draw Phase"]
+```
+
+Display to the triggering player:
+```
+["FADE_TEXT_PLAYER", "$PLAYER_N", "You gained a token:resource"]
+```
+
+---
+
 ### "FALSE"
 
 *Arguments*:
@@ -891,6 +979,17 @@ This is equivalent to:
 
 *Returns*:
 (boolean) True if the group is empty, false otherwise.
+
+
+---
+
+### "GROUP_NOT_EMPTY"
+
+*Arguments*:
+1. `groupId` (string)
+
+*Returns*:
+(boolean) True if the group is not empty, false otherwise.
 
 
 ---
@@ -1948,6 +2047,10 @@ Assuming that in `gameDef.prompts` you have a prompt with the id `chooseTargetPl
 ```
 Show a prompt to player1 and player2 to choose a target player:
 ```
+              ["SET", "/currentPlayer", ["NEXT_PLAYER", "$PLAYER_I"]],
+              ["LOG", "{{$ALIAS_N}} ends their turn."],
+              ["LOG", "{{$ALIAS_N}} drew up to their hand size."],
+              ["D
 ["PROMPT", ["LIST", "player1", "player2"], "chooseTargetPlayer"]
 ```
 Show a prompt to all players to choose a target player (using the built-in `$PLAYER_ORDER` variable to get the list of players in order of their turn):
@@ -2073,6 +2176,26 @@ Replaces each occurrence of the `stringToReplace` in the input list (even substr
 
 ---
 
+### "RESET_GAME"
+
+*Arguments*:
+None
+
+Resets the current game to its initial state by creating a new game with the same
+room slug, user, plugin, and options as the current game.
+
+*Returns*:
+(game state) A fresh game state with all cards removed and all state reset.
+
+*Examples*:
+
+Reset the current game:
+```
+["RESET_GAME"]
+```
+
+---
+
 ### "RESET_INDEX"
 
 *Arguments*:
@@ -2130,6 +2253,26 @@ Or
 ["ROUND_TO_INT", 5.5] # returns 6
 ```
 
+
+---
+
+### "SAVE_GAME"
+
+*Arguments*:
+None
+
+Saves the current game state to the database for the current player.
+The game is saved as a replay that can be loaded later.
+
+*Returns*:
+(game state) The unchanged game state.
+
+*Examples*:
+
+Save the current game:
+```
+["SAVE_GAME"]
+```
 
 ---
 
