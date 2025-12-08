@@ -420,6 +420,26 @@ Adds an error message to the log.
 
 ---
 
+### "EXTRACT_TAG"
+
+*Arguments*:
+1. `html` (string) - The HTML content to parse
+2. `tag_name` (string) - The tag name to extract (e.g., "script", "div")
+3. `id` (string) - The ID attribute value to match (e.g., "__NEXT_DATA__")
+
+Extracts the text content from an HTML tag with a specific ID.
+Useful for extracting embedded JSON data from script tags.
+
+*Returns*:
+(string) The text content inside the tag, or nil if not found.
+
+*Example*:
+```
+["EXTRACT_TAG", $html, "script", "__NEXT_DATA__"]
+```
+
+---
+
 ### "FACEUP_NAME_FROM_CARD_ID"
 
 *Arguments*:
@@ -2047,10 +2067,6 @@ Assuming that in `gameDef.prompts` you have a prompt with the id `chooseTargetPl
 ```
 Show a prompt to player1 and player2 to choose a target player:
 ```
-              ["SET", "/currentPlayer", ["NEXT_PLAYER", "$PLAYER_I"]],
-              ["LOG", "{{$ALIAS_N}} ends their turn."],
-              ["LOG", "{{$ALIAS_N}} drew up to their hand size."],
-              ["D
 ["PROMPT", ["LIST", "player1", "player2"], "chooseTargetPlayer"]
 ```
 Show a prompt to all players to choose a target player (using the built-in `$PLAYER_ORDER` variable to get the list of players in order of their turn):
@@ -2173,6 +2189,79 @@ Replaces each occurrence of the `stringToReplace` in the input list (even substr
 
 *Returns*:
 (string) The updated list.
+
+---
+
+### "REQUEST_HTML"
+
+*Arguments*:
+1. `url` (string)
+
+Makes an HTTP GET request to the given URL and returns the HTML response as a string.
+Includes browser-like User-Agent header to avoid being blocked by some sites.
+
+*Returns*:
+(string) The HTML content from the URL.
+
+*Example*:
+```
+["REQUEST_HTML", "https://example.com/page"]
+```
+
+---
+
+### "REQUEST_JSON"
+
+*Arguments*:
+1. `url` (string)
+
+Makes an HTTP GET request to the given URL and parses the JSON response.
+
+*Returns*:
+(map/list) The parsed JSON data from the URL.
+
+*Example*:
+```
+["REQUEST_JSON", "https://api.example.com/data"]
+```
+
+---
+
+### "REQUEST_POST"
+
+*Arguments*:
+1. `url` (string) - The endpoint URL
+2. `body` (map) - The request body (will be JSON encoded)
+3. `headers` (map, optional) - Custom headers as key-value pairs
+
+Makes an HTTP POST request with a JSON body and optional custom headers.
+Returns the parsed JSON response.
+
+*Returns*:
+(map/list) The parsed JSON response data.
+
+*Example without custom headers*:
+```
+["REQUEST_POST",
+  "https://api.example.com/endpoint",
+  ["OBJ", "key1", "value1", "key2", "value2"]
+]
+```
+
+*Example with custom headers (like authorization)*:
+```
+["REQUEST_POST",
+  "https://gapi.rangersdb.com/v1/graphql",
+  ["OBJ",
+    "operationName", "getCampaign",
+    "variables", ["OBJ", "campaignId", 6642],
+    "query", "query getCampaign($campaignId: Int!) { ... }"
+  ],
+  ["OBJ",
+    "authorization", "Bearer YOUR_TOKEN_HERE"
+  ]
+]
+```
 
 ---
 
@@ -2554,6 +2643,23 @@ To shuffle the cards in the group after closing the browse window, see `SHUFFLE_
 (game state) The game state with the browse window closed.
 
 
+
+---
+
+### "STRING_TO_OBJ"
+
+*Arguments*:
+1. `json_string` (string)
+
+Parses a JSON string and returns the corresponding Elixir data structure (map or list).
+
+*Returns*:
+(map/list) The parsed JSON data.
+
+*Example*:
+```
+["STRING_TO_OBJ", "{"name": "John", "age": 30}"]
+```
 
 ---
 
