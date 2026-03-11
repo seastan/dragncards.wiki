@@ -2489,23 +2489,6 @@ the next time that user creates a game. Note that this will fail is the seat for
 ["SET_PLUGIN_SETTING", "player1", "/game/questingStat", "battle"]
 ```
 
-```
-["SET_PLUGIN_SETTING", "player1", "/pluginSettings/cardsDrawn", 2]
-```
-["SET", "/playerData/player1/pluginSettings/cardsDrawn", 2] #
-```
-["SET", "/player/cardsDrawn/", 2] #
-```
-Set the number of damage tokens on the active card to 0:
-```
-["SET", "/cardById/$ACTIVE_CARD_ID/tokens/damage", 0]
-```
-Make a facedown active card visible to the player that triggered the action list:
-```
-["SET", "/cardById/$ACTIVE_CARD_ID/peeking/$PLAYER_N", true]
-```
-
-
 
 ---
 
