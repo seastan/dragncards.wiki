@@ -2489,7 +2489,7 @@ the next time that user creates a game. Note that this will fail is the seat for
 ["SET_PLUGIN_SETTING", "player1", "/game/questingStat", "battle"]
 ```
 
-
+```
 ["SET_PLUGIN_SETTING", "player1", "/pluginSettings/cardsDrawn", 2]
 ```
 ["SET", "/playerData/player1/pluginSettings/cardsDrawn", 2] #
