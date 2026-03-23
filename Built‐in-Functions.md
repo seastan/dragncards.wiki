@@ -8,6 +8,7 @@
 
   *Returns*:
   (game state) The game state after executing the ability code.
+
 ---
 
 ### "ABORT"
@@ -19,6 +20,7 @@
 
   *Returns*:
   (game state) The game state as it was prior to the most recent backend process, with sting arguments concatenated as an error message.
+
 ---
 
 ### "ACTION_LIST"
@@ -30,6 +32,7 @@
 
   *Returns*:
   (any) The result of the DragnLang code.
+
 ---
 
 ### "ADD"
@@ -42,6 +45,7 @@
 
   *Returns*:
   (number) The result of the addition.
+
 ---
 
 ### "ADD_TEMP_TOKEN"
@@ -64,6 +68,7 @@
   ```
   ["ADD_TEMP_TOKEN", "phase", "$ACTIVE_CARD_ID", "attack", 1]
   ```
+
 ---
 
 ### "ADVANCE_TO_STEP"
@@ -75,6 +80,7 @@
 
   *Returns*:
   (game state) The game state with the step advanced to `stepId`.
+
 ---
 
 ### "AND"
@@ -84,6 +90,7 @@
 
   *Returns*:
   (boolean) The result of the 'AND' operation.
+
 ---
 
 ### "APPEND"
@@ -96,6 +103,7 @@
 
   *Returns*:
   (list) The result of the append operation.
+
 ---
 
 ### "ATTACH_CARD"
@@ -111,6 +119,7 @@
 
   *Returns*:
   (game state) The game state with the card attached.
+
 ---
 
 ### "AT_INDEX"
@@ -123,6 +132,7 @@
 
   *Returns*:
   (any) The element at the given index in the list.
+
 ---
 
 ### "BASE64_DECODE"
@@ -134,6 +144,7 @@
 
   *Returns*:
   (string) The result of the operation.
+
 ---
 
 ### "BASE64_ENCODE"
@@ -145,6 +156,7 @@
 
   *Returns*:
   (string) The result of the operation.
+
 ---
 
 ### "CALC"
@@ -167,6 +179,7 @@
   ```
   ["CALC", "4/(2^3)"] => 0.5
   ```
+
 ---
 
 ### "CHOOSE_N"
@@ -179,6 +192,7 @@
 
   *Returns*:
   (list) The random sublist.
+
 ---
 
 ### "CONCAT_LISTS"
@@ -191,6 +205,7 @@
 
   *Returns*:
   (list) The result of the CONCAT_LISTS operation.
+
 ---
 
 ### "COND"
@@ -253,6 +268,7 @@
       ["LOG", "It is the first round of the game."]
   ]
   ```
+
 ---
 
 ### "CURRENT_TIME"
@@ -262,6 +278,7 @@
   Returns the current time in milliseconds since the epoch (January 1, 1970).
   *Returns*:
   (number) The current time in milliseconds since the epoch.
+
 ---
 
 ### "DECREASE_VAL"
@@ -283,6 +300,7 @@
   ```
   ["DECREASE_VAL", "/cardById/$ACTIVE_CARD_ID/tokens/damage", 5]
   ```
+
 ---
 
 ### "DECREASE_VAR"
@@ -295,6 +313,7 @@
 
   *Returns*:
   (game state) The updated game state.
+
 ---
 
 ### "DEFINE"
@@ -307,6 +326,7 @@
 
   *Returns*:
   (game state) The game state with the variable with the given name defined with the given value.
+
 ---
 
 ### "DEFINED"
@@ -318,6 +338,7 @@
 
   *Returns*:
   (boolean) The result of the check.
+
 ---
 
 ### "DELETE_CARD"
@@ -329,6 +350,7 @@
 
   *Returns*:
   (game state) The game state with the card deleted.
+
 ---
 
 ### "DIVIDE"
@@ -341,6 +363,7 @@
 
   *Returns*:
   (number | null) The result of the division.
+
 ---
 
 ### "DRAW_CARD"
@@ -353,6 +376,7 @@
 
   *Returns*:
   (game state) The game state with the cards drawn.
+
 ---
 
 ### "EQUAL"
@@ -376,6 +400,7 @@
   ["EQUAL", null, 1] -> false
   ["EQUAL", "$GAME.firstPlayer", "player1"] -> true if the first player is "player1"
   ```
+
 ---
 
 ### "ERROR"
@@ -387,6 +412,7 @@
 
   *Returns*:
   (game state) The game state with the error message added to the log.
+
 ---
 
 ### "EXTRACT_TAG"
@@ -406,6 +432,7 @@
   ```
   ["EXTRACT_TAG", $html, "script", "__NEXT_DATA__"]
   ```
+
 ---
 
 ### "FACEUP_NAME_FROM_CARD_ID"
@@ -422,6 +449,7 @@
   ```
   ["LOG", "$ALIAS_N", " added 1 damage token to ", ["FACEUP_NAME_FROM_CARD_ID", "$CARD_ID"]]
   ```
+
 ---
 
 ### "FACEUP_NAME_FROM_STACK_ID"
@@ -433,6 +461,7 @@
 
   *Returns*:
   (string) The name of the faceup side of the card on the top of the stack with `stackId`.
+
 ---
 
 ### "FADE_TEXT_CARD"
@@ -458,6 +487,7 @@
   ```
   ["FADE_TEXT_CARD", ["card1", "card2", "card3"], "Exhausted"]
   ```
+
 ---
 
 ### "FADE_TEXT_GAME"
@@ -488,6 +518,7 @@
   ```
   ["FADE_TEXT_GAME", "All players gain token:resource"]
   ```
+
 ---
 
 ### "FADE_TEXT_PLAYER"
@@ -518,6 +549,7 @@
   ```
   ["FADE_TEXT_PLAYER", "$PLAYER_N", "You gained a token:resource"]
   ```
+
 ---
 
 ### "FALSE"
@@ -538,6 +570,7 @@
     ["LOG", "This will get logged"]
   ]
   ```
+
 ---
 
 ### "FILTER_CARDS"
@@ -569,6 +602,7 @@
     ]]
   ]
   ```
+
 ---
 
 ### "FORMAT"
@@ -631,6 +665,7 @@
   ["FORMAT", "id:missing-{0}", "player1Hand"]
   ```
   returns, `"missing.English-0"`.
+
 ---
 
 ### "FOR_EACH_KEY_VAL"
@@ -671,6 +706,7 @@
     ]
   ]
   ```
+
 ---
 
 ### "FOR_EACH_START_STOP_STEP"
@@ -703,6 +739,7 @@
     ]
   ]
   ```
+
 ---
 
 ### "FOR_EACH_VAL"
@@ -725,6 +762,7 @@
     ]
   ]
   ```
+
 ---
 
 ### "FUNCTION"
@@ -751,6 +789,7 @@
     ["MY_FUNCTION", "Hello", "World"]
   ]
   ```
+
 ---
 
 ### "GET"
@@ -771,6 +810,7 @@
   ```
   "$GAME.cardById.$ACTIVE_CARD_ID.controller"
   ```
+
 ---
 
 ### "GET_ALIAS"
@@ -780,6 +820,7 @@
 
   *Returns*:
   (string) The alias corresponding to `playerI`.
+
 ---
 
 ### "GET_CARD"
@@ -793,6 +834,7 @@
 
   *Returns*:
   (card) The card.
+
 ---
 
 ### "GET_CARD_ID"
@@ -825,6 +867,7 @@
   ```
   "$GAME.groupById.{{$PLAYER_N}}Deck.parentCardIds.[0]"
   ```
+
 ---
 
 ### "GET_INDEX"
@@ -835,6 +878,7 @@
 
   *Returns*:
   (number) The index of the first occurrence of the given `value` in `list`.
+
 ---
 
 ### "GET_LOAD_LIST"
@@ -867,6 +911,7 @@
   ```
   ["LOAD_CARDS", ["CHOOSE_N", ["GET_LOAD_LIST", "starterDeck"], 1]]
   ```
+
 ---
 
 ### "GET_STACK_ID"
@@ -890,6 +935,7 @@
   ```
   "$GAME.groupById.playArea.stackIds.[0]"
   ```
+
 ---
 
 ### "GREATER_EQUAL"
@@ -910,6 +956,7 @@
   ["GREATER_EQUAL", null, 5] => false
   ["GREATER_EQUAL", null, null] => true
   ```
+
 ---
 
 ### "GREATER_THAN"
@@ -930,6 +977,7 @@
   ["GREATER_THAN", null, 5] => false
   ["GREATER_THAN", null, null] => false
   ```
+
 ---
 
 ### "GROUP_EMPTY"
@@ -939,6 +987,7 @@
 
   *Returns*:
   (boolean) True if the group is empty, false otherwise.
+
 ---
 
 ### "GROUP_NOT_EMPTY"
@@ -948,6 +997,7 @@
 
   *Returns*:
   (boolean) True if the group is not empty, false otherwise.
+
 ---
 
 ### "INCREASE_VAL"
@@ -969,6 +1019,7 @@
   ```
   ["DECREASE_VAL", "/cardById/$ACTIVE_CARD_ID/tokens/damage", 5]
   ```
+
 ---
 
 ### "INCREASE_VAR"
@@ -981,6 +1032,7 @@
 
   *Returns*:
   (game state) The game state with the value of the variable with the given name increased by the given delta.
+
 ---
 
 ### "INDEX_OF"
@@ -993,6 +1045,7 @@
 
   *Returns*:
   (integer) The result of the operation.
+
 ---
 
 ### "INSPECT"
@@ -1013,6 +1066,7 @@
 
   *Returns*:
   (string) The result of the operation.
+
 ---
 
 ### "INSPECT_INT"
@@ -1028,6 +1082,7 @@
 
   *Returns*:
   (integer) The result of the operation.
+
 ---
 
 ### "IN_LIST"
@@ -1038,6 +1093,7 @@
 
   *Returns*:
   (boolean) `true` if the member is in the list, `false` otherwise.
+
 ---
 
 ### "IN_STRING"
@@ -1048,6 +1104,7 @@
 
   *Returns*:
   (boolean) `true` if `containee` is a substring of `container`, `false` otherwise. If `container == containee`, it returns `true`.
+
 ---
 
 ### "JOIN_LIST"
@@ -1060,6 +1117,7 @@
 
   *Returns*:
   (string) The result of the operation.
+
 ---
 
 ### "JOIN_STRING"
@@ -1072,6 +1130,7 @@
 
   *Returns*:
   (string) The result of the concatenation.
+
 ---
 
 ### "LABEL"
@@ -1087,6 +1146,7 @@
 
   *Returns*:
   (string) The result of the operation.
+
 ---
 
 ### "LANGUAGE"
@@ -1100,6 +1160,7 @@
 
   *Returns*:
   (string) The result of the operation.
+
 ---
 
 ### "LENGTH"
@@ -1109,6 +1170,7 @@
 
   *Returns*:
   (number) The length of the string, list, set, or object.
+
 ---
 
 ### "LESS_EQUAL"
@@ -1129,6 +1191,7 @@
   ["LESS_EQUAL", null, 5] => true
   ["LESS_EQUAL", null, null] => true
   ```
+
 ---
 
 ### "LESS_THAN"
@@ -1149,6 +1212,7 @@
   ["LESS_THAN", null, 5] => true
   ["LESS_THAN", null, null] => false
   ```
+
 ---
 
 ### "LIST"
@@ -1177,6 +1241,7 @@
     ["FOR_EACH_VAL", "$VAL", "$MY_LIST", ["LOG", "$VAL"]]
   ]
   ```
+
 ---
 
 ### "LIST_DELETE_AT"
@@ -1189,6 +1254,7 @@
 
   *Returns*:
   (list) The updated list.
+
 ---
 
 ### "LIST_INSERT_AT"
@@ -1202,6 +1268,7 @@
 
   *Returns*:
   (list) The updated list.
+
 ---
 
 ### "LIST_REPLACE_AT"
@@ -1215,6 +1282,7 @@
 
   *Returns*:
   (list) The updated list.
+
 ---
 
 ### "LOAD_CARDS"
@@ -1243,6 +1311,7 @@
     ]
   ]
   ```
+
 ---
 
 ### "LOG"
@@ -1293,6 +1362,7 @@
   ```
 
   These tokens also work in prompt messages and option labels (see PROMPT).
+
 ---
 
 ### "LOGF"
@@ -1305,6 +1375,7 @@
 
   *Returns*:
   (game state) The game state with the message added to the log.
+
 ---
 
 ### "LOG_DEV"
@@ -1316,6 +1387,7 @@
 
   *Returns*:
   (game state) The game state.
+
 ---
 
 ### "LOOK_AT"
@@ -1344,6 +1416,7 @@
     ["LOOK_AT", "$PLAYER_N", "$MY_GROUP_ID", 5, true]
   ]
   ```
+
 ---
 
 ### "MAP"
@@ -1368,6 +1441,7 @@
   ```
   [2, 4, 6]
   ```
+
 ---
 
 ### "MAP_DELETE"
@@ -1380,6 +1454,7 @@
 
   *Returns*:
   (object) The updated object.
+
 ---
 
 ### "MAP_GET"
@@ -1393,6 +1468,7 @@
 
   *Returns*:
   (any) The result.
+
 ---
 
 ### "MAP_HAS_KEY"
@@ -1405,6 +1481,7 @@
 
   *Returns*:
   (boolean) The result.
+
 ---
 
 ### "MAP_KEYS_TO_LIST"
@@ -1416,6 +1493,7 @@
 
   *Returns*:
   (list) List of keys.
+
 ---
 
 ### "MAP_PUT"
@@ -1429,6 +1507,7 @@
 
   *Returns*:
   (object) The updated object.
+
 ---
 
 ### "MAP_SET"
@@ -1442,6 +1521,7 @@
 
   *Returns*:
   (set) A set containing the results of evaluating each argument.
+
 ---
 
 ### "MAP_SET_DELETE"
@@ -1454,6 +1534,7 @@
 
   *Returns*:
   (set) The updated set.
+
 ---
 
 ### "MAP_SET_HAS"
@@ -1466,6 +1547,7 @@
 
   *Returns*:
   (boolean) The result.
+
 ---
 
 ### "MAP_SET_PUT"
@@ -1478,6 +1560,7 @@
 
   *Returns*:
   (set) The updated set.
+
 ---
 
 ### "MAP_SET_TO_LIST"
@@ -1489,6 +1572,7 @@
 
   *Returns*:
   (list) List of values.
+
 ---
 
 ### "MAP_VALUES_TO_LIST"
@@ -1500,6 +1584,7 @@
 
   *Returns*:
   (list) List of values.
+
 ---
 
 ### "MAX"
@@ -1517,6 +1602,7 @@
   ["MAX", ["LIST", null, 5, -1, 6]] => 6
   ["MAX", ["LIST", null, null, null]] => error
   ```
+
 ---
 
 ### "MIN"
@@ -1534,6 +1620,7 @@
   ["MIN", ["LIST", null, 5, -1, 6]] => -1
   ["MIN", ["LIST", null, null, null]] => error
   ```
+
 ---
 
 ### "MODULO"
@@ -1546,6 +1633,7 @@
 
   *Returns*:
   (integer) The result of the division.
+
 ---
 
 ### "MOVE_CARD"
@@ -1590,6 +1678,7 @@
   ```
   ["MOVE_CARD", "$GAME.groupById.{{$PLAYER_N}}Deck.parentCardIds.[0]", "{{$PLAYER_N}}PlayArea", -1, 0, {"allowFlip": false}]
   ```
+
 ---
 
 ### "MOVE_STACK"
@@ -1623,6 +1712,7 @@
   Note that is `player1Discard` has the `"canHaveAttachments": false` property set, the stack taken apart when and all cards will be given their own stack.
 
   Also note that moving an entire stack to a discard in this way might not result in the intended behavior if you have cards in that stack that should be assigned to different discard piles. You may want to loop through the stack instead and discard each card to its associated discard pile.
+
 ---
 
 ### "MOVE_STACKS"
@@ -1669,6 +1759,7 @@
   ```
   ["MOVE_STACKS", "player1Deck", "player1PlayArea", 10, "bottom", {"allowFlip": false}]
   ```
+
 ---
 
 ### "MULTIPLY"
@@ -1692,6 +1783,7 @@
   ```
   ["MULTIPLY", "$X", 5]
   ```
+
 ---
 
 ### "MULTI_VAR"
@@ -1718,6 +1810,7 @@
     ["LOG", "$Y"] // Logs 5
   ]
   ```
+
 ---
 
 ### "MULTI_VAR_NO_EVAL"
@@ -1744,6 +1837,7 @@
     ["LOG", "$Y"] // Logs '$X'
   ]
   ```
+
 ---
 
 ### "NEXT_PLAYER"
@@ -1775,6 +1869,7 @@
   ```
   ["NEXT_PLAYER", "player1"] -> "player1"
   ```
+
 ---
 
 ### "NEXT_STEP"
@@ -1786,6 +1881,7 @@
 
   *Returns*:
   (game state) The game state with the step advanced by one.
+
 ---
 
 ### "NOT"
@@ -1804,6 +1900,7 @@
   ```
   ["NOT", "$X"]
   ```
+
 ---
 
 ### "NOT_EQUAL"
@@ -1823,6 +1920,7 @@
   ```
   ["NOT_EQUAL", "$X", 5]
   ```
+
 ---
 
 ### "OBJ_GET_BY_PATH"
@@ -1854,6 +1952,7 @@
     "$ACTIVE_CARD.hitPoints"
   ]
   ```
+
 ---
 
 ### "OBJ_GET_VAL"
@@ -1891,6 +1990,7 @@
     ]
   ]
   ```
+
 ---
 
 ### "OBJ_SET_VAL"
@@ -1917,6 +2017,7 @@
   ```
   ["SET", "/cardById/$ACTIVE_CARD_ID/rotation", 90]
   ```
+
 ---
 
 ### "ONE_CARD"
@@ -1966,6 +2067,7 @@
     ]
   ]
   ```
+
 ---
 
 ### "ONE_CARD_WITH_FACE_KEY_VAL"
@@ -1988,6 +2090,7 @@
   ```
   ["ONE_CARD_WITH_FACE_KEY_VAL", "name", "Queen"]
   ```
+
 ---
 
 ### "OR"
@@ -2010,6 +2113,7 @@
   ```
   ["OR", "$X", "$Y", "$Z"]
   ```
+
 ---
 
 ### "PLURAL_INDEX"
@@ -2028,6 +2132,7 @@
 
   *Returns*:
   (integer) The result of the operation.
+
 ---
 
 ### "POINTER"
@@ -2056,6 +2161,7 @@
     ["LOG", "$RESULT"], // Logs 25
   ]
   ```
+
 ---
 
 ### "PREV"
@@ -2083,6 +2189,7 @@
     "then": ["COMPUTE_STAGING_THREAT"]
   }
   ```
+
 ---
 
 ### "PREV_STEP"
@@ -2094,6 +2201,7 @@
 
   *Returns*:
   (game state) The game state with the step advanced backward by one.
+
 ---
 
 ### "PROCESS_MAP"
@@ -2116,6 +2224,7 @@
     ["LOG", ["PROCESS_MAP", "$OBJ1"]] // {"a": 1, "b": 2}
   ]
   ```
+
 ---
 
 ### "PROMPT"
@@ -2145,6 +2254,7 @@
   ```
 
   The `message` field and option `label` fields in the prompt definition support the same rich text tokens as LOG (inline images, card hover links, hyperlinks). See the LOG documentation for the full token reference.
+
 ---
 
 ### "PROMPT_ADD_OPTION"
@@ -2174,6 +2284,7 @@
     ]
   ]
   ```
+
 ---
 
 ### "RANDOM_INT"
@@ -2186,6 +2297,7 @@
 
   *Returns*:
   (integer) The random integer.
+
 ---
 
 ### "REGEX_REPLACE"
@@ -2199,6 +2311,7 @@
 
   *Returns*:
   (string) The updated string.
+
 ---
 
 ### "REMOVE_ALL_TEMP_TOKENS"
@@ -2216,6 +2329,7 @@
   ```
   ["REMOVE_ALL_TEMP_TOKENS", "phase"]
   ```
+
 ---
 
 ### "REMOVE_FIRST_FROM_LIST_BY_VALUE"
@@ -2228,6 +2342,7 @@
 
   *Returns*:
   (list) The updated list.
+
 ---
 
 ### "REMOVE_FROM_LIST_BY_VALUE"
@@ -2240,6 +2355,7 @@
 
   *Returns*:
   (list) The updated list.
+
 ---
 
 ### "REPLACE_STRING_IN_LIST"
@@ -2253,6 +2369,7 @@
 
   *Returns*:
   (string) The updated list.
+
 ---
 
 ### "REQUEST_HTML"
@@ -2270,6 +2387,7 @@
   ```
   ["REQUEST_HTML", "https://example.com/page"]
   ```
+
 ---
 
 ### "REQUEST_JSON"
@@ -2286,6 +2404,7 @@
   ```
   ["REQUEST_JSON", "https://api.example.com/data"]
   ```
+
 ---
 
 ### "REQUEST_POST"
@@ -2323,6 +2442,7 @@
     ]
   ]
   ```
+
 ---
 
 ### "RESET_GAME"
@@ -2342,6 +2462,7 @@
   ```
   ["RESET_GAME"]
   ```
+
 ---
 
 ### "RESET_INDEX"
@@ -2355,6 +2476,7 @@
 
   *Returns*:
   (game state) The game state.
+
 ---
 
 ### "REVERSE_LIST"
@@ -2376,6 +2498,7 @@
   ```
   ["REVERSE_LIST", "$PLAYER_ORDER"]
   ```
+
 ---
 
 ### "ROUND_TO_INT"
@@ -2397,6 +2520,7 @@
   ```
   ["ROUND_TO_INT", 5.5] # returns 6
   ```
+
 ---
 
 ### "SAVE_GAME"
@@ -2416,6 +2540,7 @@
   ```
   ["SAVE_GAME"]
   ```
+
 ---
 
 ### "SELECT_CARDS"
@@ -2462,6 +2587,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
   *Returns*:
   (game state) The updated game state with pending GUI updates.
+
 ---
 
 ### "SET"
@@ -2489,6 +2615,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
   ```
   ["SET", "/cardById/$ACTIVE_CARD_ID/peeking/$PLAYER_N", true]
   ```
+
 ---
 
 ### "SET_LAYOUT"
@@ -2505,6 +2632,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
   *Returns*:
   (game state) The updated game state.
+
 ---
 
 ### "SHUFFLE_BOTTOM_X"
@@ -2517,6 +2645,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
   *Returns*:
   (game state) The updated game state.
+
 ---
 
 ### "SHUFFLE_GROUP"
@@ -2535,6 +2664,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
   ```
   ["SHUFFLE_GROUP", "player1Deck"]
   ```
+
 ---
 
 ### "SHUFFLE_LIST"
@@ -2557,6 +2687,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
   ```
   ["SHUFFLE_LIST", "$PLAYER_ORDER"]
   ```
+
 ---
 
 ### "SHUFFLE_TOP_X"
@@ -2569,6 +2700,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
   *Returns*:
   (game state) The updated game state.
+
 ---
 
 ### "SORT_OBJ_LIST"
@@ -2606,6 +2738,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
     ]
   ]
   ```
+
 ---
 
 ### "SPLIT_STRING"
@@ -2618,6 +2751,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
   *Returns*:
   (list) The result of the operation.
+
 ---
 
 ### "STOP_LOOKING"
@@ -2633,6 +2767,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
   *Returns*:
   (game state) The game state with the browse window closed.
+
 ---
 
 ### "STRING_TO_OBJ"
@@ -2649,6 +2784,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
   ```
   ["STRING_TO_OBJ", "{\"name\": \"John\", \"age\": 30}"]
   ```
+
 ---
 
 ### "SUBSTRING"
@@ -2662,6 +2798,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
   *Returns*:
   (string) The substring.
+
 ---
 
 ### "SUBTRACT"
@@ -2674,6 +2811,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
   *Returns*:
   (number) The result of the subtraction.
+
 ---
 
 ### "TARGET"
@@ -2692,6 +2830,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
   ```
   ["TARGET", "$ACTIVE_CARD_ID"]
   ```
+
 ---
 
 ### "TARGET_PLAYER_I"
@@ -2712,6 +2851,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
   ```
   ["TARGET_PLAYER_N", "$ACTIVE_CARD_ID", "player3"]
   ```
+
 ---
 
 ### "TIME_IT"
@@ -2730,6 +2870,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
   ["TIME_IT", "Drawing a card", ["DRAW_CARD"]]
   ```
   This will log the time taken to draw a card with the label "Drawing a card".
+
 ---
 
 ### "TO_INT"
@@ -2751,6 +2892,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
   ```
   ["TO_INT", 5.5]
   ```
+
 ---
 
 ### "TO_LOWERCASE"
@@ -2762,6 +2904,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
   *Returns*:
   (string) The result of the operation.
+
 ---
 
 ### "TO_UPPERCASE"
@@ -2773,6 +2916,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
   *Returns*:
   (string) The result of the operation.
+
 ---
 
 ### "TRUE"
@@ -2793,6 +2937,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
     ["LOG", "This will get logged"]
   ]
   ```
+
 ---
 
 ### "TYPE_OF"
@@ -2804,6 +2949,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
   *Returns*:
   (string) Type of `input` as string, one of: `null`, `boolean`, `integer`, `float`, `cardId`, `groupId`, `playerId`, `string`, `list`, `set`, `face`, `card`, `group`, `player`, `game`, `object`, `unknown`.
+
 ---
 
 ### "UNLOAD_CARDS"
@@ -2816,6 +2962,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
   *Returns*:
   (game state) The game with the cards unloaded.
   *Examples*:
+
 ---
 
 ### "UNSET"
@@ -2838,6 +2985,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
     ["LOG", ["EQUAL", "$GAME.playerData.player1.hitPoints", null]] // true
   ]
   ```
+
 ---
 
 ### "UPDATE_LAYOUT"
@@ -2858,6 +3006,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
   ```
   ["UPDATE_LAYOUT", "/layout/regions/sharedMainDeck/groupId", "sharedDeck2"]
   ```
+
 ---
 
 ### "UPDATE_VAR"
@@ -2899,6 +3048,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
     ["LOG", "$X"] // 10
   ]
   ```
+
 ---
 
 ### "VAR"
@@ -2931,6 +3081,7 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
     ["LOG", "$Y"] // Error: Y is not defined
   ]
   ```
+
 ---
 
 ### "WHILE"
@@ -2992,4 +3143,5 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
   ```
   ["DISCARD_UNTIL", "sharedEncounterDeck", "$COND"]
   ```
+
 ---
