@@ -469,9 +469,13 @@
 *Arguments*:
   1. `cardId` (string or list of strings) - card id(s) to display text on
   2. `label` (string) - the text to display
+  3. `duration` (number, optional) - how long the text stays on screen, in seconds
 
   Displays fading text on top of the specified card(s). The text will fade in,
-  hold for 0.5 seconds, then fade out.
+  hold for `duration` seconds, then fade out.
+  If `duration` is not given, the engine's default hold time is used.
+  If `duration` is -1, the text stays on screen until the next fade text message
+  for that card replaces it.
 
   *Returns*:
   (game state) The updated game state with the fade text added.
@@ -488,16 +492,30 @@
   ["FADE_TEXT_CARD", ["card1", "card2", "card3"], "Exhausted"]
   ```
 
+  Display "+2 Attack" for 3 seconds:
+  ```
+  ["FADE_TEXT_CARD", "$cardId", "+2 Attack", 3]
+  ```
+
+  Display "Targeted" until the next message replaces it:
+  ```
+  ["FADE_TEXT_CARD", "$cardId", "Targeted", -1]
+  ```
+
 ---
 
 ### "FADE_TEXT_GAME"
 
 *Arguments*:
   1. `label` (string) - the text to display
+  2. `duration` (number, optional) - how long the text stays on screen, in seconds
 
   Displays fading text in the center of the screen for all players in the game.
   This is a convenience function that internally calls FADE_TEXT_PLAYER with $PLAYER_ORDER.
-  The text will fade in, hold for 0.5 seconds, then fade out.
+  The text will fade in, hold for `duration` seconds, then fade out.
+  If `duration` is not given, the engine's default hold time is used.
+  If `duration` is -1, the text stays on screen until the next fade text message
+  replaces it.
 
   *Returns*:
   (game state) The updated game state with the fade text added for all players.
@@ -519,6 +537,16 @@
   ["FADE_TEXT_GAME", "All players gain token:resource"]
   ```
 
+  Display "Game Started!" for 4 seconds:
+  ```
+  ["FADE_TEXT_GAME", "Game Started!", 4]
+  ```
+
+  Display "Draw Phase" until the next message replaces it:
+  ```
+  ["FADE_TEXT_GAME", "Draw Phase", -1]
+  ```
+
 ---
 
 ### "FADE_TEXT_PLAYER"
@@ -526,9 +554,13 @@
 *Arguments*:
   1. `playerI` (string or list of strings) - player(s) to display text to (e.g., "player1")
   2. `label` (string) - the text to display
+  3. `duration` (number, optional) - how long the text stays on screen, in seconds
 
   Displays fading text in the center of the screen for the specified player(s).
-  The text will fade in, hold for 0.5 seconds, then fade out.
+  The text will fade in, hold for `duration` seconds, then fade out.
+  If `duration` is not given, the engine's default hold time is used.
+  If `duration` is -1, the text stays on screen until the next fade text message
+  for that player replaces it.
 
   *Returns*:
   (game state) The updated game state with the fade text added.
@@ -548,6 +580,16 @@
   Display to the triggering player:
   ```
   ["FADE_TEXT_PLAYER", "$PLAYER_N", "You gained a token:resource"]
+  ```
+
+  Display "Take your time" to player1 for 5 seconds:
+  ```
+  ["FADE_TEXT_PLAYER", "player1", "Take your time", 5]
+  ```
+
+  Display "Waiting for other players" to player1 until the next message replaces it:
+  ```
+  ["FADE_TEXT_PLAYER", "player1", "Waiting for other players", -1]
   ```
 
 ---
