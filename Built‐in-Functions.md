@@ -430,7 +430,7 @@
 
   *Example*:
   ```
-  ["EXTRACT_TAG", $html, "script", "__NEXT_DATA__"]
+  ["EXTRACT_TAG", $HTML, "script", "__NEXT_DATA__"]
   ```
 
 ---
