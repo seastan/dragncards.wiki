@@ -2681,6 +2681,39 @@ Updates the multiSelect GUI state for specific players by setting which cards ar
 
 ---
 
+### "SHOW_MODAL"
+
+*Arguments*:
+  1. `targetPlayerI` (string like "player1") or `targetPlayerList` (list of such strings)
+  2. `modalId` (string) - which dialog to open; one of:
+     - `"prebuilt_deck"`: load a prebuilt deck (gameDef.preBuiltDecks)
+     - `"public_deck"`: load a public deck
+     - `"custom_decks"`: the custom deck builder
+     - `"custom_content"`: custom cards
+     - `"card"`: spawn a card
+     - `"settings"`: preferences
+
+  Opens a dialog on the target player(s)' screens, as if they had picked it from
+  the menu. It only opens on screens where that seat is taken; it has no effect
+  on the game state and is not replayed by undo or redo.
+
+  *Returns*:
+  (game state) The game state, unchanged apart from the pending GUI update.
+
+  *Examples*:
+
+  After the number of players is chosen, have player1 pick a quest:
+  ```
+  ["SHOW_MODAL", "player1", "prebuilt_deck"]
+  ```
+
+  Have every player load a deck:
+  ```
+  ["SHOW_MODAL", "$PLAYER_ORDER", "prebuilt_deck"]
+  ```
+
+---
+
 ### "SHUFFLE_BOTTOM_X"
 
 *Arguments*:
